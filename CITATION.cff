@@ -1,12 +1,45 @@
 cff-version: 1.2.0
 message: "If you use this data, please cite it as below."
 title: "Hiring Cost Atlas: US Employer Cost Dataset 2026-2027"
+abstract: >-
+  Sourced US employer payroll compliance data: federal, state and city minimum wages, state unemployment insurance
+  (SUTA) taxable wage bases and new-employer rates, Social Security, Medicare and FUTA parameters, paid-leave
+  contribution rates, the 2027 payroll calendar (federal holidays, Federal Reserve closures, IRS deadlines, state
+  holidays) and official rule changes. Each value carries its official source URL, publisher and last-checked date.
+type: dataset
 authors:
   - name: "LeadChange Research Team, LeadChange Group"
+    website: "https://leadchangegroup.com/"
+    email: hello@leadchangegroup.com
 date-released: 2026-12-09
 url: "https://leadchangegroup.com/research/hiring-cost-atlas/"
 repository-code: "https://github.com/onyx-digital-holdings/us-payroll-compliance-data"
 doi: 10.5281/zenodo.23587547
+identifiers:
+  - type: doi
+    value: 10.5281/zenodo.23587547
+    description: "Concept DOI (always resolves to the latest version)"
+  - type: doi
+    value: 10.5281/zenodo.23649195
+    description: "Methodology report"
+  - type: url
+    value: "https://huggingface.co/datasets/leadchangegroup/us-employer-cost-2026-2027"
+    description: "Hugging Face dataset"
+  - type: url
+    value: "https://leadchangegroup.com/data/api/"
+    description: "Compliance Data API documentation"
 license: CC-BY-4.0
-type: dataset
-keywords: [payroll compliance, minimum wage, payroll taxes, SUTA, FUTA, paid leave, payroll calendar, open data, OpenAPI, United States]
+keywords:
+  - minimum wage
+  - payroll tax
+  - SUTA
+  - FUTA
+  - FICA
+  - unemployment insurance
+  - paid leave
+  - payroll calendar
+  - federal holidays
+  - payroll compliance
+  - open data
+  - OpenAPI
+  - United States
