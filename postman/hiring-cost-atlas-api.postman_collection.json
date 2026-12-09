@@ -1,16 +1,16 @@
 {
   "info": {
-    "name": "LeadChange Hiring Cost Atlas API (keyless, CC BY 4.0)",
+    "name": "LeadChange Hiring Cost Atlas API: free US payroll tax rates and federal holidays (no key)",
     "description": "# LeadChange Hiring Cost Atlas API (keyless, CC BY 4.0)\n\nFree, read-only US employer payroll data: **2027 payroll tax values by state** (unemployment insurance/SUTA wage\nbases and new-employer rates, state disability and paid-leave shares, FUTA credit reductions), **the 2027 payroll\ncalendar** (federal holidays, Federal Reserve closures, IRS deadlines, state holidays), **the yearly cost of an\nemployee by state** and **every official rule change** on record. Every value carries its official `source_url`, the\n`publisher` and the day it was last checked (`verified_at`).\n\n**No key, no sign-up, CORS open.** Open any request and click **Send**.\n\n| Request | Returns |\n|---|---|\n| `GET /states/` | Yearly employer cost of one employee in every state (a $50,000 salary and $18 an hour) |\n| `GET /states/{slug}/` | Every cost parameter for one state (e.g. `california`) |\n| `GET /payroll-tax-2027/` | 2027 payroll tax tracker: each state's values for 2026 and 2027, with status |\n| `GET /payroll-tax-2027/{code}/` | The same for one state (`ca`, `ny`, ...) |\n| `GET /payroll-calendar-2027/` | 2027 federal holidays, Fed closures, IRS deadlines, published state holidays |\n| `GET /payroll-calendar-2027/{code}/` | One list: `us` (federal) or a state code |\n| `GET /changes/` | Official rule changes: value before and after, effective date, source quote (`?since=`, `?state=`, `?format=csv`) |\n\n## Data notes\n\n- A 2027 value no agency has published yet is `null` with status \"not announced\": never estimated.\n- Every answer has `as_of` (the day the data was checked) and an `edition` block.\n- Saved examples in this collection are real responses recorded on Dec. 9, 2026; long row lists are cut to the first rows.\n- OpenAPI 3.1 and the open files: [GitHub](https://github.com/onyx-digital-holdings/us-payroll-compliance-data).\n  Dataset with DOI: [10.5281/zenodo.23587547](https://doi.org/10.5281/zenodo.23587547) ·\n  [Hugging Face](https://huggingface.co/datasets/leadchangegroup/us-employer-cost-2026-2027).\n\n## License\n\nCC BY 4.0: free for commercial use with the credit **\"Data: LeadChange Group\"** and a link to\nhttps://leadchangegroup.com/research/hiring-cost-atlas/. Reference data, not tax or legal advice.\n\n## Need more than the open data?\n\n- **[Compliance Data API](https://leadchangegroup.com/data/api/)** (the other collection in this workspace): minimum wages incl. tipped\n  cash wages and 11 cities, payroll taxes, paid leave, local employer costs, payroll calendar and rule changes, with\n  `as_of`, filters, ETag/304 and a signed daily change webhook on Pro. Free sandbox key.\n- **[2027 State & Local Payroll Tax Rates File](https://leadchangegroup.com/2027-payroll-rates-file/)**: the values that change on\n  Jan. 1, 2027 as Excel + CSV, with source and check dates per row.\n- **[Compliance Alerts](https://leadchangegroup.com/employer-law-alerts/)**: an email when a minimum wage or payroll tax rule changes\n  where you have staff.\n",
     "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
     "createdAt": "2026-12-09T18:41:20.000Z",
-    "updatedAt": "2026-12-09T18:41:20.000Z",
+    "updatedAt": "2026-12-09T19:57:36.000Z",
     "lastUpdatedBy": "60806488",
     "uid": "60806488-e570282d-10f7-4714-8390-bf66e8aead2d"
   },
   "item": [
     {
-      "name": "Employer cost by state",
+      "name": "Employer cost of an employee by state",
       "id": "2386d5dd-271e-4088-ace2-3dc25009aba1",
       "request": {
         "method": "GET",
@@ -152,7 +152,7 @@
       "uid": "60806488-ab59998f-16af-47e0-8db1-786c31ad01ae"
     },
     {
-      "name": "2027 payroll tax tracker",
+      "name": "2027 payroll tax rates by state (SUTA wage base, SDI, paid leave, FUTA credit reduction)",
       "id": "d7bfc629-89ee-43a1-aa49-2cfc4dea6c78",
       "request": {
         "method": "GET",
@@ -222,7 +222,7 @@
       "uid": "60806488-d7bfc629-89ee-43a1-aa49-2cfc4dea6c78"
     },
     {
-      "name": "2027 payroll tax values for one state",
+      "name": "2027 SUTA wage base and payroll tax rates for one state",
       "id": "0383e0d9-5112-484b-809e-7e9a19629226",
       "request": {
         "method": "GET",
@@ -294,7 +294,7 @@
       "uid": "60806488-0383e0d9-5112-484b-809e-7e9a19629226"
     },
     {
-      "name": "2027 payroll calendar",
+      "name": "2027 US federal holidays and payroll calendar",
       "id": "ffb24085-af4d-46e7-b31b-2eb45e394771",
       "request": {
         "method": "GET",
@@ -364,7 +364,7 @@
       "uid": "60806488-ffb24085-af4d-46e7-b31b-2eb45e394771"
     },
     {
-      "name": "2027 payroll calendar for one list",
+      "name": "2027 payroll calendar for one list (federal or one state)",
       "id": "86ee2bd6-8f81-4eab-8df0-5854a639d5a7",
       "request": {
         "method": "GET",
@@ -436,7 +436,7 @@
       "uid": "60806488-86ee2bd6-8f81-4eab-8df0-5854a639d5a7"
     },
     {
-      "name": "Official employer rule changes",
+      "name": "Minimum wage and payroll tax rule changes (official, dated)",
       "id": "d102bcae-5fe2-44bd-a756-0afff84e6f10",
       "request": {
         "method": "GET",

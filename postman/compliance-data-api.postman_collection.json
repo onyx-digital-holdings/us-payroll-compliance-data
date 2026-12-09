@@ -1,10 +1,10 @@
 {
   "info": {
-    "name": "LeadChange Compliance Data API v1",
+    "name": "LeadChange Compliance Data API v1: US minimum wage and payroll tax rates by state and city",
     "description": "# LeadChange Compliance Data API v1\n\nUS employer compliance data for payroll, HR and accounting software: **minimum wages** (federal, 50 states + D.C., 11\ncities, tipped cash wages and tip credits), **payroll tax parameters** (Social Security, Medicare, FUTA, each state's\nSUI/SUTA wage base, new-employer and industry rates, surcharges), **paid-leave** contribution rates and sick-leave\naccrual, **local employer taxes**, the **payroll calendar** and **every official rule change**, as JSON or CSV. Every\nrow has `source_url`, `publisher`, `verified_at` and `status` (current, announced, set_by_law, not_announced).\n\n## Get started\n\n1. `GET /` and `GET /status` need no key: send them now.\n2. Get a key at [leadchangegroup.com/data/api](https://leadchangegroup.com/data/api/): **free sandbox key** (federal + CA, FL, NY,\n   TX, WA; changes as of 30 days ago), or a paid plan for every state and city.\n3. Paste it in the collection variable `apiKey` (Authorization is set to Bearer `{{apiKey}}` for the whole\n   collection) and send any dataset request.\n\n## Parameters (datasets)\n\n| Parameter | Use |\n|---|---|\n| `jurisdiction` | Up to 60 codes: `US`, a postal code (`CA`) or a city code (`IL-chicago`) |\n| `state` | One postal code: the state and its cities |\n| `measure` | Up to 60 measure names |\n| `as_of` | The values in force on that day (e.g. `2027-01-01`) |\n| `status`, `year` | Filter by status or rules year (not with `as_of`) |\n| `effective_from`, `effective_to` | Rows that take effect in a date range |\n| `since` | Changes dated on or after a day (`/changes`) |\n| `list` | Payroll calendar list: federal_holiday, federal_reserve, irs_deadline, state_holiday |\n| `format` | `json` (default) or `csv` |\n\n## Sync without waste\n\nEvery dataset answer has an `ETag`: send it back in `If-None-Match` and an unchanged dataset answers `304` with no\nbody. Rate limit headers: `X-RateLimit-Limit`, `X-RateLimit-Remaining`, `X-RateLimit-Reset`. Errors are JSON\n(`error.status`, `error.code`, `error.message`): 400 bad parameter, 401 no or bad key, 429 limit reached\n(`Retry-After`).\n\nSaved examples are real responses recorded on Dec. 9, 2026 (the keyed requests show the real 401 answer you get\nwithout a key). OpenAPI 3.1: [GitHub](https://github.com/onyx-digital-holdings/us-payroll-compliance-data/blob/main/openapi/compliance-data-api.openapi.json).\nData license CC BY 4.0 (\"Data: LeadChange Group\"); terms: https://leadchangegroup.com/data/api/license/. Not tax or legal advice.\n\n## Related\n\n- Free keyless data: the **Hiring Cost Atlas API** collection in this workspace.\n- [2027 State & Local Payroll Tax Rates File](https://leadchangegroup.com/2027-payroll-rates-file/) (Excel + CSV) ·\n  [Compliance Alerts](https://leadchangegroup.com/employer-law-alerts/) (email when a rule changes where you have staff).\n",
     "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
     "createdAt": "2026-12-09T18:41:20.000Z",
-    "updatedAt": "2026-12-09T18:41:21.000Z",
+    "updatedAt": "2026-12-09T19:57:40.000Z",
     "lastUpdatedBy": "60806488",
     "uid": "60806488-34853f8b-6cdf-4479-b126-612d51925d3d"
   },
@@ -166,7 +166,7 @@
       "uid": "60806488-0994a1cd-bccf-46d3-bffe-69b161df6e34"
     },
     {
-      "name": "Minimum wage",
+      "name": "US minimum wage by state and city (any date)",
       "id": "3d23805c-50b0-4f51-bce2-f91d7a6162e1",
       "request": {
         "method": "GET",
@@ -350,7 +350,7 @@
       "uid": "60806488-3d23805c-50b0-4f51-bce2-f91d7a6162e1"
     },
     {
-      "name": "Payroll taxes",
+      "name": "Payroll tax rates by state: SUTA wage base, SUI rates, FUTA, FICA",
       "id": "a4fdedb6-5208-4df1-83f7-1ba7db63caa3",
       "request": {
         "method": "GET",
@@ -534,7 +534,7 @@
       "uid": "60806488-a4fdedb6-5208-4df1-83f7-1ba7db63caa3"
     },
     {
-      "name": "Paid leave contributions and accrual",
+      "name": "Paid leave contribution rates (PFML, FAMLI, TDI) and sick leave accrual",
       "id": "554757aa-6fe6-4bff-9ded-8d814fb54cb2",
       "request": {
         "method": "GET",
@@ -718,7 +718,7 @@
       "uid": "60806488-554757aa-6fe6-4bff-9ded-8d814fb54cb2"
     },
     {
-      "name": "Local employer taxes and mandates",
+      "name": "City payroll taxes and local employer mandates",
       "id": "dd63b7ba-f3ec-47b3-b194-d9bd73b4b047",
       "request": {
         "method": "GET",
@@ -902,7 +902,7 @@
       "uid": "60806488-dd63b7ba-f3ec-47b3-b194-d9bd73b4b047"
     },
     {
-      "name": "Payroll calendar",
+      "name": "US federal holidays and payroll calendar (Fed closures, IRS deadlines)",
       "id": "f102d707-7fa4-44ba-b367-d42d21a7ad5d",
       "request": {
         "method": "GET",
@@ -1050,7 +1050,7 @@
       "uid": "60806488-f102d707-7fa4-44ba-b367-d42d21a7ad5d"
     },
     {
-      "name": "Official employer rule changes",
+      "name": "Minimum wage and payroll tax rule changes (official, dated)",
       "id": "85e8389a-ea8e-4719-a38b-cceb04d959e8",
       "request": {
         "method": "GET",
