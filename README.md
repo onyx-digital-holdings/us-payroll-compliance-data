@@ -188,7 +188,8 @@ corrections@leadchangegroup.com.
   [minimum wage](https://huggingface.co/datasets/leadchangegroup/us-minimum-wage-by-state-2026-2027),
   [payroll tax rates](https://huggingface.co/datasets/leadchangegroup/us-payroll-tax-rates-suta-futa-fica-2026-2027),
   [payroll calendar](https://huggingface.co/datasets/leadchangegroup/us-federal-holidays-payroll-calendar-2027)
-- Kaggle: [US Employer Cost 2026-2027 (Hiring Cost Atlas)](https://www.kaggle.com/datasets/leadchangegroup/us-employer-cost-2026-2027-hiring-cost-atlas)
+- Kaggle: [US Minimum Wage & Payroll Tax by State 2026-2027](https://www.kaggle.com/datasets/leadchangegroup/us-employer-cost-2026-2027-hiring-cost-atlas),
+  [US Federal Holidays & Payroll Calendar 2027](https://www.kaggle.com/datasets/leadchangegroup/us-federal-holidays-payroll-calendar-2027)
 - Zenodo (versioned, DOI): <https://doi.org/10.5281/zenodo.23587547> · versioned GitHub releases:
   [onyx-digital-holdings/us-employer-cost-dataset](https://github.com/onyx-digital-holdings/us-employer-cost-dataset)
 - Postman: [public workspace](https://www.postman.com/leadchangegroup/leadchange-group-us-payroll-compliance-data-apis/overview)
