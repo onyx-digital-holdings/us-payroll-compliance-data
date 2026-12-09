@@ -1,0 +1,2022 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "LeadChange Compliance Data API",
+    "version": "v1",
+    "summary": "US minimum wages, payroll taxes, paid leave and payroll dates, each row with its official source.",
+    "description": "Read-only. Every row is a value an official source states, with that source’s page, its publisher and the day we last checked it. A sandbox key returns federal values and CA, FL, NY, TX, WA with their cities, and rule changes as of 30 days ago. Documentation: https://leadchangegroup.com/data/api/",
+    "termsOfService": "https://leadchangegroup.com/data/api/license/",
+    "contact": {
+      "name": "LeadChange Group",
+      "url": "https://leadchangegroup.com/data/api/",
+      "email": "hello@leadchangegroup.com"
+    },
+    "license": {
+      "name": "CC BY 4.0",
+      "identifier": "CC-BY-4.0"
+    }
+  },
+  "externalDocs": {
+    "description": "Documentation and quickstart",
+    "url": "https://leadchangegroup.com/data/api/"
+  },
+  "servers": [
+    {
+      "url": "https://leadchangegroup.com/api/compliance/v1"
+    }
+  ],
+  "security": [
+    {
+      "bearer": []
+    },
+    {
+      "apiKey": []
+    }
+  ],
+  "tags": [
+    {
+      "name": "Service",
+      "description": "What the API serves, its status and your usage."
+    },
+    {
+      "name": "Datasets",
+      "description": "The data: JSON or CSV, with filters."
+    }
+  ],
+  "paths": {
+    "/": {
+      "get": {
+        "operationId": "index",
+        "summary": "What the API serves",
+        "tags": [
+          "Service"
+        ],
+        "security": [],
+        "responses": {
+          "200": {
+            "description": "The datasets, their URLs and the license.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/status": {
+      "get": {
+        "operationId": "status",
+        "summary": "Live status",
+        "description": "Rows per dataset, the newest and oldest check, and the data edition, read from the data itself.",
+        "tags": [
+          "Service"
+        ],
+        "security": [],
+        "responses": {
+          "200": {
+            "description": "Operational or degraded.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Status"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "The data could not be read right now.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/minimum-wage": {
+      "get": {
+        "operationId": "minimumWage",
+        "summary": "Minimum wage",
+        "description": "The federal, state (50 states and D.C.) and city minimum wages in force and the scheduled ones an official source has announced or set by law, a mid-year step where one is set, and each state’s tipped cash wage and maximum tip credit from the U.S. Department of Labor’s state table.",
+        "tags": [
+          "Datasets"
+        ],
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/jurisdiction"
+          },
+          {
+            "$ref": "#/components/parameters/state"
+          },
+          {
+            "$ref": "#/components/parameters/measure"
+          },
+          {
+            "$ref": "#/components/parameters/status"
+          },
+          {
+            "$ref": "#/components/parameters/year"
+          },
+          {
+            "$ref": "#/components/parameters/effective_from"
+          },
+          {
+            "$ref": "#/components/parameters/effective_to"
+          },
+          {
+            "$ref": "#/components/parameters/as_of"
+          },
+          {
+            "$ref": "#/components/parameters/format"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Minimum wage: the rows that match, each with its official source and check date.",
+            "headers": {
+              "X-RateLimit-Limit": {
+                "description": "Requests a minute this key may make.",
+                "schema": {
+                  "type": "integer"
+                }
+              },
+              "X-RateLimit-Remaining": {
+                "description": "Requests left in this minute.",
+                "schema": {
+                  "type": "integer"
+                }
+              },
+              "X-RateLimit-Reset": {
+                "description": "Seconds until the minute’s count restarts.",
+                "schema": {
+                  "type": "integer"
+                }
+              },
+              "ETag": {
+                "description": "SHA-256 of the body: send it back in `If-None-Match`.",
+                "schema": {
+                  "type": "string"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "allOf": [
+                    {
+                      "$ref": "#/components/schemas/Answer"
+                    },
+                    {
+                      "type": "object",
+                      "properties": {
+                        "count": {
+                          "type": "integer"
+                        },
+                        "data_checked": {
+                          "$ref": "#/components/schemas/Checked"
+                        },
+                        "columns": {
+                          "type": "array",
+                          "items": {
+                            "type": "string"
+                          }
+                        },
+                        "rows": {
+                          "type": "array",
+                          "items": {
+                            "$ref": "#/components/schemas/ValueRow"
+                          }
+                        }
+                      },
+                      "required": [
+                        "count",
+                        "data_checked",
+                        "columns",
+                        "rows"
+                      ]
+                    }
+                  ]
+                }
+              },
+              "text/csv": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "304": {
+            "description": "Not modified: the `If-None-Match` ETag still matches."
+          },
+          "400": {
+            "description": "A parameter the endpoint does not read, or a bad code or date (the reason is in the message).",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "No key, or a key that is not valid.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "The key’s per-minute or daily limit is reached (`Retry-After` says when to try again).",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "The data could not be read right now.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/payroll-taxes": {
+      "get": {
+        "operationId": "payrollTaxes",
+        "summary": "Payroll taxes",
+        "description": "Social Security and Medicare rates and the Social Security wage base; the FUTA rate, credit, wage base and credit reductions; each state’s unemployment insurance taxable wage base, new-employer rate (with the industry rates a state sets) and the surcharges a state publishes.",
+        "tags": [
+          "Datasets"
+        ],
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/jurisdiction"
+          },
+          {
+            "$ref": "#/components/parameters/state"
+          },
+          {
+            "$ref": "#/components/parameters/measure"
+          },
+          {
+            "$ref": "#/components/parameters/status"
+          },
+          {
+            "$ref": "#/components/parameters/year"
+          },
+          {
+            "$ref": "#/components/parameters/effective_from"
+          },
+          {
+            "$ref": "#/components/parameters/effective_to"
+          },
+          {
+            "$ref": "#/components/parameters/as_of"
+          },
+          {
+            "$ref": "#/components/parameters/format"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Payroll taxes: the rows that match, each with its official source and check date.",
+            "headers": {
+              "X-RateLimit-Limit": {
+                "description": "Requests a minute this key may make.",
+                "schema": {
+                  "type": "integer"
+                }
+              },
+              "X-RateLimit-Remaining": {
+                "description": "Requests left in this minute.",
+                "schema": {
+                  "type": "integer"
+                }
+              },
+              "X-RateLimit-Reset": {
+                "description": "Seconds until the minute’s count restarts.",
+                "schema": {
+                  "type": "integer"
+                }
+              },
+              "ETag": {
+                "description": "SHA-256 of the body: send it back in `If-None-Match`.",
+                "schema": {
+                  "type": "string"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "allOf": [
+                    {
+                      "$ref": "#/components/schemas/Answer"
+                    },
+                    {
+                      "type": "object",
+                      "properties": {
+                        "count": {
+                          "type": "integer"
+                        },
+                        "data_checked": {
+                          "$ref": "#/components/schemas/Checked"
+                        },
+                        "columns": {
+                          "type": "array",
+                          "items": {
+                            "type": "string"
+                          }
+                        },
+                        "rows": {
+                          "type": "array",
+                          "items": {
+                            "$ref": "#/components/schemas/ValueRow"
+                          }
+                        }
+                      },
+                      "required": [
+                        "count",
+                        "data_checked",
+                        "columns",
+                        "rows"
+                      ]
+                    }
+                  ]
+                }
+              },
+              "text/csv": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "304": {
+            "description": "Not modified: the `If-None-Match` ETag still matches."
+          },
+          "400": {
+            "description": "A parameter the endpoint does not read, or a bad code or date (the reason is in the message).",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "No key, or a key that is not valid.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "The key’s per-minute or daily limit is reached (`Retry-After` says when to try again).",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "The data could not be read right now.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/paid-leave": {
+      "get": {
+        "operationId": "paidLeave",
+        "summary": "Paid leave contributions and accrual",
+        "description": "The employer contribution rates of state paid family and medical leave and disability programs (PFML, FAMLI, TDI), and the paid sick leave accrual rate and yearly cap of the states that mandate it, by employer size.",
+        "tags": [
+          "Datasets"
+        ],
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/jurisdiction"
+          },
+          {
+            "$ref": "#/components/parameters/state"
+          },
+          {
+            "$ref": "#/components/parameters/measure"
+          },
+          {
+            "$ref": "#/components/parameters/status"
+          },
+          {
+            "$ref": "#/components/parameters/year"
+          },
+          {
+            "$ref": "#/components/parameters/effective_from"
+          },
+          {
+            "$ref": "#/components/parameters/effective_to"
+          },
+          {
+            "$ref": "#/components/parameters/as_of"
+          },
+          {
+            "$ref": "#/components/parameters/format"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Paid leave contributions and accrual: the rows that match, each with its official source and check date.",
+            "headers": {
+              "X-RateLimit-Limit": {
+                "description": "Requests a minute this key may make.",
+                "schema": {
+                  "type": "integer"
+                }
+              },
+              "X-RateLimit-Remaining": {
+                "description": "Requests left in this minute.",
+                "schema": {
+                  "type": "integer"
+                }
+              },
+              "X-RateLimit-Reset": {
+                "description": "Seconds until the minute’s count restarts.",
+                "schema": {
+                  "type": "integer"
+                }
+              },
+              "ETag": {
+                "description": "SHA-256 of the body: send it back in `If-None-Match`.",
+                "schema": {
+                  "type": "string"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "allOf": [
+                    {
+                      "$ref": "#/components/schemas/Answer"
+                    },
+                    {
+                      "type": "object",
+                      "properties": {
+                        "count": {
+                          "type": "integer"
+                        },
+                        "data_checked": {
+                          "$ref": "#/components/schemas/Checked"
+                        },
+                        "columns": {
+                          "type": "array",
+                          "items": {
+                            "type": "string"
+                          }
+                        },
+                        "rows": {
+                          "type": "array",
+                          "items": {
+                            "$ref": "#/components/schemas/ValueRow"
+                          }
+                        }
+                      },
+                      "required": [
+                        "count",
+                        "data_checked",
+                        "columns",
+                        "rows"
+                      ]
+                    }
+                  ]
+                }
+              },
+              "text/csv": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "304": {
+            "description": "Not modified: the `If-None-Match` ETag still matches."
+          },
+          "400": {
+            "description": "A parameter the endpoint does not read, or a bad code or date (the reason is in the message).",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "No key, or a key that is not valid.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "The key’s per-minute or daily limit is reached (`Retry-After` says when to try again).",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "The data could not be read right now.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/local-employer-costs": {
+      "get": {
+        "operationId": "localEmployerCosts",
+        "summary": "Local employer taxes and mandates",
+        "description": "City and transit-district payroll taxes (Denver occupational privilege tax, Jersey City payroll tax, the New York MCTMT threshold, the TriMet transit tax) and the San Francisco Health Care Security Ordinance expenditure rates.",
+        "tags": [
+          "Datasets"
+        ],
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/jurisdiction"
+          },
+          {
+            "$ref": "#/components/parameters/state"
+          },
+          {
+            "$ref": "#/components/parameters/measure"
+          },
+          {
+            "$ref": "#/components/parameters/status"
+          },
+          {
+            "$ref": "#/components/parameters/year"
+          },
+          {
+            "$ref": "#/components/parameters/effective_from"
+          },
+          {
+            "$ref": "#/components/parameters/effective_to"
+          },
+          {
+            "$ref": "#/components/parameters/as_of"
+          },
+          {
+            "$ref": "#/components/parameters/format"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Local employer taxes and mandates: the rows that match, each with its official source and check date.",
+            "headers": {
+              "X-RateLimit-Limit": {
+                "description": "Requests a minute this key may make.",
+                "schema": {
+                  "type": "integer"
+                }
+              },
+              "X-RateLimit-Remaining": {
+                "description": "Requests left in this minute.",
+                "schema": {
+                  "type": "integer"
+                }
+              },
+              "X-RateLimit-Reset": {
+                "description": "Seconds until the minute’s count restarts.",
+                "schema": {
+                  "type": "integer"
+                }
+              },
+              "ETag": {
+                "description": "SHA-256 of the body: send it back in `If-None-Match`.",
+                "schema": {
+                  "type": "string"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "allOf": [
+                    {
+                      "$ref": "#/components/schemas/Answer"
+                    },
+                    {
+                      "type": "object",
+                      "properties": {
+                        "count": {
+                          "type": "integer"
+                        },
+                        "data_checked": {
+                          "$ref": "#/components/schemas/Checked"
+                        },
+                        "columns": {
+                          "type": "array",
+                          "items": {
+                            "type": "string"
+                          }
+                        },
+                        "rows": {
+                          "type": "array",
+                          "items": {
+                            "$ref": "#/components/schemas/ValueRow"
+                          }
+                        }
+                      },
+                      "required": [
+                        "count",
+                        "data_checked",
+                        "columns",
+                        "rows"
+                      ]
+                    }
+                  ]
+                }
+              },
+              "text/csv": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "304": {
+            "description": "Not modified: the `If-None-Match` ETag still matches."
+          },
+          "400": {
+            "description": "A parameter the endpoint does not read, or a bad code or date (the reason is in the message).",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "No key, or a key that is not valid.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "The key’s per-minute or daily limit is reached (`Retry-After` says when to try again).",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "The data could not be read right now.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/payroll-calendar": {
+      "get": {
+        "operationId": "payrollCalendar",
+        "summary": "Payroll calendar",
+        "description": "Federal holidays, the days the Federal Reserve Banks close, IRS employment tax deadlines and the state holidays of the states whose official list is published, each with its official source.",
+        "tags": [
+          "Datasets"
+        ],
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/jurisdiction"
+          },
+          {
+            "$ref": "#/components/parameters/state"
+          },
+          {
+            "$ref": "#/components/parameters/list"
+          },
+          {
+            "$ref": "#/components/parameters/effective_from"
+          },
+          {
+            "$ref": "#/components/parameters/effective_to"
+          },
+          {
+            "$ref": "#/components/parameters/format"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Payroll calendar: the rows that match, each with its official source and check date.",
+            "headers": {
+              "X-RateLimit-Limit": {
+                "description": "Requests a minute this key may make.",
+                "schema": {
+                  "type": "integer"
+                }
+              },
+              "X-RateLimit-Remaining": {
+                "description": "Requests left in this minute.",
+                "schema": {
+                  "type": "integer"
+                }
+              },
+              "X-RateLimit-Reset": {
+                "description": "Seconds until the minute’s count restarts.",
+                "schema": {
+                  "type": "integer"
+                }
+              },
+              "ETag": {
+                "description": "SHA-256 of the body: send it back in `If-None-Match`.",
+                "schema": {
+                  "type": "string"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "allOf": [
+                    {
+                      "$ref": "#/components/schemas/Answer"
+                    },
+                    {
+                      "type": "object",
+                      "properties": {
+                        "count": {
+                          "type": "integer"
+                        },
+                        "data_checked": {
+                          "$ref": "#/components/schemas/Checked"
+                        },
+                        "columns": {
+                          "type": "array",
+                          "items": {
+                            "type": "string"
+                          }
+                        },
+                        "rows": {
+                          "type": "array",
+                          "items": {
+                            "$ref": "#/components/schemas/CalendarRow"
+                          }
+                        },
+                        "year": {
+                          "type": "integer"
+                        }
+                      },
+                      "required": [
+                        "count",
+                        "data_checked",
+                        "columns",
+                        "rows",
+                        "year"
+                      ]
+                    }
+                  ]
+                }
+              },
+              "text/csv": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "304": {
+            "description": "Not modified: the `If-None-Match` ETag still matches."
+          },
+          "400": {
+            "description": "A parameter the endpoint does not read, or a bad code or date (the reason is in the message).",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "No key, or a key that is not valid.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "The key’s per-minute or daily limit is reached (`Retry-After` says when to try again).",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "The data could not be read right now.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/changes": {
+      "get": {
+        "operationId": "ruleChanges",
+        "summary": "Official employer rule changes",
+        "description": "Each official change to a state or federal employer payroll value or minimum wage on our record: the value before and after, the day it takes effect, the day of the notice (or the first day it was on our record), the source’s own words and whether a later check still found them.",
+        "tags": [
+          "Datasets"
+        ],
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/jurisdiction"
+          },
+          {
+            "$ref": "#/components/parameters/state"
+          },
+          {
+            "$ref": "#/components/parameters/measure"
+          },
+          {
+            "$ref": "#/components/parameters/since"
+          },
+          {
+            "$ref": "#/components/parameters/effective_from"
+          },
+          {
+            "$ref": "#/components/parameters/effective_to"
+          },
+          {
+            "$ref": "#/components/parameters/format"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Official employer rule changes: the rows that match, each with its official source and check date.",
+            "headers": {
+              "X-RateLimit-Limit": {
+                "description": "Requests a minute this key may make.",
+                "schema": {
+                  "type": "integer"
+                }
+              },
+              "X-RateLimit-Remaining": {
+                "description": "Requests left in this minute.",
+                "schema": {
+                  "type": "integer"
+                }
+              },
+              "X-RateLimit-Reset": {
+                "description": "Seconds until the minute’s count restarts.",
+                "schema": {
+                  "type": "integer"
+                }
+              },
+              "ETag": {
+                "description": "SHA-256 of the body: send it back in `If-None-Match`.",
+                "schema": {
+                  "type": "string"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "allOf": [
+                    {
+                      "$ref": "#/components/schemas/Answer"
+                    },
+                    {
+                      "type": "object",
+                      "properties": {
+                        "count": {
+                          "type": "integer"
+                        },
+                        "data_checked": {
+                          "$ref": "#/components/schemas/Checked"
+                        },
+                        "columns": {
+                          "type": "array",
+                          "items": {
+                            "type": "string"
+                          }
+                        },
+                        "rows": {
+                          "type": "array",
+                          "items": {
+                            "$ref": "#/components/schemas/ChangeRow"
+                          }
+                        }
+                      },
+                      "required": [
+                        "count",
+                        "data_checked",
+                        "columns",
+                        "rows"
+                      ]
+                    }
+                  ]
+                }
+              },
+              "text/csv": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "304": {
+            "description": "Not modified: the `If-None-Match` ETag still matches."
+          },
+          "400": {
+            "description": "A parameter the endpoint does not read, or a bad code or date (the reason is in the message).",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "No key, or a key that is not valid.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "The key’s per-minute or daily limit is reached (`Retry-After` says when to try again).",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "The data could not be read right now.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/jurisdictions": {
+      "get": {
+        "operationId": "jurisdictions",
+        "summary": "Jurisdictions",
+        "description": "Every jurisdiction with rows, and the datasets that have rows for it.",
+        "tags": [
+          "Datasets"
+        ],
+        "responses": {
+          "200": {
+            "description": "The jurisdictions.",
+            "headers": {
+              "X-RateLimit-Limit": {
+                "description": "Requests a minute this key may make.",
+                "schema": {
+                  "type": "integer"
+                }
+              },
+              "X-RateLimit-Remaining": {
+                "description": "Requests left in this minute.",
+                "schema": {
+                  "type": "integer"
+                }
+              },
+              "X-RateLimit-Reset": {
+                "description": "Seconds until the minute’s count restarts.",
+                "schema": {
+                  "type": "integer"
+                }
+              },
+              "ETag": {
+                "description": "SHA-256 of the body: send it back in `If-None-Match`.",
+                "schema": {
+                  "type": "string"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          },
+          "304": {
+            "description": "Not modified: the `If-None-Match` ETag still matches."
+          },
+          "400": {
+            "description": "A parameter the endpoint does not read, or a bad code or date (the reason is in the message).",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "No key, or a key that is not valid.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "The key’s per-minute or daily limit is reached (`Retry-After` says when to try again).",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "The data could not be read right now.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/usage": {
+      "get": {
+        "operationId": "usage",
+        "summary": "Your key’s usage",
+        "description": "The key’s limits, today’s count and its last 31 UTC days of requests.",
+        "tags": [
+          "Service"
+        ],
+        "responses": {
+          "200": {
+            "description": "The key’s usage.",
+            "headers": {
+              "X-RateLimit-Limit": {
+                "description": "Requests a minute this key may make.",
+                "schema": {
+                  "type": "integer"
+                }
+              },
+              "X-RateLimit-Remaining": {
+                "description": "Requests left in this minute.",
+                "schema": {
+                  "type": "integer"
+                }
+              },
+              "X-RateLimit-Reset": {
+                "description": "Seconds until the minute’s count restarts.",
+                "schema": {
+                  "type": "integer"
+                }
+              },
+              "ETag": {
+                "description": "SHA-256 of the body: send it back in `If-None-Match`.",
+                "schema": {
+                  "type": "string"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          },
+          "304": {
+            "description": "Not modified: the `If-None-Match` ETag still matches."
+          },
+          "400": {
+            "description": "A parameter the endpoint does not read, or a bad code or date (the reason is in the message).",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "No key, or a key that is not valid.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "The key’s per-minute or daily limit is reached (`Retry-After` says when to try again).",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "The data could not be read right now.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "webhooks": {
+    "compliance.rows": {
+      "post": {
+        "operationId": "complianceRows",
+        "summary": "Rows created, changed or removed",
+        "description": "Sent after the daily sync, up to 500 events a POST, signed: `X-LeadChange-Signature: t=<unix>,v1=<HMAC-SHA256 of \"<t>.<body>\">`. A 2xx answer moves the cursor.",
+        "parameters": [
+          {
+            "name": "X-LeadChange-Signature",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "X-LeadChange-Event",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "compliance.rows",
+                "compliance.test"
+              ]
+            }
+          },
+          {
+            "name": "X-LeadChange-Delivery",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Delivery"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Any 2xx: delivered."
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "securitySchemes": {
+      "bearer": {
+        "type": "http",
+        "scheme": "bearer",
+        "description": "Authorization: Bearer <key>"
+      },
+      "apiKey": {
+        "type": "apiKey",
+        "in": "header",
+        "name": "X-API-Key"
+      }
+    },
+    "parameters": {
+      "jurisdiction": {
+        "name": "jurisdiction",
+        "in": "query",
+        "required": false,
+        "description": "Up to 60 codes, comma-separated: `US`, a postal code (`CA`) or a city code (`IL-chicago`).",
+        "schema": {
+          "type": "string",
+          "pattern": "^(US|[A-Z]{2}(-[a-z0-9]+)*)(,(US|[A-Z]{2}(-[a-z0-9]+)*))*$"
+        }
+      },
+      "state": {
+        "name": "state",
+        "in": "query",
+        "required": false,
+        "description": "One two-letter postal code: the state and its cities (`US` for federal rows on rule-changes).",
+        "schema": {
+          "type": "string",
+          "pattern": "^[A-Z]{2}$"
+        }
+      },
+      "measure": {
+        "name": "measure",
+        "in": "query",
+        "required": false,
+        "description": "Up to 60 measure names, comma-separated.",
+        "schema": {
+          "type": "string",
+          "pattern": "^[a-z0-9_-]{1,90}(,[a-z0-9_-]{1,90})*$"
+        }
+      },
+      "status": {
+        "name": "status",
+        "in": "query",
+        "required": false,
+        "description": "One or more of current, announced, set_by_law, not_announced, comma-separated. Not with `as_of`.",
+        "schema": {
+          "type": "string"
+        }
+      },
+      "year": {
+        "name": "year",
+        "in": "query",
+        "required": false,
+        "description": "The rules year (four digits). Not with `as_of`.",
+        "schema": {
+          "type": "integer"
+        }
+      },
+      "effective_from": {
+        "name": "effective_from",
+        "in": "query",
+        "required": false,
+        "description": "Rows that take effect on or after this day.",
+        "schema": {
+          "type": "string",
+          "format": "date"
+        }
+      },
+      "effective_to": {
+        "name": "effective_to",
+        "in": "query",
+        "required": false,
+        "description": "Rows that take effect on or before this day.",
+        "schema": {
+          "type": "string",
+          "format": "date"
+        }
+      },
+      "as_of": {
+        "name": "as_of",
+        "in": "query",
+        "required": false,
+        "description": "The values in force on this day (from Jan. 1 of the year in force).",
+        "schema": {
+          "type": "string",
+          "format": "date"
+        }
+      },
+      "since": {
+        "name": "since",
+        "in": "query",
+        "required": false,
+        "description": "The changes dated on or after this day.",
+        "schema": {
+          "type": "string",
+          "format": "date"
+        }
+      },
+      "list": {
+        "name": "list",
+        "in": "query",
+        "required": false,
+        "description": "One or more of federal_holiday, federal_reserve, irs_deadline, state_holiday, comma-separated.",
+        "schema": {
+          "type": "string",
+          "pattern": "^[a-z_]{1,40}(,[a-z_]{1,40})*$"
+        }
+      },
+      "format": {
+        "name": "format",
+        "in": "query",
+        "required": false,
+        "description": "json (the default) or csv.",
+        "schema": {
+          "type": "string",
+          "enum": [
+            "json",
+            "csv"
+          ]
+        }
+      }
+    },
+    "schemas": {
+      "ValueRow": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "dataset": {
+            "type": "string",
+            "enum": [
+              "minimum-wage",
+              "payroll-taxes",
+              "paid-leave",
+              "local-employer-costs"
+            ]
+          },
+          "jurisdiction": {
+            "type": "string",
+            "description": "`US`, a postal code (`CA`) or a city code: the postal code and the city slug (`IL-chicago`)."
+          },
+          "jurisdiction_type": {
+            "type": "string",
+            "enum": [
+              "federal",
+              "state",
+              "city"
+            ]
+          },
+          "jurisdiction_name": {
+            "type": "string"
+          },
+          "state": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "The postal code of the state (a city’s state); null for federal rows."
+          },
+          "state_fips": {
+            "type": "string"
+          },
+          "measure": {
+            "type": "string"
+          },
+          "year": {
+            "type": "integer"
+          },
+          "value": {
+            "type": [
+              "number",
+              "null"
+            ],
+            "description": "Null only on a `not_announced` row: no official value yet (never a zero, never a carried value)."
+          },
+          "unit": {
+            "type": "string"
+          },
+          "effective": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "date",
+            "description": "The day the value takes effect, as the source states it."
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "current",
+              "announced",
+              "set_by_law",
+              "not_announced"
+            ]
+          },
+          "value_in_effect": {
+            "type": [
+              "number",
+              "null"
+            ],
+            "description": "On a `not_announced` row, the value in force now."
+          },
+          "notes": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "source_url": {
+            "type": "string",
+            "format": "uri"
+          },
+          "publisher": {
+            "type": "string"
+          },
+          "verified_at": {
+            "type": "string",
+            "format": "date",
+            "description": "The day we last checked the source."
+          },
+          "quote": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "The source’s own words, where we keep them for this value."
+          }
+        },
+        "required": [
+          "id",
+          "dataset",
+          "jurisdiction",
+          "jurisdiction_type",
+          "jurisdiction_name",
+          "state",
+          "state_fips",
+          "measure",
+          "year",
+          "value",
+          "unit",
+          "effective",
+          "status",
+          "value_in_effect",
+          "notes",
+          "source_url",
+          "publisher",
+          "verified_at",
+          "quote"
+        ]
+      },
+      "CalendarRow": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "dataset": {
+            "type": "string",
+            "const": "payroll-calendar"
+          },
+          "jurisdiction": {
+            "type": "string"
+          },
+          "list": {
+            "type": "string",
+            "description": "federal_holiday, federal_reserve, irs_deadline or state_holiday."
+          },
+          "date": {
+            "type": "string",
+            "format": "date"
+          },
+          "weekday": {
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          },
+          "detail": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "source_url": {
+            "type": "string",
+            "format": "uri"
+          },
+          "publisher": {
+            "type": "string"
+          },
+          "verified_at": {
+            "type": "string",
+            "format": "date"
+          },
+          "quote": {
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        },
+        "required": [
+          "id",
+          "dataset",
+          "jurisdiction",
+          "list",
+          "date",
+          "weekday",
+          "name",
+          "detail",
+          "source_url",
+          "publisher",
+          "verified_at",
+          "quote"
+        ]
+      },
+      "ChangeRow": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "dataset": {
+            "type": "string",
+            "const": "rule-changes"
+          },
+          "state": {
+            "type": "string",
+            "description": "Postal code; `US` for a federal value."
+          },
+          "parameter": {
+            "type": "string"
+          },
+          "label": {
+            "type": "string"
+          },
+          "unit": {
+            "type": "string",
+            "enum": [
+              "usd",
+              "pct",
+              "usd_hour"
+            ]
+          },
+          "old_value": {
+            "type": [
+              "number",
+              "null"
+            ],
+            "description": "The value in force before; null: the program did not exist."
+          },
+          "new_value": {
+            "type": [
+              "number",
+              "null"
+            ],
+            "description": "Null while no official new value has been read."
+          },
+          "old_derivation": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "An Atlas calculation on the source’s figures, not a quote."
+          },
+          "new_derivation": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "effective": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "date"
+          },
+          "date": {
+            "type": "string",
+            "format": "date",
+            "description": "The day of the notice, or the first day the change was on our record."
+          },
+          "date_basis": {
+            "type": "string",
+            "enum": [
+              "announced",
+              "first_seen"
+            ]
+          },
+          "announced": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "date"
+          },
+          "first_seen": {
+            "type": "string",
+            "format": "date"
+          },
+          "detected": {
+            "type": "string",
+            "enum": [
+              "page_change",
+              "quote_check",
+              "recorded"
+            ]
+          },
+          "source_read_since": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "date"
+          },
+          "quote": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "source_url": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "uri"
+          },
+          "publisher": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "verified": {
+            "type": "boolean"
+          },
+          "verified_by": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "enum": [
+              "quote_check",
+              "manual",
+              null
+            ]
+          },
+          "verified_on": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "date"
+          },
+          "evidence_hash": {
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        },
+        "required": [
+          "id",
+          "dataset",
+          "state",
+          "parameter",
+          "label",
+          "unit",
+          "old_value",
+          "new_value",
+          "old_derivation",
+          "new_derivation",
+          "effective",
+          "date",
+          "date_basis",
+          "announced",
+          "first_seen",
+          "detected",
+          "source_read_since",
+          "quote",
+          "source_url",
+          "publisher",
+          "verified",
+          "verified_by",
+          "verified_on",
+          "evidence_hash"
+        ]
+      },
+      "Checked": {
+        "type": "object",
+        "properties": {
+          "newest": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "date"
+          },
+          "oldest": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "date"
+          }
+        },
+        "required": [
+          "newest",
+          "oldest"
+        ]
+      },
+      "Error": {
+        "type": "object",
+        "properties": {
+          "error": {
+            "type": "object",
+            "properties": {
+              "status": {
+                "type": "integer"
+              },
+              "code": {
+                "type": "string"
+              },
+              "message": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "status",
+              "code",
+              "message"
+            ]
+          }
+        },
+        "required": [
+          "error"
+        ]
+      },
+      "Answer": {
+        "type": "object",
+        "properties": {
+          "api_version": {
+            "type": "string"
+          },
+          "dataset": {
+            "type": "string",
+            "enum": [
+              "minimum-wage",
+              "payroll-taxes",
+              "paid-leave",
+              "local-employer-costs",
+              "payroll-calendar",
+              "rule-changes"
+            ]
+          },
+          "title": {
+            "type": "string"
+          },
+          "about": {
+            "type": "string"
+          },
+          "query": {
+            "type": "object",
+            "additionalProperties": {
+              "type": "string"
+            }
+          },
+          "sandbox": {
+            "type": "boolean"
+          },
+          "edition": {
+            "type": "object"
+          },
+          "attribution": {
+            "type": "string"
+          },
+          "license": {
+            "type": "object"
+          }
+        },
+        "required": [
+          "api_version",
+          "dataset",
+          "title",
+          "about",
+          "query",
+          "sandbox",
+          "edition",
+          "attribution",
+          "license"
+        ]
+      },
+      "Status": {
+        "type": "object",
+        "properties": {
+          "api_version": {
+            "type": "string"
+          },
+          "state": {
+            "type": "string",
+            "enum": [
+              "operational",
+              "degraded"
+            ]
+          },
+          "edition": {
+            "type": "object"
+          },
+          "datasets": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string",
+                  "enum": [
+                    "minimum-wage",
+                    "payroll-taxes",
+                    "paid-leave",
+                    "local-employer-costs",
+                    "payroll-calendar",
+                    "rule-changes"
+                  ]
+                },
+                "rows": {
+                  "type": "integer"
+                },
+                "checked": {
+                  "$ref": "#/components/schemas/Checked"
+                }
+              },
+              "required": [
+                "id",
+                "rows",
+                "checked"
+              ]
+            }
+          }
+        },
+        "required": [
+          "api_version",
+          "state",
+          "edition",
+          "datasets"
+        ]
+      },
+      "Delivery": {
+        "type": "object",
+        "properties": {
+          "type": {
+            "type": "string",
+            "enum": [
+              "compliance.rows",
+              "compliance.test"
+            ]
+          },
+          "api_version": {
+            "type": "string"
+          },
+          "webhook_id": {
+            "type": "integer"
+          },
+          "sent_at": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "count": {
+            "type": "integer"
+          },
+          "events": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "integer"
+                },
+                "at": {
+                  "type": "string",
+                  "format": "date-time"
+                },
+                "dataset": {
+                  "type": "string",
+                  "enum": [
+                    "minimum-wage",
+                    "payroll-taxes",
+                    "paid-leave",
+                    "local-employer-costs",
+                    "payroll-calendar",
+                    "rule-changes"
+                  ]
+                },
+                "row_id": {
+                  "type": "string"
+                },
+                "kind": {
+                  "type": "string",
+                  "enum": [
+                    "created",
+                    "changed",
+                    "removed"
+                  ]
+                },
+                "row": {
+                  "type": [
+                    "object",
+                    "null"
+                  ]
+                },
+                "previous": {
+                  "type": [
+                    "object",
+                    "null"
+                  ]
+                }
+              },
+              "required": [
+                "id",
+                "at",
+                "dataset",
+                "row_id",
+                "kind",
+                "row",
+                "previous"
+              ]
+            }
+          }
+        },
+        "required": [
+          "type",
+          "api_version",
+          "webhook_id",
+          "sent_at",
+          "count",
+          "events"
+        ]
+      }
+    }
+  }
+}

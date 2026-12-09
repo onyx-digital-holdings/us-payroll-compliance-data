@@ -1,0 +1,880 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "LeadChange Hiring Cost Atlas API",
+    "version": "v1",
+    "summary": "Keyless, read-only US employer cost data: 2027 payroll tax values, the payroll calendar, employer cost by state and official rule changes.",
+    "description": "Open data from the LeadChange Group Hiring Cost Atlas, CC BY 4.0. No key, no sign-up; answers are cached at the edge and allow any origin (CORS). Every value carries its official source URL, the publisher and the day it was last checked. Credit: \"Data: LeadChange Group\" with a link to https://leadchangegroup.com/research/hiring-cost-atlas/.\n\nFor filters by date (`as_of`), every dataset with ETags, tipped wages, city minimum wages and signed webhooks, see the keyed Compliance Data API: https://leadchangegroup.com/data/api/ (free sandbox key).",
+    "termsOfService": "https://leadchangegroup.com/research/hiring-cost-atlas/",
+    "contact": {
+      "name": "LeadChange Group",
+      "url": "https://leadchangegroup.com/research/hiring-cost-atlas/",
+      "email": "hello@leadchangegroup.com"
+    },
+    "license": {
+      "name": "CC BY 4.0",
+      "identifier": "CC-BY-4.0"
+    },
+    "x-logo": {
+      "url": "https://leadchangegroup.com/apple-touch-icon.png"
+    }
+  },
+  "externalDocs": {
+    "description": "Hiring Cost Atlas: methodology, files and API",
+    "url": "https://leadchangegroup.com/research/hiring-cost-atlas/"
+  },
+  "servers": [
+    {
+      "url": "https://leadchangegroup.com/api/hiring-cost-atlas/v1"
+    }
+  ],
+  "security": [],
+  "tags": [
+    {
+      "name": "Atlas",
+      "description": "Keyless open data, CC BY 4.0."
+    }
+  ],
+  "paths": {
+    "/states/": {
+      "get": {
+        "operationId": "listStates",
+        "tags": [
+          "Atlas"
+        ],
+        "summary": "Employer cost by state",
+        "description": "The yearly cost of one employee for a new employer in each state and D.C. (a $50,000 salary and $18 an hour), with the overhead share and links to each state's parameters.",
+        "responses": {
+          "200": {
+            "description": "The 50 states and D.C., ranked.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/StatesIndex"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/states/{slug}/": {
+      "get": {
+        "operationId": "getState",
+        "tags": [
+          "Atlas"
+        ],
+        "summary": "One state's cost parameters",
+        "description": "Every parameter the Atlas uses for one state (unemployment insurance, paid leave, workers' compensation, health premiums, overtime, cities), for the current and next year, with the federal values and their sources.",
+        "parameters": [
+          {
+            "name": "slug",
+            "in": "path",
+            "required": true,
+            "description": "Lowercase state name with hyphens: `california`, `new-york`, `district-of-columbia`.",
+            "schema": {
+              "type": "string",
+              "pattern": "^[a-z]+(-[a-z]+)*$"
+            },
+            "example": "california"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "The state's parameters.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/StateDetail"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Unknown code or slug.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/payroll-tax-2027/": {
+      "get": {
+        "operationId": "listPayrollTax2027",
+        "tags": [
+          "Atlas"
+        ],
+        "summary": "2027 payroll tax tracker",
+        "description": "Federal and state payroll values for 2026 and 2027 (Social Security wage base, unemployment insurance wage bases and new-employer rates, employer and employee paid-leave contributions), with each value's status: announced, set by law or pending.",
+        "responses": {
+          "200": {
+            "description": "Every tracked row.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Tracker"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/payroll-tax-2027/{code}/": {
+      "get": {
+        "operationId": "getPayrollTax2027",
+        "tags": [
+          "Atlas"
+        ],
+        "summary": "2027 payroll tax values for one state",
+        "parameters": [
+          {
+            "name": "code",
+            "in": "path",
+            "required": true,
+            "description": "Two-letter postal code, case-insensitive (`ca`), or `us` for the federal values.",
+            "schema": {
+              "type": "string",
+              "pattern": "^[A-Za-z]{2}$"
+            },
+            "example": "ca"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "The state's rows.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Tracker"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Unknown code or slug.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/payroll-calendar-2027/": {
+      "get": {
+        "operationId": "listPayrollCalendar2027",
+        "tags": [
+          "Atlas"
+        ],
+        "summary": "2027 payroll calendar",
+        "description": "Federal holidays (OPM), the days the Federal Reserve Banks close, IRS employment tax deadlines and the state holidays of the states whose official list is published, each with its official source.",
+        "responses": {
+          "200": {
+            "description": "Every calendar row.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Calendar"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/payroll-calendar-2027/{code}/": {
+      "get": {
+        "operationId": "getPayrollCalendar2027",
+        "tags": [
+          "Atlas"
+        ],
+        "summary": "2027 payroll calendar for one list",
+        "parameters": [
+          {
+            "name": "code",
+            "in": "path",
+            "required": true,
+            "description": "`us` for the federal, Federal Reserve and IRS rows, or a state's postal code (`ny`) for its published holiday list (see `states_with_list`).",
+            "schema": {
+              "type": "string",
+              "pattern": "^[A-Za-z]{2}$"
+            },
+            "example": "us"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "The list's rows.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Calendar"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Unknown code or slug.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/changes/": {
+      "get": {
+        "operationId": "listChanges",
+        "tags": [
+          "Atlas"
+        ],
+        "summary": "Official employer rule changes",
+        "description": "Each official change to a state or federal employer payroll value or minimum wage on record: the value before and after, the day it takes effect, the day of the notice (or the first day it was on record), the source's own words and whether a later check still found them. Newest first.",
+        "parameters": [
+          {
+            "name": "state",
+            "in": "query",
+            "required": false,
+            "description": "One two-letter postal code; `US` for federal values.",
+            "schema": {
+              "type": "string",
+              "pattern": "^[A-Za-z]{2}$"
+            },
+            "example": "CO"
+          },
+          {
+            "name": "since",
+            "in": "query",
+            "required": false,
+            "description": "Only the changes dated on or after this day (YYYY-MM-DD).",
+            "schema": {
+              "type": "string",
+              "format": "date"
+            },
+            "example": "2026-11-01"
+          },
+          {
+            "name": "format",
+            "in": "query",
+            "required": false,
+            "description": "`json` (default) or `csv`.",
+            "schema": {
+              "type": "string",
+              "enum": [
+                "json",
+                "csv"
+              ],
+              "default": "json"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "The matching changes.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Changes"
+                }
+              },
+              "text/csv": {
+                "schema": {
+                  "type": "string",
+                  "description": "CSV; the last row is the credit line."
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "A malformed parameter (the reason is in `error`).",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "License": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string"
+          },
+          "url": {
+            "type": "string",
+            "format": "uri"
+          },
+          "attribution": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "name",
+          "url",
+          "attribution"
+        ]
+      },
+      "Edition": {
+        "type": "object",
+        "description": "The Atlas edition this answer comes from.",
+        "properties": {
+          "id": {
+            "type": "string",
+            "examples": [
+              "v2027.0.8"
+            ]
+          },
+          "rules_year": {
+            "type": "integer"
+          },
+          "checked": {
+            "type": "string",
+            "format": "date"
+          },
+          "stamp": {
+            "type": "string"
+          },
+          "began": {
+            "type": "string",
+            "format": "date"
+          },
+          "previous": {
+            "type": "string"
+          },
+          "changes": {
+            "type": "string",
+            "format": "uri"
+          }
+        }
+      },
+      "Error": {
+        "type": "object",
+        "properties": {
+          "ok": {
+            "type": "boolean",
+            "const": false
+          },
+          "error": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "error"
+        ]
+      },
+      "StatesIndex": {
+        "type": "object",
+        "properties": {
+          "license": {
+            "$ref": "#/components/schemas/License"
+          },
+          "as_of": {
+            "type": "string",
+            "format": "date"
+          },
+          "scenario": {
+            "type": "string"
+          },
+          "states": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "code": {
+                  "type": "string"
+                },
+                "state_fips": {
+                  "type": "string"
+                },
+                "name": {
+                  "type": "string"
+                },
+                "rank": {
+                  "type": "integer"
+                },
+                "salary_50000": {
+                  "type": "object",
+                  "properties": {
+                    "total": {
+                      "type": "number"
+                    },
+                    "overhead_pct": {
+                      "type": "number"
+                    }
+                  }
+                },
+                "hourly_18": {
+                  "type": "object",
+                  "properties": {
+                    "total": {
+                      "type": "number"
+                    },
+                    "overhead_pct": {
+                      "type": "number"
+                    }
+                  }
+                },
+                "page": {
+                  "type": "string",
+                  "format": "uri"
+                },
+                "params": {
+                  "type": "string",
+                  "format": "uri"
+                }
+              }
+            }
+          },
+          "edition": {
+            "$ref": "#/components/schemas/Edition"
+          }
+        }
+      },
+      "StateDetail": {
+        "type": "object",
+        "properties": {
+          "license": {
+            "$ref": "#/components/schemas/License"
+          },
+          "params": {
+            "type": "object",
+            "description": "`states` (this state's parameters: wc, code, name, slug, years, cities, health, overtime), `federal` (by year), `sources`, `federal_min_wage`, `federal_overtime`.",
+            "additionalProperties": true
+          },
+          "edition": {
+            "$ref": "#/components/schemas/Edition"
+          }
+        }
+      },
+      "TrackerRow": {
+        "type": "object",
+        "properties": {
+          "jurisdiction": {
+            "type": "string"
+          },
+          "code": {
+            "type": "string"
+          },
+          "group": {
+            "type": "string",
+            "description": "ui, leave, employee or federal"
+          },
+          "item": {
+            "type": "string"
+          },
+          "unit": {
+            "type": "string"
+          },
+          "value_now": {
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "value_next": {
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "status": {
+            "type": "string"
+          },
+          "announced_at": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "date"
+          },
+          "effective": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "date"
+          },
+          "source_url": {
+            "type": "string",
+            "format": "uri"
+          },
+          "publisher": {
+            "type": "string"
+          },
+          "verified_at": {
+            "type": "string",
+            "format": "date"
+          },
+          "source_url_now": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "uri"
+          },
+          "state_fips": {
+            "type": "string"
+          },
+          "status_2027": {
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        }
+      },
+      "Tracker": {
+        "type": "object",
+        "properties": {
+          "license": {
+            "$ref": "#/components/schemas/License"
+          },
+          "as_of": {
+            "type": "string",
+            "format": "date"
+          },
+          "years": {
+            "type": "object",
+            "properties": {
+              "now": {
+                "type": "integer"
+              },
+              "next": {
+                "type": "integer"
+              }
+            }
+          },
+          "counts": {
+            "type": "object",
+            "properties": {
+              "announced": {
+                "type": "integer"
+              },
+              "law": {
+                "type": "integer"
+              },
+              "pending": {
+                "type": "integer"
+              }
+            }
+          },
+          "columns": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "name": {
+                  "type": "string"
+                },
+                "description": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "rows": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/TrackerRow"
+            }
+          },
+          "edition": {
+            "$ref": "#/components/schemas/Edition"
+          }
+        }
+      },
+      "CalendarRow": {
+        "type": "object",
+        "properties": {
+          "list": {
+            "type": "string",
+            "enum": [
+              "federal_holiday",
+              "federal_reserve",
+              "irs_deadline",
+              "state_holiday"
+            ]
+          },
+          "jurisdiction": {
+            "type": "string"
+          },
+          "date": {
+            "type": "string",
+            "format": "date"
+          },
+          "weekday": {
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          },
+          "detail": {
+            "type": "string"
+          },
+          "source_url": {
+            "type": "string",
+            "format": "uri"
+          },
+          "publisher": {
+            "type": "string"
+          },
+          "verified_at": {
+            "type": "string",
+            "format": "date"
+          },
+          "quote": {
+            "type": "string"
+          }
+        }
+      },
+      "Calendar": {
+        "type": "object",
+        "properties": {
+          "license": {
+            "$ref": "#/components/schemas/License"
+          },
+          "year": {
+            "type": "integer"
+          },
+          "as_of": {
+            "type": "string",
+            "format": "date"
+          },
+          "states_with_list": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "states_pending": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "columns": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "name": {
+                  "type": "string"
+                },
+                "description": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "rows": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/CalendarRow"
+            }
+          },
+          "edition": {
+            "$ref": "#/components/schemas/Edition"
+          }
+        }
+      },
+      "Change": {
+        "type": "object",
+        "properties": {
+          "state": {
+            "type": "string"
+          },
+          "parameter": {
+            "type": "string"
+          },
+          "label": {
+            "type": "string"
+          },
+          "unit": {
+            "type": "string"
+          },
+          "old_value": {
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "new_value": {
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "old_derivation": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "new_derivation": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "effective": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "date"
+          },
+          "date": {
+            "type": "string",
+            "format": "date"
+          },
+          "date_basis": {
+            "type": "string",
+            "enum": [
+              "announced",
+              "first_seen"
+            ]
+          },
+          "announced": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "date"
+          },
+          "first_seen": {
+            "type": "string",
+            "format": "date"
+          },
+          "detected": {
+            "type": "string",
+            "enum": [
+              "page_change",
+              "quote_check",
+              "recorded"
+            ]
+          },
+          "source_read_since": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "date"
+          },
+          "quote": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "source_url": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "uri"
+          },
+          "publisher": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "verified": {
+            "type": "boolean"
+          },
+          "verified_by": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "enum": [
+              "quote_check",
+              "manual",
+              null
+            ]
+          },
+          "verified_on": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "date"
+          },
+          "evidence_hash": {
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        }
+      },
+      "Changes": {
+        "type": "object",
+        "properties": {
+          "title": {
+            "type": "string"
+          },
+          "about": {
+            "type": "string"
+          },
+          "license": {
+            "$ref": "#/components/schemas/License"
+          },
+          "credit": {
+            "type": "string"
+          },
+          "query": {
+            "type": "object",
+            "properties": {
+              "state": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "since": {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "format": "date"
+              }
+            }
+          },
+          "count": {
+            "type": "integer"
+          },
+          "changes": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Change"
+            }
+          },
+          "edition": {
+            "$ref": "#/components/schemas/Edition"
+          }
+        }
+      }
+    }
+  }
+}

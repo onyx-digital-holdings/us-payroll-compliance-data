@@ -1,0 +1,52 @@
+state,code,year,required_costs_pct_salary_50000,salary_plus_required_costs_50000,required_costs_pct_hourly_18,required_costs_lower_bound,with_health_coverage_and_workers_comp_pct_salary_50000,with_health_coverage_and_workers_comp_total_salary_50000,with_health_coverage_and_workers_comp_pct_hourly_18,sources_url,verified_at,state_fips
+Alabama,AL,2026,8.2,54083,8.3,0,21.52,60759,25.8,https://leadchangegroup.com/api/hiring-cost-atlas/v1/states/alabama/,2026-10-23,01
+Alaska,AK,2026,8.7,54367,8.8,0,27.29,63646,33.16,https://leadchangegroup.com/api/hiring-cost-atlas/v1/states/alaska/,2026-10-23,02
+Arizona,AZ,2026,8.1,54027,8.2,0,20.55,60274,24.64,https://leadchangegroup.com/api/hiring-cost-atlas/v1/states/arizona/,2026-10-23,04
+Arkansas,AR,2026,8,54007,8.1,0,20.56,60281,24.72,https://leadchangegroup.com/api/hiring-cost-atlas/v1/states/arkansas/,2026-10-23,05
+California,CA,2026,8.4,54217,8.7,0,25.59,62794,30.98,https://leadchangegroup.com/api/hiring-cost-atlas/v1/states/california/,2026-10-23,06
+Colorado,CO,2026,10,55020,10.7,0,25.49,62743.3,30.97,https://leadchangegroup.com/api/hiring-cost-atlas/v1/states/colorado/,2026-10-23,08
+Connecticut,CT,2026,8.8,54380,9.1,0,26.67,63336,32.56,https://leadchangegroup.com/api/hiring-cost-atlas/v1/states/connecticut/,2026-10-23,09
+Delaware,DE,2026,8.2,54092,8.3,0,23.83,61916,28.88,https://leadchangegroup.com/api/hiring-cost-atlas/v1/states/delaware/,2026-10-23,10
+District of Columbia,DC,2026,9,54485,9.2,0,25.5,62749,30.99,https://leadchangegroup.com/api/hiring-cost-atlas/v1/states/district-of-columbia/,2026-10-23,11
+Florida,FL,2026,8.1,54056,8.3,0,23.12,61562,27.98,https://leadchangegroup.com/api/hiring-cost-atlas/v1/states/florida/,2026-10-23,12
+Georgia,GA,2026,8.2,54124,8.4,0,23.66,61827.5,28.66,https://leadchangegroup.com/api/hiring-cost-atlas/v1/states/georgia/,2026-10-23,13
+Hawaii,HI,2026,10.1,55067,10.2,0,27.51,63755,32.52,https://leadchangegroup.com/api/hiring-cost-atlas/v1/states/hawaii/,2026-10-23,15
+Idaho,ID,2026,8.7,54367,8.8,0,24,62001,28.78,https://leadchangegroup.com/api/hiring-cost-atlas/v1/states/idaho/,2026-10-23,16
+Illinois,IL,2026,8.5,54266,8.8,0,25.6,62802,31.18,https://leadchangegroup.com/api/hiring-cost-atlas/v1/states/illinois/,2026-10-23,17
+Indiana,IN,2026,8.2,54105,8.4,0,21.36,60677.5,25.71,https://leadchangegroup.com/api/hiring-cost-atlas/v1/states/indiana/,2026-10-23,18
+Iowa,IA,2026,8.1,54071,8.3,0,22.54,61271,27.13,https://leadchangegroup.com/api/hiring-cost-atlas/v1/states/iowa/,2026-10-23,19
+Kansas,KS,2026,8.3,54131,8.5,0,22.92,61459.25,27.74,https://leadchangegroup.com/api/hiring-cost-atlas/v1/states/kansas/,2026-10-23,20
+Kentucky,KY,2026,8.4,54191,8.6,0,23.12,61560,28.05,https://leadchangegroup.com/api/hiring-cost-atlas/v1/states/kentucky/,2026-10-23,21
+Louisiana,LA,2026,7.9,53937,7.9,1,22.38,61189,26.85,https://leadchangegroup.com/api/hiring-cost-atlas/v1/states/louisiana/,2026-10-30,22
+Maine,ME,2026,8.3,54135,8.5,0,25.51,62753.6,31.04,https://leadchangegroup.com/api/hiring-cost-atlas/v1/states/maine/,2026-10-23,23
+Maryland,MD,2026,8.2,54088,8.4,0,22.46,61228,27.12,https://leadchangegroup.com/api/hiring-cost-atlas/v1/states/maryland/,2026-10-23,24
+Massachusetts,MA,2026,8.5,54230,8.7,0,26.23,63113,32.13,https://leadchangegroup.com/api/hiring-cost-atlas/v1/states/massachusetts/,2026-10-23,25
+Michigan,MI,2026,8.2,54110,8.4,0,21.64,60820,26.03,https://leadchangegroup.com/api/hiring-cost-atlas/v1/states/michigan/,2026-10-23,26
+Minnesota,MN,2026,8.8,54417,9,0,23.38,61689,27.99,https://leadchangegroup.com/api/hiring-cost-atlas/v1/states/minnesota/,2026-10-23,27
+Mississippi,MS,2026,8,54007,8.1,0,20.75,60373,24.82,https://leadchangegroup.com/api/hiring-cost-atlas/v1/states/mississippi/,2026-10-23,28
+Missouri,MO,2026,8.2,54081,8.3,0,22.34,61170.84,26.83,https://leadchangegroup.com/api/hiring-cost-atlas/v1/states/missouri/,2026-10-23,29
+Montana,MT,2026,8.9,54425,8.9,0,25,62501.14,30.06,https://leadchangegroup.com/api/hiring-cost-atlas/v1/states/montana/,2026-10-23,30
+Nebraska,NE,2026,8,53980,8.1,0,23.45,61724.5,28.37,https://leadchangegroup.com/api/hiring-cost-atlas/v1/states/nebraska/,2026-10-23,31
+Nevada,NV,2026,10.3,55156,10.7,0,24.35,62173.15,29.21,https://leadchangegroup.com/api/hiring-cost-atlas/v1/states/nevada/,2026-10-23,32
+New Hampshire,NH,2026,8.5,54245,8.8,0,24.01,62007,29.09,https://leadchangegroup.com/api/hiring-cost-atlas/v1/states/new-hampshire/,2026-10-23,33
+New Jersey,NJ,2026,10.7,55345,11.1,0,27.89,63945.4,33.31,https://leadchangegroup.com/api/hiring-cost-atlas/v1/states/new-jersey/,2026-10-23,34
+New Mexico,NM,2026,8.4,54215,8.7,0,24.84,62420,30.25,https://leadchangegroup.com/api/hiring-cost-atlas/v1/states/new-mexico/,2026-10-23,35
+New York,NY,2026,9.2,54589,9.7,0,28.52,64260.6,34.86,https://leadchangegroup.com/api/hiring-cost-atlas/v1/states/new-york/,2026-10-23,36
+North Carolina,NC,2026,8.4,54209,8.7,0,22.57,61284,27.25,https://leadchangegroup.com/api/hiring-cost-atlas/v1/states/north-carolina/,2026-10-23,37
+North Dakota,ND,2026,8.7,54333,8.8,0,24.64,62322,29.93,https://leadchangegroup.com/api/hiring-cost-atlas/v1/states/north-dakota/,2026-10-23,38
+Ohio,OH,2026,8.2,54110,8.4,0,22.48,61238,27.22,https://leadchangegroup.com/api/hiring-cost-atlas/v1/states/ohio/,2026-10-23,39
+Oklahoma,OK,2026,8.5,54242,8.8,0,22.95,61473,27.63,https://leadchangegroup.com/api/hiring-cost-atlas/v1/states/oklahoma/,2026-10-23,40
+Oregon,OR,2026,10.1,55067,10.2,0,26.48,63238,31.69,https://leadchangegroup.com/api/hiring-cost-atlas/v1/states/oregon/,2026-10-23,41
+Pennsylvania,PA,2026,8.5,54249,8.8,0,25.14,62571.2,30.63,https://leadchangegroup.com/api/hiring-cost-atlas/v1/states/pennsylvania/,2026-10-23,42
+Rhode Island,RI,2026,8.3,54175,8.6,0,24.41,62207,29.57,https://leadchangegroup.com/api/hiring-cost-atlas/v1/states/rhode-island/,2026-10-23,44
+South Carolina,SC,2026,8,54015,8.2,0,22.54,61268.4,27.19,https://leadchangegroup.com/api/hiring-cost-atlas/v1/states/south-carolina/,2026-10-23,45
+South Dakota,SD,2026,8.1,54047,8.2,0,23.73,61867,28.75,https://leadchangegroup.com/api/hiring-cost-atlas/v1/states/south-dakota/,2026-10-23,46
+Tennessee,TN,2026,8.1,54056,8.3,0,22.96,61478,27.82,https://leadchangegroup.com/api/hiring-cost-atlas/v1/states/tennessee/,2026-10-23,47
+Texas,TX,2026,8.2,54110,8.4,0,22.81,61405,27.63,https://leadchangegroup.com/api/hiring-cost-atlas/v1/states/texas/,2026-10-23,48
+Utah,UT,2026,8.7,54367,8.8,1,23.08,61539,27.71,https://leadchangegroup.com/api/hiring-cost-atlas/v1/states/utah/,2026-10-30,49
+Vermont,VT,2026,8,54021,8.2,0,25.28,62638,30.65,https://leadchangegroup.com/api/hiring-cost-atlas/v1/states/vermont/,2026-10-23,50
+Virginia,VA,2026,8.1,54067,8.3,0,22.7,61348,27.5,https://leadchangegroup.com/api/hiring-cost-atlas/v1/states/virginia/,2026-10-23,51
+Washington,WA,2026,8.7,54367,8.8,1,24.75,62373,29.69,https://leadchangegroup.com/api/hiring-cost-atlas/v1/states/washington/,2026-10-23,53
+West Virginia,WV,2026,8.2,54124,8.4,0,22.52,61259.5,27.33,https://leadchangegroup.com/api/hiring-cost-atlas/v1/states/west-virginia/,2026-10-23,54
+Wisconsin,WI,2026,8.6,54322,8.9,0,25.07,62537,30.37,https://leadchangegroup.com/api/hiring-cost-atlas/v1/states/wisconsin/,2026-10-23,55
+Wyoming,WY,2026,8.4,54205,8.7,1,24.82,62410,30.11,https://leadchangegroup.com/api/hiring-cost-atlas/v1/states/wyoming/,2026-10-30,56

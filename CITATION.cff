@@ -1,0 +1,12 @@
+cff-version: 1.2.0
+message: "If you use this data, please cite it as below."
+title: "Hiring Cost Atlas: US Employer Cost Dataset 2026-2027"
+authors:
+  - name: "LeadChange Research Team, LeadChange Group"
+date-released: 2026-12-09
+url: "https://leadchangegroup.com/research/hiring-cost-atlas/"
+repository-code: "https://github.com/onyx-digital-holdings/us-payroll-compliance-data"
+doi: 10.5281/zenodo.23587547
+license: CC-BY-4.0
+type: dataset
+keywords: [payroll compliance, minimum wage, payroll taxes, SUTA, FUTA, paid leave, payroll calendar, open data, OpenAPI, United States]

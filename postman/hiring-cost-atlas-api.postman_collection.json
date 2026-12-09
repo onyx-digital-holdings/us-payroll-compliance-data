@@ -1,0 +1,205 @@
+{
+  "info": {
+    "name": "LeadChange Hiring Cost Atlas API (keyless, CC BY 4.0)",
+    "description": "Keyless, read-only US employer cost data: 2027 payroll tax values, the 2027 payroll calendar, employer cost by state and official rule changes. Every value has its official source URL and check date. No key needed. Credit: \"Data: LeadChange Group\". Docs: https://leadchangegroup.com/research/hiring-cost-atlas/",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Employer cost by state",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/states/",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "states",
+            ""
+          ],
+          "query": []
+        },
+        "description": "The yearly cost of one employee for a new employer in each state and D.C. (a $50,000 salary and $18 an hour), with the overhead share and links to each state's parameters."
+      }
+    },
+    {
+      "name": "One state's cost parameters",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/states/california/",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "states",
+            "california",
+            ""
+          ],
+          "query": []
+        },
+        "description": "Every parameter the Atlas uses for one state (unemployment insurance, paid leave, workers' compensation, health premiums, overtime, cities), for the current and next year, with the federal values and their sources."
+      }
+    },
+    {
+      "name": "2027 payroll tax tracker",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/payroll-tax-2027/",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "payroll-tax-2027",
+            ""
+          ],
+          "query": []
+        },
+        "description": "Federal and state payroll values for 2026 and 2027 (Social Security wage base, unemployment insurance wage bases and new-employer rates, employer and employee paid-leave contributions), with each value's status: announced, set by law or pending."
+      }
+    },
+    {
+      "name": "2027 payroll tax values for one state",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/payroll-tax-2027/ca/",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "payroll-tax-2027",
+            "ca",
+            ""
+          ],
+          "query": []
+        },
+        "description": "2027 payroll tax values for one state"
+      }
+    },
+    {
+      "name": "2027 payroll calendar",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/payroll-calendar-2027/",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "payroll-calendar-2027",
+            ""
+          ],
+          "query": []
+        },
+        "description": "Federal holidays (OPM), the days the Federal Reserve Banks close, IRS employment tax deadlines and the state holidays of the states whose official list is published, each with its official source."
+      }
+    },
+    {
+      "name": "2027 payroll calendar for one list",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/payroll-calendar-2027/us/",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "payroll-calendar-2027",
+            "us",
+            ""
+          ],
+          "query": []
+        },
+        "description": "2027 payroll calendar for one list"
+      }
+    },
+    {
+      "name": "Official employer rule changes",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/changes/",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "changes",
+            ""
+          ],
+          "query": [
+            {
+              "key": "state",
+              "value": "CO",
+              "description": "One two-letter postal code; `US` for federal values.",
+              "disabled": true
+            },
+            {
+              "key": "since",
+              "value": "2026-11-01",
+              "description": "Only the changes dated on or after this day (YYYY-MM-DD).",
+              "disabled": true
+            },
+            {
+              "key": "format",
+              "value": "json",
+              "description": "`json` (default) or `csv`.",
+              "disabled": true
+            }
+          ]
+        },
+        "description": "Each official change to a state or federal employer payroll value or minimum wage on record: the value before and after, the day it takes effect, the day of the notice (or the first day it was on record), the source's own words and whether a later check still found them. Newest first."
+      }
+    }
+  ],
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "https://leadchangegroup.com/api/hiring-cost-atlas/v1"
+    }
+  ]
+}

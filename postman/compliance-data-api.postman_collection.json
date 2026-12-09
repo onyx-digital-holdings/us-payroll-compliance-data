@@ -1,0 +1,564 @@
+{
+  "info": {
+    "name": "LeadChange Compliance Data API v1",
+    "description": "US minimum wages (federal, 50 states and D.C., 11 cities, tipped wages), state payroll tax parameters, paid-leave contributions, the payroll calendar and official rule changes, as JSON or CSV with source_url and verified_at on every row; as_of, filters and ETags. The index and /status need no key; the datasets need a key in `Authorization: Bearer {{apiKey}}`. Free sandbox key (federal + CA, FL, NY, TX, WA); Builder $49/month; Pro $199/month. Docs and keys: https://leadchangegroup.com/data/api/",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "What the API serves",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [],
+          "query": []
+        },
+        "description": "What the API serves",
+        "auth": {
+          "type": "noauth"
+        }
+      }
+    },
+    {
+      "name": "Live status",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/status",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "status"
+          ],
+          "query": []
+        },
+        "description": "Rows per dataset, the newest and oldest check, and the data edition, read from the data itself.",
+        "auth": {
+          "type": "noauth"
+        }
+      }
+    },
+    {
+      "name": "Minimum wage",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/minimum-wage",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "minimum-wage"
+          ],
+          "query": [
+            {
+              "key": "jurisdiction",
+              "value": "CA,NY,IL-chicago",
+              "description": "Up to 60 codes, comma-separated: `US`, a postal code (`CA`) or a city code (`IL-chicago`).",
+              "disabled": true
+            },
+            {
+              "key": "state",
+              "value": "CO",
+              "description": "One two-letter postal code: the state and its cities (`US` for federal rows on rule-changes).",
+              "disabled": true
+            },
+            {
+              "key": "measure",
+              "value": "",
+              "description": "Up to 60 measure names, comma-separated.",
+              "disabled": true
+            },
+            {
+              "key": "status",
+              "value": "",
+              "description": "One or more of current, announced, set_by_law, not_announced, comma-separated. Not with `as_of`.",
+              "disabled": true
+            },
+            {
+              "key": "year",
+              "value": "2027",
+              "description": "The rules year (four digits). Not with `as_of`.",
+              "disabled": true
+            },
+            {
+              "key": "effective_from",
+              "value": "",
+              "description": "Rows that take effect on or after this day.",
+              "disabled": true
+            },
+            {
+              "key": "effective_to",
+              "value": "",
+              "description": "Rows that take effect on or before this day.",
+              "disabled": true
+            },
+            {
+              "key": "as_of",
+              "value": "2027-01-01",
+              "description": "The values in force on this day (from Jan. 1 of the year in force).",
+              "disabled": true
+            },
+            {
+              "key": "format",
+              "value": "json",
+              "description": "json (the default) or csv.",
+              "disabled": true
+            }
+          ]
+        },
+        "description": "The federal, state (50 states and D.C.) and city minimum wages in force and the scheduled ones an official source has announced or set by law, a mid-year step where one is set, and each state’s tipped cash wage and maximum tip credit from the U.S. Department of Labor’s state table."
+      }
+    },
+    {
+      "name": "Payroll taxes",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/payroll-taxes",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "payroll-taxes"
+          ],
+          "query": [
+            {
+              "key": "jurisdiction",
+              "value": "CA,NY,IL-chicago",
+              "description": "Up to 60 codes, comma-separated: `US`, a postal code (`CA`) or a city code (`IL-chicago`).",
+              "disabled": true
+            },
+            {
+              "key": "state",
+              "value": "CO",
+              "description": "One two-letter postal code: the state and its cities (`US` for federal rows on rule-changes).",
+              "disabled": true
+            },
+            {
+              "key": "measure",
+              "value": "",
+              "description": "Up to 60 measure names, comma-separated.",
+              "disabled": true
+            },
+            {
+              "key": "status",
+              "value": "",
+              "description": "One or more of current, announced, set_by_law, not_announced, comma-separated. Not with `as_of`.",
+              "disabled": true
+            },
+            {
+              "key": "year",
+              "value": "2027",
+              "description": "The rules year (four digits). Not with `as_of`.",
+              "disabled": true
+            },
+            {
+              "key": "effective_from",
+              "value": "",
+              "description": "Rows that take effect on or after this day.",
+              "disabled": true
+            },
+            {
+              "key": "effective_to",
+              "value": "",
+              "description": "Rows that take effect on or before this day.",
+              "disabled": true
+            },
+            {
+              "key": "as_of",
+              "value": "2027-01-01",
+              "description": "The values in force on this day (from Jan. 1 of the year in force).",
+              "disabled": true
+            },
+            {
+              "key": "format",
+              "value": "json",
+              "description": "json (the default) or csv.",
+              "disabled": true
+            }
+          ]
+        },
+        "description": "Social Security and Medicare rates and the Social Security wage base; the FUTA rate, credit, wage base and credit reductions; each state’s unemployment insurance taxable wage base, new-employer rate (with the industry rates a state sets) and the surcharges a state publishes."
+      }
+    },
+    {
+      "name": "Paid leave contributions and accrual",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/paid-leave",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "paid-leave"
+          ],
+          "query": [
+            {
+              "key": "jurisdiction",
+              "value": "CA,NY,IL-chicago",
+              "description": "Up to 60 codes, comma-separated: `US`, a postal code (`CA`) or a city code (`IL-chicago`).",
+              "disabled": true
+            },
+            {
+              "key": "state",
+              "value": "CO",
+              "description": "One two-letter postal code: the state and its cities (`US` for federal rows on rule-changes).",
+              "disabled": true
+            },
+            {
+              "key": "measure",
+              "value": "",
+              "description": "Up to 60 measure names, comma-separated.",
+              "disabled": true
+            },
+            {
+              "key": "status",
+              "value": "",
+              "description": "One or more of current, announced, set_by_law, not_announced, comma-separated. Not with `as_of`.",
+              "disabled": true
+            },
+            {
+              "key": "year",
+              "value": "2027",
+              "description": "The rules year (four digits). Not with `as_of`.",
+              "disabled": true
+            },
+            {
+              "key": "effective_from",
+              "value": "",
+              "description": "Rows that take effect on or after this day.",
+              "disabled": true
+            },
+            {
+              "key": "effective_to",
+              "value": "",
+              "description": "Rows that take effect on or before this day.",
+              "disabled": true
+            },
+            {
+              "key": "as_of",
+              "value": "2027-01-01",
+              "description": "The values in force on this day (from Jan. 1 of the year in force).",
+              "disabled": true
+            },
+            {
+              "key": "format",
+              "value": "json",
+              "description": "json (the default) or csv.",
+              "disabled": true
+            }
+          ]
+        },
+        "description": "The employer contribution rates of state paid family and medical leave and disability programs (PFML, FAMLI, TDI), and the paid sick leave accrual rate and yearly cap of the states that mandate it, by employer size."
+      }
+    },
+    {
+      "name": "Local employer taxes and mandates",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/local-employer-costs",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "local-employer-costs"
+          ],
+          "query": [
+            {
+              "key": "jurisdiction",
+              "value": "CA,NY,IL-chicago",
+              "description": "Up to 60 codes, comma-separated: `US`, a postal code (`CA`) or a city code (`IL-chicago`).",
+              "disabled": true
+            },
+            {
+              "key": "state",
+              "value": "CO",
+              "description": "One two-letter postal code: the state and its cities (`US` for federal rows on rule-changes).",
+              "disabled": true
+            },
+            {
+              "key": "measure",
+              "value": "",
+              "description": "Up to 60 measure names, comma-separated.",
+              "disabled": true
+            },
+            {
+              "key": "status",
+              "value": "",
+              "description": "One or more of current, announced, set_by_law, not_announced, comma-separated. Not with `as_of`.",
+              "disabled": true
+            },
+            {
+              "key": "year",
+              "value": "2027",
+              "description": "The rules year (four digits). Not with `as_of`.",
+              "disabled": true
+            },
+            {
+              "key": "effective_from",
+              "value": "",
+              "description": "Rows that take effect on or after this day.",
+              "disabled": true
+            },
+            {
+              "key": "effective_to",
+              "value": "",
+              "description": "Rows that take effect on or before this day.",
+              "disabled": true
+            },
+            {
+              "key": "as_of",
+              "value": "2027-01-01",
+              "description": "The values in force on this day (from Jan. 1 of the year in force).",
+              "disabled": true
+            },
+            {
+              "key": "format",
+              "value": "json",
+              "description": "json (the default) or csv.",
+              "disabled": true
+            }
+          ]
+        },
+        "description": "City and transit-district payroll taxes (Denver occupational privilege tax, Jersey City payroll tax, the New York MCTMT threshold, the TriMet transit tax) and the San Francisco Health Care Security Ordinance expenditure rates."
+      }
+    },
+    {
+      "name": "Payroll calendar",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/payroll-calendar",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "payroll-calendar"
+          ],
+          "query": [
+            {
+              "key": "jurisdiction",
+              "value": "CA,NY,IL-chicago",
+              "description": "Up to 60 codes, comma-separated: `US`, a postal code (`CA`) or a city code (`IL-chicago`).",
+              "disabled": true
+            },
+            {
+              "key": "state",
+              "value": "CO",
+              "description": "One two-letter postal code: the state and its cities (`US` for federal rows on rule-changes).",
+              "disabled": true
+            },
+            {
+              "key": "list",
+              "value": "",
+              "description": "One or more of federal_holiday, federal_reserve, irs_deadline, state_holiday, comma-separated.",
+              "disabled": true
+            },
+            {
+              "key": "effective_from",
+              "value": "",
+              "description": "Rows that take effect on or after this day.",
+              "disabled": true
+            },
+            {
+              "key": "effective_to",
+              "value": "",
+              "description": "Rows that take effect on or before this day.",
+              "disabled": true
+            },
+            {
+              "key": "format",
+              "value": "json",
+              "description": "json (the default) or csv.",
+              "disabled": true
+            }
+          ]
+        },
+        "description": "Federal holidays, the days the Federal Reserve Banks close, IRS employment tax deadlines and the state holidays of the states whose official list is published, each with its official source."
+      }
+    },
+    {
+      "name": "Official employer rule changes",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/changes",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "changes"
+          ],
+          "query": [
+            {
+              "key": "jurisdiction",
+              "value": "CA,NY,IL-chicago",
+              "description": "Up to 60 codes, comma-separated: `US`, a postal code (`CA`) or a city code (`IL-chicago`).",
+              "disabled": true
+            },
+            {
+              "key": "state",
+              "value": "CO",
+              "description": "One two-letter postal code: the state and its cities (`US` for federal rows on rule-changes).",
+              "disabled": true
+            },
+            {
+              "key": "measure",
+              "value": "",
+              "description": "Up to 60 measure names, comma-separated.",
+              "disabled": true
+            },
+            {
+              "key": "since",
+              "value": "2026-11-01",
+              "description": "The changes dated on or after this day.",
+              "disabled": true
+            },
+            {
+              "key": "effective_from",
+              "value": "",
+              "description": "Rows that take effect on or after this day.",
+              "disabled": true
+            },
+            {
+              "key": "effective_to",
+              "value": "",
+              "description": "Rows that take effect on or before this day.",
+              "disabled": true
+            },
+            {
+              "key": "format",
+              "value": "json",
+              "description": "json (the default) or csv.",
+              "disabled": true
+            }
+          ]
+        },
+        "description": "Each official change to a state or federal employer payroll value or minimum wage on our record: the value before and after, the day it takes effect, the day of the notice (or the first day it was on our record), the source’s own words and whether a later check still found them."
+      }
+    },
+    {
+      "name": "Jurisdictions",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/jurisdictions",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "jurisdictions"
+          ],
+          "query": []
+        },
+        "description": "Every jurisdiction with rows, and the datasets that have rows for it."
+      }
+    },
+    {
+      "name": "Your key’s usage",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/usage",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "usage"
+          ],
+          "query": []
+        },
+        "description": "The key’s limits, today’s count and its last 31 UTC days of requests."
+      }
+    }
+  ],
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "https://leadchangegroup.com/api/compliance/v1"
+    },
+    {
+      "key": "apiKey",
+      "value": "",
+      "description": "Your key (lcg_test_… sandbox or lcg_live_…). Free sandbox key: https://leadchangegroup.com/data/api/"
+    }
+  ],
+  "auth": {
+    "type": "bearer",
+    "bearer": [
+      {
+        "key": "token",
+        "value": "{{apiKey}}",
+        "type": "string"
+      }
+    ]
+  }
+}
