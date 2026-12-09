@@ -26,7 +26,7 @@ The edition and the download date of the files here are in [`data/MANIFEST.json`
 | [`data/api-snapshots/`](data/api-snapshots/) | The keyless Atlas API's answers (states, 2027 payroll tax tracker, payroll calendar, changes) | — |
 | [`openapi/hiring-cost-atlas-api.openapi.json`](openapi/hiring-cost-atlas-api.openapi.json) | OpenAPI 3.1 of the keyless Atlas API | 7 paths |
 | [`openapi/compliance-data-api.openapi.json`](openapi/compliance-data-api.openapi.json) | OpenAPI 3.1 of the keyed Compliance Data API | 10 paths |
-| [`postman/`](postman/) | Postman collections for both APIs | — |
+| [`postman/`](postman/) | Postman collections for both APIs (also in the public [Postman workspace](https://www.postman.com/leadchangegroup/leadchange-group-us-payroll-compliance-data-apis/overview)) | — |
 | [`scripts/download.py`](scripts/download.py) | Refreshes every file from leadchangegroup.com (standard library only) | — |
 
 \* As of the Dec. 8, 2026 edition (`v2027.0.8`). Current counts: `data/MANIFEST.json`.
@@ -85,6 +85,8 @@ curl -s https://leadchangegroup.com/api/compliance/v1/status       # no key need
 curl -s -H "Authorization: Bearer $LCG_API_KEY" \
   "https://leadchangegroup.com/api/compliance/v1/minimum-wage?jurisdiction=CA,IL-chicago&as_of=2027-01-01"
 ```
+
+Postman: [public workspace](https://www.postman.com/leadchangegroup/leadchange-group-us-payroll-compliance-data-apis/overview) with both collections (set `apiKey` for the keyed one).
 
 Both OpenAPI files are checked against the live API by [`scripts/check_openapi.py`](scripts/check_openapi.py)
 (every path, its status code and, for the open paths, the body against the schema).
