@@ -1,13 +1,21 @@
 {
   "info": {
     "name": "LeadChange Compliance Data API v1",
-    "description": "US minimum wages (federal, 50 states and D.C., 11 cities, tipped wages), state payroll tax parameters, paid-leave contributions, the payroll calendar and official rule changes, as JSON or CSV with source_url and verified_at on every row; as_of, filters and ETags. The index and /status need no key; the datasets need a key in `Authorization: Bearer {{apiKey}}`. Free sandbox key (federal + CA, FL, NY, TX, WA); Builder $49/month; Pro $199/month. Docs and keys: https://leadchangegroup.com/data/api/",
-    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+    "description": "# LeadChange Compliance Data API v1\n\nUS employer compliance data for payroll, HR and accounting software: **minimum wages** (federal, 50 states + D.C., 11\ncities, tipped cash wages and tip credits), **payroll tax parameters** (Social Security, Medicare, FUTA, each state's\nSUI/SUTA wage base, new-employer and industry rates, surcharges), **paid-leave** contribution rates and sick-leave\naccrual, **local employer taxes**, the **payroll calendar** and **every official rule change**, as JSON or CSV. Every\nrow has `source_url`, `publisher`, `verified_at` and `status` (current, announced, set_by_law, not_announced).\n\n## Get started\n\n1. `GET /` and `GET /status` need no key: send them now.\n2. Get a key at [leadchangegroup.com/data/api](https://leadchangegroup.com/data/api/): **free sandbox key** (federal + CA, FL, NY,\n   TX, WA; changes as of 30 days ago), or a paid plan for every state and city.\n3. Paste it in the collection variable `apiKey` (Authorization is set to Bearer `{{apiKey}}` for the whole\n   collection) and send any dataset request.\n\n## Parameters (datasets)\n\n| Parameter | Use |\n|---|---|\n| `jurisdiction` | Up to 60 codes: `US`, a postal code (`CA`) or a city code (`IL-chicago`) |\n| `state` | One postal code: the state and its cities |\n| `measure` | Up to 60 measure names |\n| `as_of` | The values in force on that day (e.g. `2027-01-01`) |\n| `status`, `year` | Filter by status or rules year (not with `as_of`) |\n| `effective_from`, `effective_to` | Rows that take effect in a date range |\n| `since` | Changes dated on or after a day (`/changes`) |\n| `list` | Payroll calendar list: federal_holiday, federal_reserve, irs_deadline, state_holiday |\n| `format` | `json` (default) or `csv` |\n\n## Sync without waste\n\nEvery dataset answer has an `ETag`: send it back in `If-None-Match` and an unchanged dataset answers `304` with no\nbody. Rate limit headers: `X-RateLimit-Limit`, `X-RateLimit-Remaining`, `X-RateLimit-Reset`. Errors are JSON\n(`error.status`, `error.code`, `error.message`): 400 bad parameter, 401 no or bad key, 429 limit reached\n(`Retry-After`).\n\nSaved examples are real responses recorded on Dec. 9, 2026 (the keyed requests show the real 401 answer you get\nwithout a key). OpenAPI 3.1: [GitHub](https://github.com/onyx-digital-holdings/us-payroll-compliance-data/blob/main/openapi/compliance-data-api.openapi.json).\nData license CC BY 4.0 (\"Data: LeadChange Group\"); terms: https://leadchangegroup.com/data/api/license/. Not tax or legal advice.\n\n## Related\n\n- Free keyless data: the **Hiring Cost Atlas API** collection in this workspace.\n- [2027 State & Local Payroll Tax Rates File](https://leadchangegroup.com/2027-payroll-rates-file/) (Excel + CSV) ·\n  [Compliance Alerts](https://leadchangegroup.com/employer-law-alerts/) (email when a rule changes where you have staff).\n",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "createdAt": "2026-12-09T18:41:20.000Z",
+    "updatedAt": "2026-12-09T18:41:21.000Z",
+    "lastUpdatedBy": "60806488",
+    "uid": "60806488-34853f8b-6cdf-4479-b126-612d51925d3d"
   },
   "item": [
     {
       "name": "What the API serves",
+      "id": "0457594d-cb5f-4be7-a466-beaa75a680a7",
       "request": {
+        "auth": {
+          "type": "noauth"
+        },
         "method": "GET",
         "header": [
           {
@@ -20,18 +28,72 @@
           "host": [
             "{{baseUrl}}"
           ],
-          "path": [],
-          "query": []
+          "path": [
+            ""
+          ]
         },
-        "description": "What the API serves",
-        "auth": {
-          "type": "noauth"
+        "description": "What the API serves"
+      },
+      "response": [
+        {
+          "name": "200 OK (live, Dec. 9, 2026, no key needed)",
+          "originalRequest": {
+            "auth": {
+              "type": "noauth"
+            },
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                ""
+              ]
+            },
+            "description": "What the API serves"
+          },
+          "status": "OK",
+          "code": 200,
+          "_postman_previewlanguage": "json",
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json; charset=utf-8"
+            },
+            {
+              "key": "Cache-Control",
+              "value": "public, max-age=300"
+            },
+            {
+              "key": "ETag",
+              "value": "\"87639a83930b5953da500bead6958789\""
+            },
+            {
+              "key": "X-API-Version",
+              "value": "v1"
+            }
+          ],
+          "body": "{\n  \"name\": \"LeadChange Compliance Data API\",\n  \"api_version\": \"v1\",\n  \"docs\": \"https://leadchangegroup.com/data/api/\",\n  \"authentication\": \"Authorization: Bearer <key> (keys are issued by LeadChange Group: hello@leadchangegroup.com)\",\n  \"datasets\": [\n    {\n      \"id\": \"minimum-wage\",\n      \"title\": \"Minimum wage\",\n      \"about\": \"The federal, state (50 states and D.C.) and city minimum wages in force and the scheduled ones an official source has announced or set by law, a mid-year step where one is set, and each state’s tipped cash wage and maximum tip credit from the U.S. Department of Labor’s state table.\",\n      \"url\": \"https://leadchangegroup.com/api/compliance/v1/minimum-wage\",\n      \"formats\": [\n        \"json\",\n        \"csv\"\n      ]\n    },\n    {\n      \"id\": \"payroll-taxes\",\n      \"title\": \"Payroll taxes\",\n      \"about\": \"Social Security and Medicare rates and the Social Security wage base; the FUTA rate, credit, wage base and credit reductions; each state’s unemployment insurance taxable wage base, new-employer rate (with the industry rates a state sets) and the surcharges a state publishes.\",\n      \"url\": \"https://leadchangegroup.com/api/compliance/v1/payroll-taxes\",\n      \"formats\": [\n        \"json\",\n        \"csv\"\n      ]\n    },\n    {\n      \"id\": \"paid-leave\",\n      \"title\": \"Paid leave contributions and accrual\",\n      \"about\": \"The employer contribution rates of state paid family and medical leave and disability programs (PFML, FAMLI, TDI), and the paid sick leave accrual rate and yearly cap of the states that mandate it, by employer size.\",\n      \"url\": \"https://leadchangegroup.com/api/compliance/v1/paid-leave\",\n      \"formats\": [\n        \"json\",\n        \"csv\"\n      ]\n    },\n    {\n      \"id\": \"local-employer-costs\",\n      \"title\": \"Local employer taxes and mandates\",\n      \"about\": \"City and transit-district payroll taxes (Denver occupational privilege tax, Jersey City payroll tax, the New York MCTMT threshold, the TriMet transit tax) and the San Francisco Health Care Security Ordinance expenditure rates.\",\n      \"url\": \"https://leadchangegroup.com/api/compliance/v1/local-employer-costs\",\n      \"formats\": [\n        \"json\",\n        \"csv\"\n      ]\n    },\n    {\n      \"id\": \"payroll-calendar\",\n      \"title\": \"Payroll calendar\",\n      \"about\": \"Federal holidays, the days the Federal Reserve Banks close, IRS employment tax deadlines and the state holidays of the states whose official list is published, each with its official source.\",\n      \"url\": \"https://leadchangegroup.com/api/compliance/v1/payroll-calendar\",\n      \"formats\": [\n        \"json\",\n        \"csv\"\n      ]\n    },\n    {\n      \"id\": \"rule-changes\",\n      \"title\": \"Official employer rule changes\",\n      \"about\": \"Each official change to a state or federal employer payroll value or minimum wage on our record: the value before and after, the day it takes effect, the day of the notice (or the first day it was on our record), the source’s own words and whether a later check still found them.\",\n      \"url\": \"https://leadchangegroup.com/api/compliance/v1/changes\",\n      \"formats\": [\n        \"json\",\n        \"csv\"\n      ]\n    }\n  ],\n  \"status\": \"https://leadchangegroup.com/api/compliance/v1/status\",\n  \"license\": {\n    \"data\": {\n      \"name\": \"CC BY 4.0\",\n      \"url\": \"https://creativecommons.org/licenses/by/4.0/\"\n    },\n    \"terms\": \"https://leadchangegroup.com/data/api/license/\",\n    \"attribution\": \"Data: LeadChange Group\"\n  }\n}"
         }
-      }
+      ],
+      "createdAt": "2026-12-09T18:41:21.000Z",
+      "updatedAt": "2026-12-09T18:41:21.000Z",
+      "uid": "60806488-0457594d-cb5f-4be7-a466-beaa75a680a7"
     },
     {
       "name": "Live status",
+      "id": "0994a1cd-bccf-46d3-bffe-69b161df6e34",
       "request": {
+        "auth": {
+          "type": "noauth"
+        },
         "method": "GET",
         "header": [
           {
@@ -46,17 +108,66 @@
           ],
           "path": [
             "status"
-          ],
-          "query": []
+          ]
         },
-        "description": "Rows per dataset, the newest and oldest check, and the data edition, read from the data itself.",
-        "auth": {
-          "type": "noauth"
+        "description": "Rows per dataset, the newest and oldest check, and the data edition, read from the data itself."
+      },
+      "response": [
+        {
+          "name": "200 OK (live, Dec. 9, 2026, no key needed)",
+          "originalRequest": {
+            "auth": {
+              "type": "noauth"
+            },
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/status",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "status"
+              ]
+            },
+            "description": "Rows per dataset, the newest and oldest check, and the data edition, read from the data itself."
+          },
+          "status": "OK",
+          "code": 200,
+          "_postman_previewlanguage": "json",
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json; charset=utf-8"
+            },
+            {
+              "key": "Cache-Control",
+              "value": "public, max-age=300"
+            },
+            {
+              "key": "ETag",
+              "value": "\"919e5f539539e3e9f1fe2fcdba003c52\""
+            },
+            {
+              "key": "X-API-Version",
+              "value": "v1"
+            }
+          ],
+          "body": "{\n  \"api_version\": \"v1\",\n  \"state\": \"operational\",\n  \"edition\": {\n    \"id\": \"v2027.0.8\",\n    \"rules_year\": 2027,\n    \"checked\": \"2026-12-08\",\n    \"stamp\": \"2027 rules · checked Dec 8, 2026 · v2027.0.8\",\n    \"began\": \"2026-12-08\",\n    \"previous\": \"v2027.0.7\",\n    \"changes\": \"https://leadchangegroup.com/api/hiring-cost-atlas/v1/changes/\"\n  },\n  \"datasets\": [\n    {\n      \"id\": \"minimum-wage\",\n      \"rows\": 197,\n      \"checked\": {\n        \"newest\": \"2026-12-08\",\n        \"oldest\": \"2026-10-08\"\n      }\n    },\n    {\n      \"id\": \"payroll-taxes\",\n      \"rows\": 390,\n      \"checked\": {\n        \"newest\": \"2026-12-08\",\n        \"oldest\": \"2026-10-23\"\n      }\n    },\n    {\n      \"id\": \"paid-leave\",\n      \"rows\": 72,\n      \"checked\": {\n        \"newest\": \"2026-11-30\",\n        \"oldest\": \"2026-10-23\"\n      }\n    },\n    {\n      \"id\": \"local-employer-costs\",\n      \"rows\": 8,\n      \"checked\": {\n        \"newest\": \"2026-11-30\",\n        \"oldest\": \"2026-10-23\"\n      }\n    },\n    {\n      \"id\": \"payroll-calendar\",\n      \"rows\": 254,\n      \"checked\": {\n        \"newest\": \"2026-12-01\",\n        \"oldest\": \"2026-12-01\"\n      }\n    },\n    {\n      \"id\": \"rule-changes\",\n      \"rows\": 47,\n      \"checked\": {\n        \"newest\": \"2026-12-08\",\n        \"oldest\": \"2026-11-28\"\n      }\n    }\n  ]\n}"
         }
-      }
+      ],
+      "createdAt": "2026-12-09T18:41:21.000Z",
+      "updatedAt": "2026-12-09T18:41:21.000Z",
+      "uid": "60806488-0994a1cd-bccf-46d3-bffe-69b161df6e34"
     },
     {
       "name": "Minimum wage",
+      "id": "3d23805c-50b0-4f51-bce2-f91d7a6162e1",
       "request": {
         "method": "GET",
         "header": [
@@ -131,10 +242,116 @@
           ]
         },
         "description": "The federal, state (50 states and D.C.) and city minimum wages in force and the scheduled ones an official source has announced or set by law, a mid-year step where one is set, and each state’s tipped cash wage and maximum tip credit from the U.S. Department of Labor’s state table."
-      }
+      },
+      "response": [
+        {
+          "name": "401 without a key (live, Dec. 9, 2026)",
+          "originalRequest": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/minimum-wage",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "minimum-wage"
+              ],
+              "query": [
+                {
+                  "key": "jurisdiction",
+                  "value": "CA,NY,IL-chicago",
+                  "description": "Up to 60 codes, comma-separated: `US`, a postal code (`CA`) or a city code (`IL-chicago`).",
+                  "disabled": true
+                },
+                {
+                  "key": "state",
+                  "value": "CO",
+                  "description": "One two-letter postal code: the state and its cities (`US` for federal rows on rule-changes).",
+                  "disabled": true
+                },
+                {
+                  "key": "measure",
+                  "value": "",
+                  "description": "Up to 60 measure names, comma-separated.",
+                  "disabled": true
+                },
+                {
+                  "key": "status",
+                  "value": "",
+                  "description": "One or more of current, announced, set_by_law, not_announced, comma-separated. Not with `as_of`.",
+                  "disabled": true
+                },
+                {
+                  "key": "year",
+                  "value": "2027",
+                  "description": "The rules year (four digits). Not with `as_of`.",
+                  "disabled": true
+                },
+                {
+                  "key": "effective_from",
+                  "value": "",
+                  "description": "Rows that take effect on or after this day.",
+                  "disabled": true
+                },
+                {
+                  "key": "effective_to",
+                  "value": "",
+                  "description": "Rows that take effect on or before this day.",
+                  "disabled": true
+                },
+                {
+                  "key": "as_of",
+                  "value": "2027-01-01",
+                  "description": "The values in force on this day (from Jan. 1 of the year in force).",
+                  "disabled": true
+                },
+                {
+                  "key": "format",
+                  "value": "json",
+                  "description": "json (the default) or csv.",
+                  "disabled": true
+                }
+              ]
+            },
+            "description": "The federal, state (50 states and D.C.) and city minimum wages in force and the scheduled ones an official source has announced or set by law, a mid-year step where one is set, and each state’s tipped cash wage and maximum tip credit from the U.S. Department of Labor’s state table."
+          },
+          "status": "Unauthorized",
+          "code": 401,
+          "_postman_previewlanguage": "json",
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json; charset=utf-8"
+            },
+            {
+              "key": "Cache-Control",
+              "value": "private, no-cache"
+            },
+            {
+              "key": "WWW-Authenticate",
+              "value": "Bearer realm=\"LeadChange Compliance Data API\""
+            },
+            {
+              "key": "X-API-Version",
+              "value": "v1"
+            }
+          ],
+          "body": "{\n  \"error\": {\n    \"status\": 401,\n    \"code\": \"unauthorized\",\n    \"message\": \"An API key is required: send it as \\\"Authorization: Bearer <key>\\\". See https://leadchangegroup.com/data/api/.\"\n  }\n}"
+        }
+      ],
+      "createdAt": "2026-12-09T18:41:21.000Z",
+      "updatedAt": "2026-12-09T18:41:21.000Z",
+      "uid": "60806488-3d23805c-50b0-4f51-bce2-f91d7a6162e1"
     },
     {
       "name": "Payroll taxes",
+      "id": "a4fdedb6-5208-4df1-83f7-1ba7db63caa3",
       "request": {
         "method": "GET",
         "header": [
@@ -209,10 +426,116 @@
           ]
         },
         "description": "Social Security and Medicare rates and the Social Security wage base; the FUTA rate, credit, wage base and credit reductions; each state’s unemployment insurance taxable wage base, new-employer rate (with the industry rates a state sets) and the surcharges a state publishes."
-      }
+      },
+      "response": [
+        {
+          "name": "401 without a key (live, Dec. 9, 2026)",
+          "originalRequest": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/payroll-taxes",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "payroll-taxes"
+              ],
+              "query": [
+                {
+                  "key": "jurisdiction",
+                  "value": "CA,NY,IL-chicago",
+                  "description": "Up to 60 codes, comma-separated: `US`, a postal code (`CA`) or a city code (`IL-chicago`).",
+                  "disabled": true
+                },
+                {
+                  "key": "state",
+                  "value": "CO",
+                  "description": "One two-letter postal code: the state and its cities (`US` for federal rows on rule-changes).",
+                  "disabled": true
+                },
+                {
+                  "key": "measure",
+                  "value": "",
+                  "description": "Up to 60 measure names, comma-separated.",
+                  "disabled": true
+                },
+                {
+                  "key": "status",
+                  "value": "",
+                  "description": "One or more of current, announced, set_by_law, not_announced, comma-separated. Not with `as_of`.",
+                  "disabled": true
+                },
+                {
+                  "key": "year",
+                  "value": "2027",
+                  "description": "The rules year (four digits). Not with `as_of`.",
+                  "disabled": true
+                },
+                {
+                  "key": "effective_from",
+                  "value": "",
+                  "description": "Rows that take effect on or after this day.",
+                  "disabled": true
+                },
+                {
+                  "key": "effective_to",
+                  "value": "",
+                  "description": "Rows that take effect on or before this day.",
+                  "disabled": true
+                },
+                {
+                  "key": "as_of",
+                  "value": "2027-01-01",
+                  "description": "The values in force on this day (from Jan. 1 of the year in force).",
+                  "disabled": true
+                },
+                {
+                  "key": "format",
+                  "value": "json",
+                  "description": "json (the default) or csv.",
+                  "disabled": true
+                }
+              ]
+            },
+            "description": "Social Security and Medicare rates and the Social Security wage base; the FUTA rate, credit, wage base and credit reductions; each state’s unemployment insurance taxable wage base, new-employer rate (with the industry rates a state sets) and the surcharges a state publishes."
+          },
+          "status": "Unauthorized",
+          "code": 401,
+          "_postman_previewlanguage": "json",
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json; charset=utf-8"
+            },
+            {
+              "key": "Cache-Control",
+              "value": "private, no-cache"
+            },
+            {
+              "key": "WWW-Authenticate",
+              "value": "Bearer realm=\"LeadChange Compliance Data API\""
+            },
+            {
+              "key": "X-API-Version",
+              "value": "v1"
+            }
+          ],
+          "body": "{\n  \"error\": {\n    \"status\": 401,\n    \"code\": \"unauthorized\",\n    \"message\": \"An API key is required: send it as \\\"Authorization: Bearer <key>\\\". See https://leadchangegroup.com/data/api/.\"\n  }\n}"
+        }
+      ],
+      "createdAt": "2026-12-09T18:41:21.000Z",
+      "updatedAt": "2026-12-09T18:41:21.000Z",
+      "uid": "60806488-a4fdedb6-5208-4df1-83f7-1ba7db63caa3"
     },
     {
       "name": "Paid leave contributions and accrual",
+      "id": "554757aa-6fe6-4bff-9ded-8d814fb54cb2",
       "request": {
         "method": "GET",
         "header": [
@@ -287,10 +610,116 @@
           ]
         },
         "description": "The employer contribution rates of state paid family and medical leave and disability programs (PFML, FAMLI, TDI), and the paid sick leave accrual rate and yearly cap of the states that mandate it, by employer size."
-      }
+      },
+      "response": [
+        {
+          "name": "401 without a key (live, Dec. 9, 2026)",
+          "originalRequest": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/paid-leave",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "paid-leave"
+              ],
+              "query": [
+                {
+                  "key": "jurisdiction",
+                  "value": "CA,NY,IL-chicago",
+                  "description": "Up to 60 codes, comma-separated: `US`, a postal code (`CA`) or a city code (`IL-chicago`).",
+                  "disabled": true
+                },
+                {
+                  "key": "state",
+                  "value": "CO",
+                  "description": "One two-letter postal code: the state and its cities (`US` for federal rows on rule-changes).",
+                  "disabled": true
+                },
+                {
+                  "key": "measure",
+                  "value": "",
+                  "description": "Up to 60 measure names, comma-separated.",
+                  "disabled": true
+                },
+                {
+                  "key": "status",
+                  "value": "",
+                  "description": "One or more of current, announced, set_by_law, not_announced, comma-separated. Not with `as_of`.",
+                  "disabled": true
+                },
+                {
+                  "key": "year",
+                  "value": "2027",
+                  "description": "The rules year (four digits). Not with `as_of`.",
+                  "disabled": true
+                },
+                {
+                  "key": "effective_from",
+                  "value": "",
+                  "description": "Rows that take effect on or after this day.",
+                  "disabled": true
+                },
+                {
+                  "key": "effective_to",
+                  "value": "",
+                  "description": "Rows that take effect on or before this day.",
+                  "disabled": true
+                },
+                {
+                  "key": "as_of",
+                  "value": "2027-01-01",
+                  "description": "The values in force on this day (from Jan. 1 of the year in force).",
+                  "disabled": true
+                },
+                {
+                  "key": "format",
+                  "value": "json",
+                  "description": "json (the default) or csv.",
+                  "disabled": true
+                }
+              ]
+            },
+            "description": "The employer contribution rates of state paid family and medical leave and disability programs (PFML, FAMLI, TDI), and the paid sick leave accrual rate and yearly cap of the states that mandate it, by employer size."
+          },
+          "status": "Unauthorized",
+          "code": 401,
+          "_postman_previewlanguage": "json",
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json; charset=utf-8"
+            },
+            {
+              "key": "Cache-Control",
+              "value": "private, no-cache"
+            },
+            {
+              "key": "WWW-Authenticate",
+              "value": "Bearer realm=\"LeadChange Compliance Data API\""
+            },
+            {
+              "key": "X-API-Version",
+              "value": "v1"
+            }
+          ],
+          "body": "{\n  \"error\": {\n    \"status\": 401,\n    \"code\": \"unauthorized\",\n    \"message\": \"An API key is required: send it as \\\"Authorization: Bearer <key>\\\". See https://leadchangegroup.com/data/api/.\"\n  }\n}"
+        }
+      ],
+      "createdAt": "2026-12-09T18:41:21.000Z",
+      "updatedAt": "2026-12-09T18:41:21.000Z",
+      "uid": "60806488-554757aa-6fe6-4bff-9ded-8d814fb54cb2"
     },
     {
       "name": "Local employer taxes and mandates",
+      "id": "dd63b7ba-f3ec-47b3-b194-d9bd73b4b047",
       "request": {
         "method": "GET",
         "header": [
@@ -365,10 +794,116 @@
           ]
         },
         "description": "City and transit-district payroll taxes (Denver occupational privilege tax, Jersey City payroll tax, the New York MCTMT threshold, the TriMet transit tax) and the San Francisco Health Care Security Ordinance expenditure rates."
-      }
+      },
+      "response": [
+        {
+          "name": "401 without a key (live, Dec. 9, 2026)",
+          "originalRequest": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/local-employer-costs",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "local-employer-costs"
+              ],
+              "query": [
+                {
+                  "key": "jurisdiction",
+                  "value": "CA,NY,IL-chicago",
+                  "description": "Up to 60 codes, comma-separated: `US`, a postal code (`CA`) or a city code (`IL-chicago`).",
+                  "disabled": true
+                },
+                {
+                  "key": "state",
+                  "value": "CO",
+                  "description": "One two-letter postal code: the state and its cities (`US` for federal rows on rule-changes).",
+                  "disabled": true
+                },
+                {
+                  "key": "measure",
+                  "value": "",
+                  "description": "Up to 60 measure names, comma-separated.",
+                  "disabled": true
+                },
+                {
+                  "key": "status",
+                  "value": "",
+                  "description": "One or more of current, announced, set_by_law, not_announced, comma-separated. Not with `as_of`.",
+                  "disabled": true
+                },
+                {
+                  "key": "year",
+                  "value": "2027",
+                  "description": "The rules year (four digits). Not with `as_of`.",
+                  "disabled": true
+                },
+                {
+                  "key": "effective_from",
+                  "value": "",
+                  "description": "Rows that take effect on or after this day.",
+                  "disabled": true
+                },
+                {
+                  "key": "effective_to",
+                  "value": "",
+                  "description": "Rows that take effect on or before this day.",
+                  "disabled": true
+                },
+                {
+                  "key": "as_of",
+                  "value": "2027-01-01",
+                  "description": "The values in force on this day (from Jan. 1 of the year in force).",
+                  "disabled": true
+                },
+                {
+                  "key": "format",
+                  "value": "json",
+                  "description": "json (the default) or csv.",
+                  "disabled": true
+                }
+              ]
+            },
+            "description": "City and transit-district payroll taxes (Denver occupational privilege tax, Jersey City payroll tax, the New York MCTMT threshold, the TriMet transit tax) and the San Francisco Health Care Security Ordinance expenditure rates."
+          },
+          "status": "Unauthorized",
+          "code": 401,
+          "_postman_previewlanguage": "json",
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json; charset=utf-8"
+            },
+            {
+              "key": "Cache-Control",
+              "value": "private, no-cache"
+            },
+            {
+              "key": "WWW-Authenticate",
+              "value": "Bearer realm=\"LeadChange Compliance Data API\""
+            },
+            {
+              "key": "X-API-Version",
+              "value": "v1"
+            }
+          ],
+          "body": "{\n  \"error\": {\n    \"status\": 401,\n    \"code\": \"unauthorized\",\n    \"message\": \"An API key is required: send it as \\\"Authorization: Bearer <key>\\\". See https://leadchangegroup.com/data/api/.\"\n  }\n}"
+        }
+      ],
+      "createdAt": "2026-12-09T18:41:21.000Z",
+      "updatedAt": "2026-12-09T18:41:21.000Z",
+      "uid": "60806488-dd63b7ba-f3ec-47b3-b194-d9bd73b4b047"
     },
     {
       "name": "Payroll calendar",
+      "id": "f102d707-7fa4-44ba-b367-d42d21a7ad5d",
       "request": {
         "method": "GET",
         "header": [
@@ -425,10 +960,98 @@
           ]
         },
         "description": "Federal holidays, the days the Federal Reserve Banks close, IRS employment tax deadlines and the state holidays of the states whose official list is published, each with its official source."
-      }
+      },
+      "response": [
+        {
+          "name": "401 without a key (live, Dec. 9, 2026)",
+          "originalRequest": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/payroll-calendar",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "payroll-calendar"
+              ],
+              "query": [
+                {
+                  "key": "jurisdiction",
+                  "value": "CA,NY,IL-chicago",
+                  "description": "Up to 60 codes, comma-separated: `US`, a postal code (`CA`) or a city code (`IL-chicago`).",
+                  "disabled": true
+                },
+                {
+                  "key": "state",
+                  "value": "CO",
+                  "description": "One two-letter postal code: the state and its cities (`US` for federal rows on rule-changes).",
+                  "disabled": true
+                },
+                {
+                  "key": "list",
+                  "value": "",
+                  "description": "One or more of federal_holiday, federal_reserve, irs_deadline, state_holiday, comma-separated.",
+                  "disabled": true
+                },
+                {
+                  "key": "effective_from",
+                  "value": "",
+                  "description": "Rows that take effect on or after this day.",
+                  "disabled": true
+                },
+                {
+                  "key": "effective_to",
+                  "value": "",
+                  "description": "Rows that take effect on or before this day.",
+                  "disabled": true
+                },
+                {
+                  "key": "format",
+                  "value": "json",
+                  "description": "json (the default) or csv.",
+                  "disabled": true
+                }
+              ]
+            },
+            "description": "Federal holidays, the days the Federal Reserve Banks close, IRS employment tax deadlines and the state holidays of the states whose official list is published, each with its official source."
+          },
+          "status": "Unauthorized",
+          "code": 401,
+          "_postman_previewlanguage": "json",
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json; charset=utf-8"
+            },
+            {
+              "key": "Cache-Control",
+              "value": "private, no-cache"
+            },
+            {
+              "key": "WWW-Authenticate",
+              "value": "Bearer realm=\"LeadChange Compliance Data API\""
+            },
+            {
+              "key": "X-API-Version",
+              "value": "v1"
+            }
+          ],
+          "body": "{\n  \"error\": {\n    \"status\": 401,\n    \"code\": \"unauthorized\",\n    \"message\": \"An API key is required: send it as \\\"Authorization: Bearer <key>\\\". See https://leadchangegroup.com/data/api/.\"\n  }\n}"
+        }
+      ],
+      "createdAt": "2026-12-09T18:41:21.000Z",
+      "updatedAt": "2026-12-09T18:41:21.000Z",
+      "uid": "60806488-f102d707-7fa4-44ba-b367-d42d21a7ad5d"
     },
     {
       "name": "Official employer rule changes",
+      "id": "85e8389a-ea8e-4719-a38b-cceb04d959e8",
       "request": {
         "method": "GET",
         "header": [
@@ -491,10 +1114,104 @@
           ]
         },
         "description": "Each official change to a state or federal employer payroll value or minimum wage on our record: the value before and after, the day it takes effect, the day of the notice (or the first day it was on our record), the source’s own words and whether a later check still found them."
-      }
+      },
+      "response": [
+        {
+          "name": "401 without a key (live, Dec. 9, 2026)",
+          "originalRequest": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/changes",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "changes"
+              ],
+              "query": [
+                {
+                  "key": "jurisdiction",
+                  "value": "CA,NY,IL-chicago",
+                  "description": "Up to 60 codes, comma-separated: `US`, a postal code (`CA`) or a city code (`IL-chicago`).",
+                  "disabled": true
+                },
+                {
+                  "key": "state",
+                  "value": "CO",
+                  "description": "One two-letter postal code: the state and its cities (`US` for federal rows on rule-changes).",
+                  "disabled": true
+                },
+                {
+                  "key": "measure",
+                  "value": "",
+                  "description": "Up to 60 measure names, comma-separated.",
+                  "disabled": true
+                },
+                {
+                  "key": "since",
+                  "value": "2026-11-01",
+                  "description": "The changes dated on or after this day.",
+                  "disabled": true
+                },
+                {
+                  "key": "effective_from",
+                  "value": "",
+                  "description": "Rows that take effect on or after this day.",
+                  "disabled": true
+                },
+                {
+                  "key": "effective_to",
+                  "value": "",
+                  "description": "Rows that take effect on or before this day.",
+                  "disabled": true
+                },
+                {
+                  "key": "format",
+                  "value": "json",
+                  "description": "json (the default) or csv.",
+                  "disabled": true
+                }
+              ]
+            },
+            "description": "Each official change to a state or federal employer payroll value or minimum wage on our record: the value before and after, the day it takes effect, the day of the notice (or the first day it was on our record), the source’s own words and whether a later check still found them."
+          },
+          "status": "Unauthorized",
+          "code": 401,
+          "_postman_previewlanguage": "json",
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json; charset=utf-8"
+            },
+            {
+              "key": "Cache-Control",
+              "value": "private, no-cache"
+            },
+            {
+              "key": "WWW-Authenticate",
+              "value": "Bearer realm=\"LeadChange Compliance Data API\""
+            },
+            {
+              "key": "X-API-Version",
+              "value": "v1"
+            }
+          ],
+          "body": "{\n  \"error\": {\n    \"status\": 401,\n    \"code\": \"unauthorized\",\n    \"message\": \"An API key is required: send it as \\\"Authorization: Bearer <key>\\\". See https://leadchangegroup.com/data/api/.\"\n  }\n}"
+        }
+      ],
+      "createdAt": "2026-12-09T18:41:21.000Z",
+      "updatedAt": "2026-12-09T18:41:21.000Z",
+      "uid": "60806488-85e8389a-ea8e-4719-a38b-cceb04d959e8"
     },
     {
       "name": "Jurisdictions",
+      "id": "4fc77d00-d96f-462d-a759-efcfbcd3a945",
       "request": {
         "method": "GET",
         "header": [
@@ -510,14 +1227,63 @@
           ],
           "path": [
             "jurisdictions"
-          ],
-          "query": []
+          ]
         },
         "description": "Every jurisdiction with rows, and the datasets that have rows for it."
-      }
+      },
+      "response": [
+        {
+          "name": "401 without a key (live, Dec. 9, 2026)",
+          "originalRequest": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/jurisdictions",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "jurisdictions"
+              ]
+            },
+            "description": "Every jurisdiction with rows, and the datasets that have rows for it."
+          },
+          "status": "Unauthorized",
+          "code": 401,
+          "_postman_previewlanguage": "json",
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json; charset=utf-8"
+            },
+            {
+              "key": "Cache-Control",
+              "value": "private, no-cache"
+            },
+            {
+              "key": "WWW-Authenticate",
+              "value": "Bearer realm=\"LeadChange Compliance Data API\""
+            },
+            {
+              "key": "X-API-Version",
+              "value": "v1"
+            }
+          ],
+          "body": "{\n  \"error\": {\n    \"status\": 401,\n    \"code\": \"unauthorized\",\n    \"message\": \"An API key is required: send it as \\\"Authorization: Bearer <key>\\\". See https://leadchangegroup.com/data/api/.\"\n  }\n}"
+        }
+      ],
+      "createdAt": "2026-12-09T18:41:21.000Z",
+      "updatedAt": "2026-12-09T18:41:21.000Z",
+      "uid": "60806488-4fc77d00-d96f-462d-a759-efcfbcd3a945"
     },
     {
       "name": "Your key’s usage",
+      "id": "a3682211-da30-4a3f-8add-ae2f2438b81b",
       "request": {
         "method": "GET",
         "header": [
@@ -533,22 +1299,59 @@
           ],
           "path": [
             "usage"
-          ],
-          "query": []
+          ]
         },
         "description": "The key’s limits, today’s count and its last 31 UTC days of requests."
-      }
-    }
-  ],
-  "variable": [
-    {
-      "key": "baseUrl",
-      "value": "https://leadchangegroup.com/api/compliance/v1"
-    },
-    {
-      "key": "apiKey",
-      "value": "",
-      "description": "Your key (lcg_test_… sandbox or lcg_live_…). Free sandbox key: https://leadchangegroup.com/data/api/"
+      },
+      "response": [
+        {
+          "name": "401 without a key (live, Dec. 9, 2026)",
+          "originalRequest": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/usage",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "usage"
+              ]
+            },
+            "description": "The key’s limits, today’s count and its last 31 UTC days of requests."
+          },
+          "status": "Unauthorized",
+          "code": 401,
+          "_postman_previewlanguage": "json",
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json; charset=utf-8"
+            },
+            {
+              "key": "Cache-Control",
+              "value": "private, no-cache"
+            },
+            {
+              "key": "WWW-Authenticate",
+              "value": "Bearer realm=\"LeadChange Compliance Data API\""
+            },
+            {
+              "key": "X-API-Version",
+              "value": "v1"
+            }
+          ],
+          "body": "{\n  \"error\": {\n    \"status\": 401,\n    \"code\": \"unauthorized\",\n    \"message\": \"An API key is required: send it as \\\"Authorization: Bearer <key>\\\". See https://leadchangegroup.com/data/api/.\"\n  }\n}"
+        }
+      ],
+      "createdAt": "2026-12-09T18:41:21.000Z",
+      "updatedAt": "2026-12-09T18:41:21.000Z",
+      "uid": "60806488-a3682211-da30-4a3f-8add-ae2f2438b81b"
     }
   ],
   "auth": {
@@ -560,5 +1363,16 @@
         "type": "string"
       }
     ]
-  }
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "https://leadchangegroup.com/api/compliance/v1"
+    },
+    {
+      "key": "apiKey",
+      "value": "",
+      "description": "Your key (lcg_test_… sandbox or lcg_live_…). Free sandbox key: https://leadchangegroup.com/data/api/"
+    }
+  ]
 }

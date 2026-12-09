@@ -1,12 +1,17 @@
 {
   "info": {
     "name": "LeadChange Hiring Cost Atlas API (keyless, CC BY 4.0)",
-    "description": "Keyless, read-only US employer cost data: 2027 payroll tax values, the 2027 payroll calendar, employer cost by state and official rule changes. Every value has its official source URL and check date. No key needed. Credit: \"Data: LeadChange Group\". Docs: https://leadchangegroup.com/research/hiring-cost-atlas/",
-    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+    "description": "# LeadChange Hiring Cost Atlas API (keyless, CC BY 4.0)\n\nFree, read-only US employer payroll data: **2027 payroll tax values by state** (unemployment insurance/SUTA wage\nbases and new-employer rates, state disability and paid-leave shares, FUTA credit reductions), **the 2027 payroll\ncalendar** (federal holidays, Federal Reserve closures, IRS deadlines, state holidays), **the yearly cost of an\nemployee by state** and **every official rule change** on record. Every value carries its official `source_url`, the\n`publisher` and the day it was last checked (`verified_at`).\n\n**No key, no sign-up, CORS open.** Open any request and click **Send**.\n\n| Request | Returns |\n|---|---|\n| `GET /states/` | Yearly employer cost of one employee in every state (a $50,000 salary and $18 an hour) |\n| `GET /states/{slug}/` | Every cost parameter for one state (e.g. `california`) |\n| `GET /payroll-tax-2027/` | 2027 payroll tax tracker: each state's values for 2026 and 2027, with status |\n| `GET /payroll-tax-2027/{code}/` | The same for one state (`ca`, `ny`, ...) |\n| `GET /payroll-calendar-2027/` | 2027 federal holidays, Fed closures, IRS deadlines, published state holidays |\n| `GET /payroll-calendar-2027/{code}/` | One list: `us` (federal) or a state code |\n| `GET /changes/` | Official rule changes: value before and after, effective date, source quote (`?since=`, `?state=`, `?format=csv`) |\n\n## Data notes\n\n- A 2027 value no agency has published yet is `null` with status \"not announced\": never estimated.\n- Every answer has `as_of` (the day the data was checked) and an `edition` block.\n- Saved examples in this collection are real responses recorded on Dec. 9, 2026; long row lists are cut to the first rows.\n- OpenAPI 3.1 and the open files: [GitHub](https://github.com/onyx-digital-holdings/us-payroll-compliance-data).\n  Dataset with DOI: [10.5281/zenodo.23587547](https://doi.org/10.5281/zenodo.23587547) ·\n  [Hugging Face](https://huggingface.co/datasets/leadchangegroup/us-employer-cost-2026-2027).\n\n## License\n\nCC BY 4.0: free for commercial use with the credit **\"Data: LeadChange Group\"** and a link to\nhttps://leadchangegroup.com/research/hiring-cost-atlas/. Reference data, not tax or legal advice.\n\n## Need more than the open data?\n\n- **[Compliance Data API](https://leadchangegroup.com/data/api/)** (the other collection in this workspace): minimum wages incl. tipped\n  cash wages and 11 cities, payroll taxes, paid leave, local employer costs, payroll calendar and rule changes, with\n  `as_of`, filters, ETag/304 and a signed daily change webhook on Pro. Free sandbox key.\n- **[2027 State & Local Payroll Tax Rates File](https://leadchangegroup.com/2027-payroll-rates-file/)**: the values that change on\n  Jan. 1, 2027 as Excel + CSV, with source and check dates per row.\n- **[Compliance Alerts](https://leadchangegroup.com/employer-law-alerts/)**: an email when a minimum wage or payroll tax rule changes\n  where you have staff.\n",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "createdAt": "2026-12-09T18:41:20.000Z",
+    "updatedAt": "2026-12-09T18:41:20.000Z",
+    "lastUpdatedBy": "60806488",
+    "uid": "60806488-e570282d-10f7-4714-8390-bf66e8aead2d"
   },
   "item": [
     {
       "name": "Employer cost by state",
+      "id": "2386d5dd-271e-4088-ace2-3dc25009aba1",
       "request": {
         "method": "GET",
         "header": [
@@ -23,14 +28,60 @@
           "path": [
             "states",
             ""
-          ],
-          "query": []
+          ]
         },
         "description": "The yearly cost of one employee for a new employer in each state and D.C. (a $50,000 salary and $18 an hour), with the overhead share and links to each state's parameters."
-      }
+      },
+      "response": [
+        {
+          "name": "200 OK (live, Dec. 9, 2026; first rows)",
+          "originalRequest": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/states/",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "states",
+                ""
+              ]
+            },
+            "description": "The yearly cost of one employee for a new employer in each state and D.C. (a $50,000 salary and $18 an hour), with the overhead share and links to each state's parameters."
+          },
+          "status": "OK",
+          "code": 200,
+          "_postman_previewlanguage": "json",
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json; charset=utf-8"
+            },
+            {
+              "key": "Access-Control-Allow-Origin",
+              "value": "*"
+            },
+            {
+              "key": "Cache-Control",
+              "value": "public, max-age=3600, stale-while-revalidate=86400"
+            }
+          ],
+          "body": "{\n  \"license\": {\n    \"name\": \"CC BY 4.0\",\n    \"url\": \"https://creativecommons.org/licenses/by/4.0/\",\n    \"attribution\": \"LeadChange Group, Hiring Cost Atlas, https://leadchangegroup.com/research/hiring-cost-atlas/\"\n  },\n  \"as_of\": \"2026-12-08\",\n  \"scenario\": \"A new employer with 10 employees in a general industry, a $50,000 salary or $18 an hour for 40 hours a week, single health coverage at the state average and required paid sick leave. The $18 column is below the minimum wage in a few places and is shown for comparison.\",\n  \"states\": [\n    {\n      \"code\": \"NJ\",\n      \"state_fips\": \"34\",\n      \"name\": \"New Jersey\",\n      \"rank\": 2,\n      \"salary_50000\": {\n        \"total\": 63945,\n        \"overhead_pct\": 27.9\n      },\n      \"hourly_18\": {\n        \"total\": 49910,\n        \"overhead_pct\": 33.3\n      },\n      \"page\": \"https://leadchangegroup.com/tools/employee-cost-calculator/new-jersey/\",\n      \"params\": \"https://leadchangegroup.com/api/hiring-cost-atlas/v1/states/new-jersey/\"\n    },\n    {\n      \"code\": \"NV\",\n      \"state_fips\": \"32\",\n      \"name\": \"Nevada\",\n      \"rank\": 22,\n      \"salary_50000\": {\n        \"total\": 62173,\n        \"overhead_pct\": 24.3\n      },\n      \"hourly_18\": {\n        \"total\": 48376,\n        \"overhead_pct\": 29.2\n      },\n      \"page\": \"https://leadchangegroup.com/tools/employee-cost-calculator/nevada/\",\n      \"params\": \"https://leadchangegroup.com/api/hiring-cost-atlas/v1/states/nevada/\"\n    },\n    {\n      \"code\": \"HI\",\n      \"state_fips\": \"15\",\n      \"name\": \"Hawaii\",\n      \"rank\": 3,\n      \"salary_50000\": {\n        \"total\": 63755,\n        \"overhead_pct\": 27.5\n      },\n      \"hourly_18\": {\n        \"total\": 49616,\n        \"overhead_pct\": 32.5\n      },\n      \"page\": \"https://leadchangegroup.com/tools/employee-cost-calculator/hawaii/\",\n      \"params\": \"https://leadchangegroup.com/api/hiring-cost-atlas/v1/states/hawaii/\"\n    }\n  ],\n  \"edition\": {\n    \"id\": \"v2027.0.8\",\n    \"rules_year\": 2027,\n    \"checked\": \"2026-12-08\",\n    \"stamp\": \"2027 rules · checked Dec 8, 2026 · v2027.0.8\",\n    \"began\": \"2026-12-08\",\n    \"previous\": \"v2027.0.7\",\n    \"changes\": \"https://leadchangegroup.com/api/hiring-cost-atlas/v1/changes/\"\n  }\n}"
+        }
+      ],
+      "createdAt": "2026-12-09T18:41:20.000Z",
+      "updatedAt": "2026-12-09T18:41:20.000Z",
+      "uid": "60806488-2386d5dd-271e-4088-ace2-3dc25009aba1"
     },
     {
       "name": "One state's cost parameters",
+      "id": "ab59998f-16af-47e0-8db1-786c31ad01ae",
       "request": {
         "method": "GET",
         "header": [
@@ -48,14 +99,61 @@
             "states",
             "california",
             ""
-          ],
-          "query": []
+          ]
         },
         "description": "Every parameter the Atlas uses for one state (unemployment insurance, paid leave, workers' compensation, health premiums, overtime, cities), for the current and next year, with the federal values and their sources."
-      }
+      },
+      "response": [
+        {
+          "name": "200 OK (live, Dec. 9, 2026; first rows)",
+          "originalRequest": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/states/california/",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "states",
+                "california",
+                ""
+              ]
+            },
+            "description": "Every parameter the Atlas uses for one state (unemployment insurance, paid leave, workers' compensation, health premiums, overtime, cities), for the current and next year, with the federal values and their sources."
+          },
+          "status": "OK",
+          "code": 200,
+          "_postman_previewlanguage": "json",
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json; charset=utf-8"
+            },
+            {
+              "key": "Access-Control-Allow-Origin",
+              "value": "*"
+            },
+            {
+              "key": "Cache-Control",
+              "value": "public, max-age=3600, stale-while-revalidate=86400"
+            }
+          ],
+          "body": "{\n  \"license\": {\n    \"name\": \"CC BY 4.0\",\n    \"url\": \"https://creativecommons.org/licenses/by/4.0/\",\n    \"attribution\": \"LeadChange Group, Hiring Cost Atlas, https://leadchangegroup.com/research/hiring-cost-atlas/\"\n  },\n  \"params\": {\n    \"states\": [\n      {\n        \"wc\": {\n          \"src\": \"s35\",\n          \"rate\": 1.86\n        },\n        \"code\": \"CA\",\n        \"name\": \"California\",\n        \"slug\": \"california\",\n        \"years\": {\n          \"2026\": {\n            \"ui\": {\n              \"src\": \"s19\",\n              \"base\": 7000,\n              \"rate\": 3.4,\n              \"basis\": \"agency\",\n              \"surcharges\": [\n                {\n                  \"id\": \"ett\",\n                  \"src\": \"s19\",\n                  \"base\": 7000,\n                  \"rate\": 0.1,\n                  \"label\": \"Employment Training Tax\"\n                }\n              ]\n            },\n            \"sick\": {\n              \"src\": \"s22\",\n              \"tiers\": [\n                {\n                  \"cap\": 40,\n                  \"min\": 1,\n                  \"per\": 30\n                }\n              ],\n              \"paid_min\": 1\n            },\n            \"local\": [],\n            \"carried\": [],\n            \"min_wage\": {\n              \"src\": \"s20\",\n              \"rate\": 16.9\n            },\n            \"programs\": [],\n            \"futa_reduction\": {\n              \"src\": \"s21\",\n              \"rate\": 1.5,\n              \"potential\": false\n            }\n          },\n          \"2027\": {\n            \"ui\": {\n              \"src\": \"s23\",\n              \"base\": 7000,\n              \"rate\": 3.4,\n              \"basis\": \"agency\",\n              \"surcharges\": [\n                {\n                  \"id\": \"ett\",\n                  \"src\": \"s23\",\n                  \"base\": 7000,\n                  \"rate\": 0.1,\n                  \"label\": \"Employment Training Tax\"\n                }\n              ]\n            },\n            \"sick\": {\n              \"src\": \"s22\",\n              \"tiers\": [\n                {\n                  \"cap\": 40,\n                  \"min\": 1,\n                  \"per\": 30\n                }\n              ],\n              \"paid_min\": 1\n            },\n            \"local\": [],\n            \"carried\": [],\n            \"min_wage\": {\n              \"src\": \"s24\",\n              \"rate\": 17.4\n            },\n            \"programs\": []\n          }\n        },\n        \"cities\": [\n          {\n            \"name\": \"Los Angeles\",\n            \"slug\": \"los-angeles\",\n            \"years\": {\n              \"2026\": {\n                \"sick\": {\n                  \"src\": \"s26\",\n                  \"tiers\": [\n                    {\n                      \"cap\": 48,\n                      \"min\": 1,\n                      \"per\": 30\n                    }\n                  ],\n                  \"paid_min\": 1\n                },\n                \"local\": [],\n                \"carried\": [],\n                \"min_wage\": {\n                  \"src\": \"s25\",\n                  \"note\": \"From July 1, 2026.\",\n                  \"rate\": 18.42\n                },\n                \"programs\": []\n              },\n              \"2027\": {\n                \"sick\": {\n                  \"src\": \"s26\",\n                  \"tiers\": [\n                    {\n                      \"cap\": 48,\n                      \"min\": 1,\n                      \"per\": 30\n                    }\n                  ],\n                  \"paid_min\": 1\n                },\n                \"local\": [],\n                \"carried\": [\n                  \"min_wage\"\n                ],\n                \"min_wage\": {\n                  \"src\": \"s25\",\n                  \"note\": \"From July 1, 2026.\",\n                  \"rate\": 18.42\n                },\n                \"programs\": []\n              }\n            }\n          },\n          {\n            \"name\": \"San Diego\",\n            \"slug\": \"san-diego\",\n            \"years\": {\n              \"2026\": {\n                \"local\": [],\n                \"carried\": [],\n                \"min_wage\": {\n                  \"src\": \"s27\",\n                  \"rate\": 17.75\n                },\n                \"programs\": []\n              },\n              \"2027\": {\n                \"local\": [],\n                \"carried\": [],\n                \"min_wage\": {\n                  \"src\": \"s28\",\n                  \"rate\": 18.35\n                },\n                \"programs\": []\n              }\n            }\n          },\n          {\n            \"name\": \"San Francisco\",\n            \"slug\": \"san-francisco\",\n            \"years\": {\n              \"2026\": {\n                \"sick\": {\n                  \"src\": \"s31\",\n                  \"tiers\": [\n                    {\n                      \"cap\": 72,\n                      \"min\": 10,\n                      \"per\": 30\n                    }\n                  ],\n                  \"paid_min\": 1\n                },\n                \"local\": [\n                  {\n                    \"id\": \"sf-hcso\",\n                    \"src\": \"s29\",\n                    \"kind\": \"hourly_spend\",\n                    \"bands\": [\n                      {\n                        \"max\": 99,\n                        \"min\": 20,\n                        \"rate\": 2.74\n                      },\n                      {\n                        \"min\": 100,\n                        \"rate\": 4.11\n                      }\n                    ],\n                    \"label\": \"Health Care Security Ordinance spending requirement\",\n                    \"min_weekly_hours\": 8\n                  }\n                ],\n                \"carried\": [],\n                \"min_wage\": {\n                  \"src\": \"s30\",\n                  \"note\": \"From July 1, 2026.\",\n                  \"rate\": 19.61\n                },\n                \"programs\": []\n              },\n              \"2027\": {\n                \"sick\": {\n                  \"src\": \"s31\",\n                  \"tiers\": [\n                    {\n                      \"cap\": 72,\n                      \"min\": 10,\n                      \"per\": 30\n                    }\n                  ],\n                  \"paid_min\": 1\n                },\n                \"local\": [\n                  {\n                    \"id\": \"sf-hcso\",\n                    \"src\": \"s32\",\n                    \"kind\": \"hourly_spend\",\n                    \"bands\": [\n                      {\n                        \"max\": 99,\n                        \"min\": 20,\n                        \"rate\": 2.99\n                      },\n                      {\n                        \"min\": 100,\n                        \"rate\": 4.49\n                      }\n                    ],\n                    \"label\": \"Health Care Security Ordinance spending requirement\",\n                    \"min_weekly_hours\": 8\n                  }\n                ],\n                \"carried\": [\n                  \"min_wage\"\n                ],\n                \"min_wage\": {\n                  \"src\": \"s30\",\n                  \"note\": \"From July 1, 2026.\",\n                  \"rate\": 19.61\n                },\n                \"programs\": []\n              }\n            }\n          },\n          {\n            \"name\": \"San Jose\",\n            \"slug\": \"san-jose\",\n            \"years\": {\n              \"2026\": {\n                \"local\": [],\n                \"carried\": [],\n                \"min_wage\": {\n                  \"src\": \"s33\",\n                  \"rate\": 18.45\n                },\n                \"programs\": []\n              },\n              \"2027\": {\n                \"local\": [],\n                \"carried\": [],\n                \"min_wage\": {\n                  \"src\": \"s34\",\n                  \"rate\": 19\n                },\n                \"programs\": []\n              }\n            }\n          }\n        ],\n        \"health\": {\n          \"src\": \"s6\",\n          \"family\": 19210,\n          \"single\": 7647\n        },\n        \"overtime\": {\n          \"src\": \"s36\",\n          \"daily\": 8,\n          \"seventh_day\": true,\n          \"double_daily\": 12\n        }\n      }\n    ],\n    \"federal\": {\n      \"2026\": {\n        \"src\": {\n          \"ss\": \"s1\",\n          \"futa\": \"s2\",\n          \"medicare\": \"s1\"\n        },\n        \"ss_base\": 184500,\n        \"ss_rate\": 6.2,\n        \"futa_base\": 7000,\n        \"futa_rate\": 6,\n        \"futa_credit\": 5.4,\n        \"medicare_rate\": 1.45\n      },\n      \"2027\": {\n        \"src\": {\n          \"ss\": \"s3\",\n          \"futa\": \"s2\",\n          \"medicare\": \"s1\"\n        },\n        \"ss_base\": 192300,\n        \"ss_rate\": 6.2,\n        \"futa_base\": 7000,\n        \"futa_rate\": 6,\n        \"futa_credit\": 5.4,\n        \"medicare_rate\": 1.45\n      }\n    },\n    \"sources\": {\n      \"s1\": {\n        \"url\": \"https://www.ssa.gov/oact/cola/cbb.html\",\n        \"as_of\": \"2026-01-01\",\n        \"agency\": \"Social Security Administration\"\n      },\n      \"s2\": {\n        \"url\": \"https://www.irs.gov/taxtopics/tc759\",\n        \"as_of\": \"2026-01-01\",\n        \"agency\": \"Internal Revenue Service\"\n      },\n      \"s3\": {\n        \"url\": \"https://www.ssa.gov/oact/cola/cbb.html\",\n        \"as_of\": \"2027-01-01\",\n        \"agency\": \"Social Security Administration\"\n      },\n      \"s6\": {\n        \"url\": \"https://meps.ahrq.gov/mepsweb/data_stats/summ_tables/insr/state/series_2/2025/ic25_iia_f.pdf\",\n        \"as_of\": \"2025-01-01\",\n        \"agency\": \"Agency for Healthcare Research and Quality (MEPS-IC)\"\n      },\n      \"s19\": {\n        \"url\": \"https://edd.ca.gov/en/payroll_taxes/rates_and_withholding/\",\n        \"as_of\": \"2026-01-01\",\n        \"agency\": \"California Employment Development Department\"\n      },\n      \"s20\": {\n        \"url\": \"https://www.dir.ca.gov/dlse/faq_minimumwage.htm\",\n        \"as_of\": \"2026-01-01\",\n        \"agency\": \"California Department of Industrial Relations\"\n      },\n      \"s21\": {\n        \"url\": \"https://oui.doleta.gov/unemploy/docs/final_credit_states_2026.xlsx\",\n        \"as_of\": \"2026-11-10\",\n        \"agency\": \"U.S. Department of Labor, Employment and Training Administration\"\n      },\n      \"s22\": {\n        \"url\": \"https://www.dir.ca.gov/dlse/Paid_Sick_Leave.htm\",\n        \"as_of\": \"2024-01-01\",\n        \"agency\": \"California Labor Commissioner (DIR)\"\n      },\n      \"s23\": {\n        \"url\": \"https://edd.ca.gov/en/payroll_taxes/rates_and_withholding/\",\n        \"as_of\": \"2027-01-01\",\n        \"agency\": \"California Employment Development Department\"\n      },\n      \"s24\": {\n        \"url\": \"https://www.dir.ca.gov/DIRNews/2026/2026-66.html\",\n        \"as_of\": \"2027-01-01\",\n        \"agency\": \"California Department of Industrial Relations\"\n      },\n      \"s25\": {\n        \"url\": \"https://wagesla.lacity.gov/sites/g/files/wph1941/files/2026-04/MWO-Notice-2026%208x11%20-%20English%20ADA260304.pdf\",\n        \"as_of\": \"2026-07-01\",\n        \"agency\": \"City of Los Angeles Office of Wage Standards\"\n      },\n      \"s26\": {\n        \"url\": \"https://wagesla.lacity.gov/sites/g/files/wph1941/files/2026-04/MWO-FAQ%20English%20ADA.pdf\",\n        \"as_of\": \"2017-07-01\",\n        \"agency\": \"City of Los Angeles Office of Wage Standards\"\n      },\n      \"s27\": {\n        \"url\": \"https://www.sandiego.gov/labor-and-wage/minimum-wage/earned-sick-leave\",\n        \"as_of\": \"2026-01-01\",\n        \"agency\": \"City of San Diego, Office of Labor Standards and Enforcement\"\n      },\n      \"s28\": {\n        \"url\": \"https://www.sandiego.gov/labor-and-wage/minimum-wage/earned-sick-leave\",\n        \"as_of\": \"2027-01-01\",\n        \"agency\": \"City of San Diego, Office of Labor Standards and Enforcement\"\n      },\n      \"s29\": {\n        \"url\": \"https://media.api.sf.gov/documents/2026_HCSO_Poster_Dec2025.pdf\",\n        \"as_of\": \"2026-01-01\",\n        \"agency\": \"San Francisco Office of Labor Standards Enforcement\"\n      },\n      \"s30\": {\n        \"url\": \"https://www.sf.gov/information--minimum-wage-ordinance\",\n        \"as_of\": \"2026-07-01\",\n        \"agency\": \"San Francisco Office of Labor Standards Enforcement\"\n      },\n      \"s31\": {\n        \"url\": \"https://media.api.sf.gov/documents/Paid_Sick_Leave_Poster_Final_2024.pdf\",\n        \"as_of\": \"2024-01-01\",\n        \"agency\": \"San Francisco Office of Labor Standards Enforcement\"\n      },\n      \"s32\": {\n        \"url\": \"https://www.sf.gov/information--health-care-security-ordinance\",\n        \"as_of\": \"2027-01-01\",\n        \"agency\": \"San Francisco Office of Labor Standards Enforcement\"\n      },\n      \"s33\": {\n        \"url\": \"https://www.sanjoseca.gov/your-government/departments-offices/public-works/labor-compliance/minimum-wage-ordinance\",\n        \"as_of\": \"2026-01-01\",\n        \"agency\": \"City of San José, Office of Equality Assurance\"\n      },\n      \"s34\": {\n        \"url\": \"https://www.sanjoseca.gov/your-government/departments-offices/public-works/labor-compliance/minimum-wage-ordinance\",\n        \"as_of\": \"2027-01-01\",\n        \"agency\": \"City of San José, Office of Equality Assurance\"\n      },\n      \"s35\": {\n        \"url\": \"https://www.oregon.gov/DCBS/DCBSPubs/reports/general/prem-rpt/24-2083.pdf\",\n        \"as_of\": \"2023-09-01\",\n        \"agency\": \"Oregon Department of Consumer and Business Services\"\n      },\n      \"s36\": {\n        \"url\": \"https://www.dir.ca.gov/dlse/faq_overtime.htm\",\n        \"as_of\": \"2026-10-31\",\n        \"agency\": \"California Labor Commissioner (DIR)\"\n      },\n      \"s160\": {\n        \"url\": \"https://www.dol.gov/agencies/whd/minimum-wage\",\n        \"as_of\": \"2009-07-24\",\n        \"agency\": \"U.S. Department of Labor, Wage and Hour Division\"\n      },\n      \"s161\": {\n        \"url\": \"https://www.dol.gov/agencies/whd/overtime\",\n        \"as_of\": \"2026-10-31\",\n        \"agency\": \"U.S. Department of Labor, Wage and Hour Division\"\n      }\n    },\n    \"federal_min_wage\": {\n      \"src\": \"s160\",\n      \"rate\": 7.25\n    },\n    \"federal_overtime\": {\n      \"src\": \"s161\",\n      \"weekly\": 40\n    }\n  },\n  \"edition\": {\n    \"id\": \"v2027.0.8\",\n    \"rules_year\": 2027,\n    \"checked\": \"2026-12-08\",\n    \"stamp\": \"2027 rules · checked Dec 8, 2026 · v2027.0.8\",\n    \"began\": \"2026-12-08\",\n    \"previous\": \"v2027.0.7\",\n    \"changes\": \"https://leadchangegroup.com/api/hiring-cost-atlas/v1/changes/\"\n  }\n}"
+        }
+      ],
+      "createdAt": "2026-12-09T18:41:20.000Z",
+      "updatedAt": "2026-12-09T18:41:20.000Z",
+      "uid": "60806488-ab59998f-16af-47e0-8db1-786c31ad01ae"
     },
     {
       "name": "2027 payroll tax tracker",
+      "id": "d7bfc629-89ee-43a1-aa49-2cfc4dea6c78",
       "request": {
         "method": "GET",
         "header": [
@@ -72,14 +170,60 @@
           "path": [
             "payroll-tax-2027",
             ""
-          ],
-          "query": []
+          ]
         },
         "description": "Federal and state payroll values for 2026 and 2027 (Social Security wage base, unemployment insurance wage bases and new-employer rates, employer and employee paid-leave contributions), with each value's status: announced, set by law or pending."
-      }
+      },
+      "response": [
+        {
+          "name": "200 OK (live, Dec. 9, 2026; first rows)",
+          "originalRequest": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/payroll-tax-2027/",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "payroll-tax-2027",
+                ""
+              ]
+            },
+            "description": "Federal and state payroll values for 2026 and 2027 (Social Security wage base, unemployment insurance wage bases and new-employer rates, employer and employee paid-leave contributions), with each value's status: announced, set by law or pending."
+          },
+          "status": "OK",
+          "code": 200,
+          "_postman_previewlanguage": "json",
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json; charset=utf-8"
+            },
+            {
+              "key": "Access-Control-Allow-Origin",
+              "value": "*"
+            },
+            {
+              "key": "Cache-Control",
+              "value": "public, max-age=3600, stale-while-revalidate=86400"
+            }
+          ],
+          "body": "{\n  \"license\": {\n    \"name\": \"CC BY 4.0\",\n    \"url\": \"https://creativecommons.org/licenses/by/4.0/\",\n    \"attribution\": \"LeadChange Group, Employer Payroll Tax Tracker (Hiring Cost Atlas), https://leadchangegroup.com/research/2027-payroll-tax-changes/\"\n  },\n  \"as_of\": \"2026-12-08\",\n  \"years\": {\n    \"now\": 2026,\n    \"next\": 2027\n  },\n  \"counts\": {\n    \"announced\": 24,\n    \"law\": 16,\n    \"pending\": 11\n  },\n  \"columns\": [\n    {\n      \"name\": \"jurisdiction\",\n      \"description\": \"State, the District of Columbia, or United States for federal values.\"\n    },\n    {\n      \"name\": \"code\",\n      \"description\": \"Two-letter postal code (US for federal values).\"\n    },\n    {\n      \"name\": \"group\",\n      \"description\": \"ui (unemployment insurance), leave (employer paid leave share), employee (employee-paid) or federal.\"\n    },\n    {\n      \"name\": \"item\",\n      \"description\": \"What the value is, as the agency names it.\"\n    },\n    {\n      \"name\": \"unit\",\n      \"description\": \"usd (dollars) or percent (of wages).\"\n    },\n    {\n      \"name\": \"value_now\",\n      \"description\": \"The 2026 value.\"\n    },\n    {\n      \"name\": \"value_next\",\n      \"description\": \"The 2027 value; empty while not announced.\"\n    },\n    {\n      \"name\": \"status\",\n      \"description\": \"announced, set in law, not announced yet, or potential (FUTA credit reduction).\"\n    },\n    {\n      \"name\": \"announced_at\",\n      \"description\": \"The day the agency published the value, where its notice is dated.\"\n    },\n    {\n      \"name\": \"effective\",\n      \"description\": \"The day the value applies from.\"\n    },\n    {\n      \"name\": \"source_url\",\n      \"description\": \"The official page of the value shown (the next year’s where announced).\"\n    },\n    {\n      \"name\": \"publisher\",\n      \"description\": \"The agency or official publisher of that page.\"\n    },\n    {\n      \"name\": \"verified_at\",\n      \"description\": \"The day we checked the value against that page.\"\n    },\n    {\n      \"name\": \"source_url_now\",\n      \"description\": \"The official page of the 2026 value.\"\n    },\n    {\n      \"name\": \"state_fips\",\n      \"description\": \"Two-digit FIPS state code, as text (00 for federal values).\"\n    },\n    {\n      \"name\": \"status_2027\",\n      \"description\": \"announced, set_by_law or not_announced: the status in the open dataset's words; empty for a value of 2026 wages.\"\n    }\n  ],\n  \"rows\": [\n    {\n      \"jurisdiction\": \"United States\",\n      \"code\": \"US\",\n      \"group\": \"federal\",\n      \"item\": \"Social Security wage base\",\n      \"unit\": \"usd\",\n      \"value_now\": 184500,\n      \"value_next\": 192300,\n      \"status\": \"announced\",\n      \"announced_at\": null,\n      \"effective\": \"2027-01-01\",\n      \"source_url\": \"https://www.ssa.gov/oact/cola/cbb.html\",\n      \"publisher\": \"Social Security Administration\",\n      \"verified_at\": \"2026-10-23\",\n      \"source_url_now\": \"https://www.ssa.gov/oact/cola/cbb.html\",\n      \"state_fips\": \"00\",\n      \"status_2027\": \"announced\"\n    },\n    {\n      \"jurisdiction\": \"United States\",\n      \"code\": \"US\",\n      \"group\": \"federal\",\n      \"item\": \"Social Security tax rate (employer)\",\n      \"unit\": \"percent\",\n      \"value_now\": 6.2,\n      \"value_next\": 6.2,\n      \"status\": \"set in law\",\n      \"announced_at\": null,\n      \"effective\": \"2027-01-01\",\n      \"source_url\": \"https://www.govinfo.gov/content/pkg/USCODE-2024-title26/html/USCODE-2024-title26-subtitleC-chap21-subchapB-sec3111.htm\",\n      \"publisher\": \"U.S. Government Publishing Office (U.S. Code)\",\n      \"verified_at\": \"2026-11-25\",\n      \"source_url_now\": \"https://www.irs.gov/publications/p15\",\n      \"state_fips\": \"00\",\n      \"status_2027\": \"set_by_law\"\n    },\n    {\n      \"jurisdiction\": \"United States\",\n      \"code\": \"US\",\n      \"group\": \"federal\",\n      \"item\": \"Medicare tax rate (employer)\",\n      \"unit\": \"percent\",\n      \"value_now\": 1.45,\n      \"value_next\": 1.45,\n      \"status\": \"set in law\",\n      \"announced_at\": null,\n      \"effective\": \"2027-01-01\",\n      \"source_url\": \"https://www.govinfo.gov/content/pkg/USCODE-2024-title26/html/USCODE-2024-title26-subtitleC-chap21-subchapB-sec3111.htm\",\n      \"publisher\": \"U.S. Government Publishing Office (U.S. Code)\",\n      \"verified_at\": \"2026-11-25\",\n      \"source_url_now\": \"https://www.ssa.gov/oact/cola/cbb.html\",\n      \"state_fips\": \"00\",\n      \"status_2027\": \"set_by_law\"\n    }\n  ],\n  \"edition\": {\n    \"id\": \"v2027.0.8\",\n    \"rules_year\": 2027,\n    \"checked\": \"2026-12-08\",\n    \"stamp\": \"2027 rules · checked Dec 8, 2026 · v2027.0.8\",\n    \"began\": \"2026-12-08\",\n    \"previous\": \"v2027.0.7\",\n    \"changes\": \"https://leadchangegroup.com/api/hiring-cost-atlas/v1/changes/\"\n  }\n}"
+        }
+      ],
+      "createdAt": "2026-12-09T18:41:20.000Z",
+      "updatedAt": "2026-12-09T18:41:20.000Z",
+      "uid": "60806488-d7bfc629-89ee-43a1-aa49-2cfc4dea6c78"
     },
     {
       "name": "2027 payroll tax values for one state",
+      "id": "0383e0d9-5112-484b-809e-7e9a19629226",
       "request": {
         "method": "GET",
         "header": [
@@ -97,14 +241,61 @@
             "payroll-tax-2027",
             "ca",
             ""
-          ],
-          "query": []
+          ]
         },
-        "description": "2027 payroll tax values for one state"
-      }
+        "description": "2027 payroll tax values for one state, by two-letter code (`ca`, `ny`, `tx`...): unemployment insurance wage base and new-employer rate, state disability or paid-leave shares, FUTA credit reduction. Each row: `value_now` (2026), `value_next` (2027, `null` until announced), `status`, `effective`, `source_url`, `publisher`, `verified_at`."
+      },
+      "response": [
+        {
+          "name": "200 OK (live, Dec. 9, 2026; first rows)",
+          "originalRequest": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/payroll-tax-2027/ca/",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "payroll-tax-2027",
+                "ca",
+                ""
+              ]
+            },
+            "description": "2027 payroll tax values for one state, by two-letter code (`ca`, `ny`, `tx`...): unemployment insurance wage base and new-employer rate, state disability or paid-leave shares, FUTA credit reduction. Each row: `value_now` (2026), `value_next` (2027, `null` until announced), `status`, `effective`, `source_url`, `publisher`, `verified_at`."
+          },
+          "status": "OK",
+          "code": 200,
+          "_postman_previewlanguage": "json",
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json; charset=utf-8"
+            },
+            {
+              "key": "Access-Control-Allow-Origin",
+              "value": "*"
+            },
+            {
+              "key": "Cache-Control",
+              "value": "public, max-age=3600, stale-while-revalidate=86400"
+            }
+          ],
+          "body": "{\n  \"license\": {\n    \"name\": \"CC BY 4.0\",\n    \"url\": \"https://creativecommons.org/licenses/by/4.0/\",\n    \"attribution\": \"LeadChange Group, Employer Payroll Tax Tracker (Hiring Cost Atlas), https://leadchangegroup.com/research/2027-payroll-tax-changes/\"\n  },\n  \"as_of\": \"2026-12-08\",\n  \"years\": {\n    \"now\": 2026,\n    \"next\": 2027\n  },\n  \"counts\": {\n    \"announced\": 24,\n    \"law\": 16,\n    \"pending\": 11\n  },\n  \"columns\": [\n    {\n      \"name\": \"jurisdiction\",\n      \"description\": \"State, the District of Columbia, or United States for federal values.\"\n    },\n    {\n      \"name\": \"code\",\n      \"description\": \"Two-letter postal code (US for federal values).\"\n    },\n    {\n      \"name\": \"group\",\n      \"description\": \"ui (unemployment insurance), leave (employer paid leave share), employee (employee-paid) or federal.\"\n    },\n    {\n      \"name\": \"item\",\n      \"description\": \"What the value is, as the agency names it.\"\n    },\n    {\n      \"name\": \"unit\",\n      \"description\": \"usd (dollars) or percent (of wages).\"\n    },\n    {\n      \"name\": \"value_now\",\n      \"description\": \"The 2026 value.\"\n    },\n    {\n      \"name\": \"value_next\",\n      \"description\": \"The 2027 value; empty while not announced.\"\n    },\n    {\n      \"name\": \"status\",\n      \"description\": \"announced, set in law, not announced yet, or potential (FUTA credit reduction).\"\n    },\n    {\n      \"name\": \"announced_at\",\n      \"description\": \"The day the agency published the value, where its notice is dated.\"\n    },\n    {\n      \"name\": \"effective\",\n      \"description\": \"The day the value applies from.\"\n    },\n    {\n      \"name\": \"source_url\",\n      \"description\": \"The official page of the value shown (the next year’s where announced).\"\n    },\n    {\n      \"name\": \"publisher\",\n      \"description\": \"The agency or official publisher of that page.\"\n    },\n    {\n      \"name\": \"verified_at\",\n      \"description\": \"The day we checked the value against that page.\"\n    },\n    {\n      \"name\": \"source_url_now\",\n      \"description\": \"The official page of the 2026 value.\"\n    },\n    {\n      \"name\": \"state_fips\",\n      \"description\": \"Two-digit FIPS state code, as text (00 for federal values).\"\n    },\n    {\n      \"name\": \"status_2027\",\n      \"description\": \"announced, set_by_law or not_announced: the status in the open dataset's words; empty for a value of 2026 wages.\"\n    }\n  ],\n  \"rows\": [\n    {\n      \"jurisdiction\": \"California\",\n      \"code\": \"CA\",\n      \"group\": \"federal\",\n      \"item\": \"FUTA credit reduction on 2026 wages\",\n      \"unit\": \"percent\",\n      \"value_now\": 1.5,\n      \"value_next\": null,\n      \"status\": \"announced\",\n      \"announced_at\": null,\n      \"effective\": \"2026-11-10\",\n      \"source_url\": \"https://oui.doleta.gov/unemploy/docs/final_credit_states_2026.xlsx\",\n      \"publisher\": \"U.S. Department of Labor, Employment and Training Administration\",\n      \"verified_at\": \"2026-11-21\",\n      \"source_url_now\": \"https://oui.doleta.gov/unemploy/docs/final_credit_states_2026.xlsx\",\n      \"state_fips\": \"06\",\n      \"status_2027\": null\n    },\n    {\n      \"jurisdiction\": \"California\",\n      \"code\": \"CA\",\n      \"group\": \"ui\",\n      \"item\": \"Unemployment insurance wage base\",\n      \"unit\": \"usd\",\n      \"value_now\": 7000,\n      \"value_next\": 7000,\n      \"status\": \"announced\",\n      \"announced_at\": null,\n      \"effective\": \"2027-01-01\",\n      \"source_url\": \"https://edd.ca.gov/en/payroll_taxes/rates_and_withholding/\",\n      \"publisher\": \"California Employment Development Department\",\n      \"verified_at\": \"2026-11-11\",\n      \"source_url_now\": \"https://oui.doleta.gov/unemploy/content/sigpros/2020-2029/January2026.pdf\",\n      \"state_fips\": \"06\",\n      \"status_2027\": \"announced\"\n    },\n    {\n      \"jurisdiction\": \"California\",\n      \"code\": \"CA\",\n      \"group\": \"ui\",\n      \"item\": \"New-employer unemployment rate\",\n      \"unit\": \"percent\",\n      \"value_now\": 3.4,\n      \"value_next\": 3.4,\n      \"status\": \"announced\",\n      \"announced_at\": null,\n      \"effective\": \"2027-01-01\",\n      \"source_url\": \"https://edd.ca.gov/en/payroll_taxes/rates_and_withholding/\",\n      \"publisher\": \"California Employment Development Department\",\n      \"verified_at\": \"2026-11-11\",\n      \"source_url_now\": \"https://edd.ca.gov/en/payroll_taxes/rates_and_withholding/\",\n      \"state_fips\": \"06\",\n      \"status_2027\": \"announced\"\n    }\n  ],\n  \"edition\": {\n    \"id\": \"v2027.0.8\",\n    \"rules_year\": 2027,\n    \"checked\": \"2026-12-08\",\n    \"stamp\": \"2027 rules · checked Dec 8, 2026 · v2027.0.8\",\n    \"began\": \"2026-12-08\",\n    \"previous\": \"v2027.0.7\",\n    \"changes\": \"https://leadchangegroup.com/api/hiring-cost-atlas/v1/changes/\"\n  }\n}"
+        }
+      ],
+      "createdAt": "2026-12-09T18:41:20.000Z",
+      "updatedAt": "2026-12-09T18:41:20.000Z",
+      "uid": "60806488-0383e0d9-5112-484b-809e-7e9a19629226"
     },
     {
       "name": "2027 payroll calendar",
+      "id": "ffb24085-af4d-46e7-b31b-2eb45e394771",
       "request": {
         "method": "GET",
         "header": [
@@ -121,14 +312,60 @@
           "path": [
             "payroll-calendar-2027",
             ""
-          ],
-          "query": []
+          ]
         },
         "description": "Federal holidays (OPM), the days the Federal Reserve Banks close, IRS employment tax deadlines and the state holidays of the states whose official list is published, each with its official source."
-      }
+      },
+      "response": [
+        {
+          "name": "200 OK (live, Dec. 9, 2026; first rows)",
+          "originalRequest": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/payroll-calendar-2027/",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "payroll-calendar-2027",
+                ""
+              ]
+            },
+            "description": "Federal holidays (OPM), the days the Federal Reserve Banks close, IRS employment tax deadlines and the state holidays of the states whose official list is published, each with its official source."
+          },
+          "status": "OK",
+          "code": 200,
+          "_postman_previewlanguage": "json",
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json; charset=utf-8"
+            },
+            {
+              "key": "Access-Control-Allow-Origin",
+              "value": "*"
+            },
+            {
+              "key": "Cache-Control",
+              "value": "public, max-age=3600, stale-while-revalidate=86400"
+            }
+          ],
+          "body": "{\n  \"license\": {\n    \"name\": \"CC BY 4.0\",\n    \"url\": \"https://creativecommons.org/licenses/by/4.0/\",\n    \"attribution\": \"LeadChange Group, Payroll Calendar (Hiring Cost Atlas), https://leadchangegroup.com/research/2027-payroll-calendar/\"\n  },\n  \"year\": 2027,\n  \"as_of\": \"2026-12-01\",\n  \"states_with_list\": [\n    \"AL\",\n    \"CT\",\n    \"DE\"\n  ],\n  \"states_pending\": [\n    \"AK\",\n    \"AZ\",\n    \"AR\"\n  ],\n  \"columns\": [\n    {\n      \"name\": \"list\",\n      \"description\": \"federal_holiday (OPM), federal_reserve (days the Federal Reserve Banks close), irs_deadline or state_holiday\"\n    },\n    {\n      \"name\": \"jurisdiction\",\n      \"description\": \"US for the federal lists, the state’s postal code for a state list\"\n    },\n    {\n      \"name\": \"date\",\n      \"description\": \"The day (ISO 8601): the observed day for a holiday, the due date for a deadline\"\n    },\n    {\n      \"name\": \"weekday\",\n      \"description\": \"The day of the week of date\"\n    },\n    {\n      \"name\": \"name\",\n      \"description\": \"The holiday or filing, as the source names it\"\n    },\n    {\n      \"name\": \"detail\",\n      \"description\": \"What the source adds: the holiday’s own date, the period a filing covers, a note\"\n    },\n    {\n      \"name\": \"source_url\",\n      \"description\": \"The official page the row comes from\"\n    },\n    {\n      \"name\": \"publisher\",\n      \"description\": \"The agency that publishes it\"\n    },\n    {\n      \"name\": \"verified_at\",\n      \"description\": \"The day we checked the row against the source (ISO 8601)\"\n    },\n    {\n      \"name\": \"quote\",\n      \"description\": \"The source’s own words for the row\"\n    }\n  ],\n  \"rows\": [\n    {\n      \"list\": \"federal_holiday\",\n      \"jurisdiction\": \"US\",\n      \"date\": \"2027-01-01\",\n      \"weekday\": \"Friday\",\n      \"name\": \"New Year’s Day\",\n      \"detail\": \"\",\n      \"source_url\": \"https://www.opm.gov/policy-data-oversight/pay-leave/federal-holidays/\",\n      \"publisher\": \"U.S. Office of Personnel Management\",\n      \"verified_at\": \"2026-12-01\",\n      \"quote\": \"Friday, January 01 New Year’s Day\"\n    },\n    {\n      \"list\": \"federal_reserve\",\n      \"jurisdiction\": \"US\",\n      \"date\": \"2027-01-01\",\n      \"weekday\": \"Friday\",\n      \"name\": \"New Year’s Day\",\n      \"detail\": \"Closed\",\n      \"source_url\": \"https://www.frbservices.org/about/holiday-schedules\",\n      \"publisher\": \"Federal Reserve Financial Services\",\n      \"verified_at\": \"2026-12-01\",\n      \"quote\": \"New Year’s Day January 1 January 1\"\n    },\n    {\n      \"list\": \"state_holiday\",\n      \"jurisdiction\": \"AL\",\n      \"date\": \"2027-01-01\",\n      \"weekday\": \"Friday\",\n      \"name\": \"New Year’s Day\",\n      \"detail\": \"\",\n      \"source_url\": \"https://personnel.alabama.gov/state-holidays\",\n      \"publisher\": \"State of Alabama Personnel Department\",\n      \"verified_at\": \"2026-12-01\",\n      \"quote\": \"Friday, January 1 New Year’s Day Monday, January 18\"\n    }\n  ],\n  \"edition\": {\n    \"id\": \"v2027.0.8\",\n    \"rules_year\": 2027,\n    \"checked\": \"2026-12-08\",\n    \"stamp\": \"2027 rules · checked Dec 8, 2026 · v2027.0.8\",\n    \"began\": \"2026-12-08\",\n    \"previous\": \"v2027.0.7\",\n    \"changes\": \"https://leadchangegroup.com/api/hiring-cost-atlas/v1/changes/\"\n  }\n}"
+        }
+      ],
+      "createdAt": "2026-12-09T18:41:20.000Z",
+      "updatedAt": "2026-12-09T18:41:20.000Z",
+      "uid": "60806488-ffb24085-af4d-46e7-b31b-2eb45e394771"
     },
     {
       "name": "2027 payroll calendar for one list",
+      "id": "86ee2bd6-8f81-4eab-8df0-5854a639d5a7",
       "request": {
         "method": "GET",
         "header": [
@@ -146,14 +383,61 @@
             "payroll-calendar-2027",
             "us",
             ""
-          ],
-          "query": []
+          ]
         },
-        "description": "2027 payroll calendar for one list"
-      }
+        "description": "One list of the 2027 payroll calendar: `us` for federal holidays, Federal Reserve closures and IRS deadlines, or a state code (`ny`, `va`...) for that state's official holidays. Each row has `date`, `weekday`, `name`, `list`, `source_url`, `publisher`, `verified_at` and the source's own words (`quote`)."
+      },
+      "response": [
+        {
+          "name": "200 OK (live, Dec. 9, 2026; first rows)",
+          "originalRequest": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/payroll-calendar-2027/us/",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "payroll-calendar-2027",
+                "us",
+                ""
+              ]
+            },
+            "description": "One list of the 2027 payroll calendar: `us` for federal holidays, Federal Reserve closures and IRS deadlines, or a state code (`ny`, `va`...) for that state's official holidays. Each row has `date`, `weekday`, `name`, `list`, `source_url`, `publisher`, `verified_at` and the source's own words (`quote`)."
+          },
+          "status": "OK",
+          "code": 200,
+          "_postman_previewlanguage": "json",
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json; charset=utf-8"
+            },
+            {
+              "key": "Access-Control-Allow-Origin",
+              "value": "*"
+            },
+            {
+              "key": "Cache-Control",
+              "value": "public, max-age=3600, stale-while-revalidate=86400"
+            }
+          ],
+          "body": "{\n  \"license\": {\n    \"name\": \"CC BY 4.0\",\n    \"url\": \"https://creativecommons.org/licenses/by/4.0/\",\n    \"attribution\": \"LeadChange Group, Payroll Calendar (Hiring Cost Atlas), https://leadchangegroup.com/research/2027-payroll-calendar/\"\n  },\n  \"year\": 2027,\n  \"as_of\": \"2026-12-01\",\n  \"states_with_list\": [\n    \"AL\",\n    \"CT\",\n    \"DE\"\n  ],\n  \"states_pending\": [\n    \"AK\",\n    \"AZ\",\n    \"AR\"\n  ],\n  \"columns\": [\n    {\n      \"name\": \"list\",\n      \"description\": \"federal_holiday (OPM), federal_reserve (days the Federal Reserve Banks close), irs_deadline or state_holiday\"\n    },\n    {\n      \"name\": \"jurisdiction\",\n      \"description\": \"US for the federal lists, the state’s postal code for a state list\"\n    },\n    {\n      \"name\": \"date\",\n      \"description\": \"The day (ISO 8601): the observed day for a holiday, the due date for a deadline\"\n    },\n    {\n      \"name\": \"weekday\",\n      \"description\": \"The day of the week of date\"\n    },\n    {\n      \"name\": \"name\",\n      \"description\": \"The holiday or filing, as the source names it\"\n    },\n    {\n      \"name\": \"detail\",\n      \"description\": \"What the source adds: the holiday’s own date, the period a filing covers, a note\"\n    },\n    {\n      \"name\": \"source_url\",\n      \"description\": \"The official page the row comes from\"\n    },\n    {\n      \"name\": \"publisher\",\n      \"description\": \"The agency that publishes it\"\n    },\n    {\n      \"name\": \"verified_at\",\n      \"description\": \"The day we checked the row against the source (ISO 8601)\"\n    },\n    {\n      \"name\": \"quote\",\n      \"description\": \"The source’s own words for the row\"\n    }\n  ],\n  \"rows\": [\n    {\n      \"list\": \"federal_holiday\",\n      \"jurisdiction\": \"US\",\n      \"date\": \"2027-01-01\",\n      \"weekday\": \"Friday\",\n      \"name\": \"New Year’s Day\",\n      \"detail\": \"\",\n      \"source_url\": \"https://www.opm.gov/policy-data-oversight/pay-leave/federal-holidays/\",\n      \"publisher\": \"U.S. Office of Personnel Management\",\n      \"verified_at\": \"2026-12-01\",\n      \"quote\": \"Friday, January 01 New Year’s Day\"\n    },\n    {\n      \"list\": \"federal_reserve\",\n      \"jurisdiction\": \"US\",\n      \"date\": \"2027-01-01\",\n      \"weekday\": \"Friday\",\n      \"name\": \"New Year’s Day\",\n      \"detail\": \"Closed\",\n      \"source_url\": \"https://www.frbservices.org/about/holiday-schedules\",\n      \"publisher\": \"Federal Reserve Financial Services\",\n      \"verified_at\": \"2026-12-01\",\n      \"quote\": \"New Year’s Day January 1 January 1\"\n    },\n    {\n      \"list\": \"federal_holiday\",\n      \"jurisdiction\": \"US\",\n      \"date\": \"2027-01-18\",\n      \"weekday\": \"Monday\",\n      \"name\": \"Birthday of Martin Luther King, Jr.\",\n      \"detail\": \"\",\n      \"source_url\": \"https://www.opm.gov/policy-data-oversight/pay-leave/federal-holidays/\",\n      \"publisher\": \"U.S. Office of Personnel Management\",\n      \"verified_at\": \"2026-12-01\",\n      \"quote\": \"Monday, January 18 Birthday of Martin Luther King, Jr.\"\n    }\n  ],\n  \"edition\": {\n    \"id\": \"v2027.0.8\",\n    \"rules_year\": 2027,\n    \"checked\": \"2026-12-08\",\n    \"stamp\": \"2027 rules · checked Dec 8, 2026 · v2027.0.8\",\n    \"began\": \"2026-12-08\",\n    \"previous\": \"v2027.0.7\",\n    \"changes\": \"https://leadchangegroup.com/api/hiring-cost-atlas/v1/changes/\"\n  }\n}"
+        }
+      ],
+      "createdAt": "2026-12-09T18:41:20.000Z",
+      "updatedAt": "2026-12-09T18:41:20.000Z",
+      "uid": "60806488-86ee2bd6-8f81-4eab-8df0-5854a639d5a7"
     },
     {
       "name": "Official employer rule changes",
+      "id": "d102bcae-5fe2-44bd-a756-0afff84e6f10",
       "request": {
         "method": "GET",
         "header": [
@@ -193,7 +477,73 @@
           ]
         },
         "description": "Each official change to a state or federal employer payroll value or minimum wage on record: the value before and after, the day it takes effect, the day of the notice (or the first day it was on record), the source's own words and whether a later check still found them. Newest first."
-      }
+      },
+      "response": [
+        {
+          "name": "200 OK (live, Dec. 9, 2026; first rows)",
+          "originalRequest": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/changes/",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "changes",
+                ""
+              ],
+              "query": [
+                {
+                  "key": "state",
+                  "value": "CO",
+                  "description": "One two-letter postal code; `US` for federal values.",
+                  "disabled": true
+                },
+                {
+                  "key": "since",
+                  "value": "2026-11-01",
+                  "description": "Only the changes dated on or after this day (YYYY-MM-DD).",
+                  "disabled": true
+                },
+                {
+                  "key": "format",
+                  "value": "json",
+                  "description": "`json` (default) or `csv`.",
+                  "disabled": true
+                }
+              ]
+            },
+            "description": "Each official change to a state or federal employer payroll value or minimum wage on record: the value before and after, the day it takes effect, the day of the notice (or the first day it was on record), the source's own words and whether a later check still found them. Newest first."
+          },
+          "status": "OK",
+          "code": 200,
+          "_postman_previewlanguage": "json",
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json; charset=utf-8"
+            },
+            {
+              "key": "Access-Control-Allow-Origin",
+              "value": "*"
+            },
+            {
+              "key": "Cache-Control",
+              "value": "public, max-age=3600, stale-while-revalidate=86400"
+            }
+          ],
+          "body": "{\n  \"title\": \"Official Employer Rule Changes, Logged\",\n  \"about\": \"Each official change to a state or federal employer payroll value or minimum wage that the Hiring Cost Atlas has on record: the value before and after, the date it takes effect, the date of the notice (or, when the notice carries none, the first day the change was on our record), the source’s own words and whether a later check of the source still found them. A derivation is an Atlas calculation on the source’s figures. detected: recorded (the value was added from the notice), page_change or quote_check (our daily read of the official page flagged it first). Our daily record of a page starts on source_read_since: nothing before that day was detected by a daily read. since=YYYY-MM-DD lists the changes dated on or after that day; state= one postal code (US: federal).\",\n  \"license\": {\n    \"name\": \"CC BY 4.0\",\n    \"url\": \"https://creativecommons.org/licenses/by/4.0/\",\n    \"attribution\": \"LeadChange Group, Hiring Cost Atlas, https://leadchangegroup.com/research/hiring-cost-atlas/\"\n  },\n  \"credit\": \"Source: LeadChange Group, Hiring Cost Atlas, https://leadchangegroup.com/research/hiring-cost-atlas/\",\n  \"query\": {\n    \"state\": null,\n    \"since\": null\n  },\n  \"count\": 47,\n  \"changes\": [\n    {\n      \"state\": \"CT\",\n      \"parameter\": \"ui-base\",\n      \"label\": \"Unemployment insurance wage base\",\n      \"unit\": \"usd\",\n      \"old_value\": 27000,\n      \"new_value\": 27900,\n      \"old_derivation\": null,\n      \"new_derivation\": null,\n      \"effective\": \"2027-01-01\",\n      \"date\": \"2026-12-08\",\n      \"date_basis\": \"first_seen\",\n      \"announced\": null,\n      \"first_seen\": \"2026-12-08\",\n      \"detected\": \"recorded\",\n      \"source_read_since\": null,\n      \"quote\": \"The taxable wage base (TWB) increases from $27,000 to $27,900.\",\n      \"source_url\": \"https://portal.ct.gov/dol/divisions/unemployment-insurance-tax/important-information-regarding-unemployment-insurance-tax-and-benefits-for-2027\",\n      \"publisher\": \"Connecticut Department of Labor\",\n      \"verified\": false,\n      \"verified_by\": null,\n      \"verified_on\": null,\n      \"evidence_hash\": null\n    },\n    {\n      \"state\": \"KS\",\n      \"parameter\": \"ui-base\",\n      \"label\": \"Unemployment insurance wage base\",\n      \"unit\": \"usd\",\n      \"old_value\": 15100,\n      \"new_value\": 15700,\n      \"old_derivation\": null,\n      \"new_derivation\": null,\n      \"effective\": \"2027-01-01\",\n      \"date\": \"2026-12-08\",\n      \"date_basis\": \"first_seen\",\n      \"announced\": null,\n      \"first_seen\": \"2026-12-08\",\n      \"detected\": \"recorded\",\n      \"source_read_since\": null,\n      \"quote\": \"Rate Year … 2027 … Taxable Wage Base … $15,700\",\n      \"source_url\": \"https://www.dol.ks.gov/employers/employer-services/\",\n      \"publisher\": \"Kansas Department of Labor\",\n      \"verified\": false,\n      \"verified_by\": null,\n      \"verified_on\": null,\n      \"evidence_hash\": null\n    },\n    {\n      \"state\": \"NY\",\n      \"parameter\": \"ui-base\",\n      \"label\": \"Unemployment insurance wage base\",\n      \"unit\": \"usd\",\n      \"old_value\": 17600,\n      \"new_value\": 18600,\n      \"old_derivation\": null,\n      \"new_derivation\": null,\n      \"effective\": \"2027-01-01\",\n      \"date\": \"2026-12-08\",\n      \"date_basis\": \"first_seen\",\n      \"announced\": null,\n      \"first_seen\": \"2026-12-08\",\n      \"detected\": \"recorded\",\n      \"source_read_since\": null,\n      \"quote\": \"Current Rate (2027): $18,600.\",\n      \"source_url\": \"https://dol.ny.gov/bizserve/ui/prg/filing\",\n      \"publisher\": \"New York State Department of Labor\",\n      \"verified\": false,\n      \"verified_by\": null,\n      \"verified_on\": null,\n      \"evidence_hash\": null\n    }\n  ],\n  \"edition\": {\n    \"id\": \"v2027.0.8\",\n    \"rules_year\": 2027,\n    \"checked\": \"2026-12-08\",\n    \"stamp\": \"2027 rules · checked Dec 8, 2026 · v2027.0.8\",\n    \"began\": \"2026-12-08\",\n    \"previous\": \"v2027.0.7\",\n    \"changes\": \"https://leadchangegroup.com/api/hiring-cost-atlas/v1/changes/\"\n  }\n}"
+        }
+      ],
+      "createdAt": "2026-12-09T18:41:20.000Z",
+      "updatedAt": "2026-12-09T18:41:20.000Z",
+      "uid": "60806488-d102bcae-5fe2-44bd-a756-0afff84e6f10"
     }
   ],
   "variable": [
