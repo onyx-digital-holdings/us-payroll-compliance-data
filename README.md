@@ -97,7 +97,7 @@ More requests in [`examples/curl.md`](examples/curl.md).
 | [`data/atlas/data-2027-announced.csv`](data/atlas/data-2027-announced.csv) | Only the 2027 values an official source has announced or that are set by law |
 | [`data/atlas/changes.json`](data/atlas/changes.json) | Official rule changes: value before and after, effective date, the source's own words |
 | [`data/atlas/employee-cost-map.csv`](data/atlas/employee-cost-map.csv) | Yearly cost of one employee for a new employer, by state |
-| [`data/payroll-calendar/data.csv`](data/payroll-calendar/data.csv) (+ `.json`, `.ics`) | 2027 federal holidays, Federal Reserve closures, IRS deadlines, published state holidays |
+| [`data/payroll-calendar/data.csv`](data/payroll-calendar/data.csv) (+ `.json`, `.ics`) | 2027 federal holidays, Federal Reserve closures, IRS deadlines, published state holidays (DOI [10.5281/zenodo.25038736](https://doi.org/10.5281/zenodo.25038736)) |
 | [`data/api-snapshots/`](data/api-snapshots/) | The keyless Atlas API's answers (states, 2027 payroll tax tracker, payroll calendar, changes) |
 | [`openapi/hiring-cost-atlas-api.openapi.json`](openapi/hiring-cost-atlas-api.openapi.json) | OpenAPI 3.1 of the keyless Atlas API (7 paths) |
 | [`openapi/compliance-data-api.openapi.json`](openapi/compliance-data-api.openapi.json) | OpenAPI 3.1 of the keyed Compliance Data API (10 paths) |
@@ -195,7 +195,8 @@ sourced values inside your software or kept current for you, LeadChange Group se
   [payroll calendar](https://huggingface.co/datasets/leadchangegroup/us-federal-holidays-payroll-calendar-2027)
 - Kaggle: [US Minimum Wage & Payroll Tax by State 2026-2027](https://www.kaggle.com/datasets/leadchangegroup/us-employer-cost-2026-2027-hiring-cost-atlas),
   [US Federal Holidays & Payroll Calendar 2027](https://www.kaggle.com/datasets/leadchangegroup/us-federal-holidays-payroll-calendar-2027)
-- Zenodo (versioned, DOI): <https://doi.org/10.5281/zenodo.23587547> · versioned GitHub releases:
+- Zenodo (versioned, DOI): <https://doi.org/10.5281/zenodo.23587547> · 2027 payroll calendar with its own DOI:
+  <https://doi.org/10.5281/zenodo.25038736> (CSV, JSON and one iCalendar file per state) · versioned GitHub releases:
   [onyx-digital-holdings/us-employer-cost-dataset](https://github.com/onyx-digital-holdings/us-employer-cost-dataset)
 - Postman: [public workspace](https://www.postman.com/leadchangegroup/leadchange-group-us-payroll-compliance-data-apis/overview)
 

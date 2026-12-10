@@ -22,6 +22,9 @@ identifiers:
   - type: doi
     value: 10.5281/zenodo.23649195
     description: "Methodology report"
+  - type: doi
+    value: 10.5281/zenodo.25038736
+    description: "US Payroll Calendar 2027 (concept DOI)"
   - type: url
     value: "https://huggingface.co/datasets/leadchangegroup/us-employer-cost-2026-2027"
     description: "Hugging Face dataset"
