@@ -171,16 +171,21 @@ value. `verified_at` on each row tells you when that value was last read at its 
 **I found a wrong value.** Open an issue with the row and the official page, or write to
 corrections@leadchangegroup.com.
 
-## Need it in production?
+## Need it in your product or updated automatically?
 
-- **[Compliance Data API](https://leadchangegroup.com/data/api/)**: every dataset above with `as_of`, filters,
-  ETags and a signed daily change webhook. Free sandbox key.
-- **[2027 State & Local Payroll Tax Rates File](https://leadchangegroup.com/2027-payroll-rates-file/)**: the values
-  that change on Jan. 1, 2027 (SUTA wage bases and rates, paid-leave contributions, state, city and county minimum
-  wages) as Excel + CSV, with source and check dates per row and updates through early January. Free check: paste
-  your cities and see which change.
-- **[Compliance Alerts](https://leadchangegroup.com/employer-law-alerts/)**: an email when a minimum wage or payroll
-  tax rule changes where you have staff, with the old and new value and the agency's words.
+The data in this dataset stays free under CC BY 4.0 (commercial use included, with credit). If you need the same
+sourced values inside your software or kept current for you, LeadChange Group sells them separately:
+
+- **[Data API](https://leadchangegroup.com/data/api/?utm_source=github&utm_medium=dataset&utm_campaign=open-data&utm_content=us-payroll-compliance-data)**: minimum wages (state and city), payroll tax parameters, paid-leave rates, the payroll
+  calendar and rule changes, as JSON with `source_url` and `verified_at`. Free sandbox · Builder $49/month ·
+  Pro $199/month (adds change webhooks).
+- **[2027 State & Local Payroll Tax Rates File](https://leadchangegroup.com/2027-payroll-rates-file/?utm_source=github&utm_medium=dataset&utm_campaign=open-data&utm_content=us-payroll-compliance-data)**: for accounting firms and employers, the state and
+  local payroll values that change on Jan. 1, 2027, in Excel and CSV with the source and check date on every row.
+  $149 (employer) or $490 (accounting firm), one-time.
+- **[Compliance Alerts](https://leadchangegroup.com/employer-law-alerts/?utm_source=github&utm_medium=dataset&utm_campaign=open-data&utm_content=us-payroll-compliance-data)**: an email when a minimum wage or payroll tax rule changes where you have
+  staff, from $29/month.
+- **Commercial licensing**: [API license and terms](https://leadchangegroup.com/data/api/license/?utm_source=github&utm_medium=dataset&utm_campaign=open-data&utm_content=us-payroll-compliance-data); for production use or redistribution agreements,
+  write to hello@leadchangegroup.com.
 
 ## Also on
 
