@@ -5,8 +5,8 @@
   "edition": {
     "id": "v2027.0.8",
     "rules_year": 2027,
-    "checked": "2026-12-08",
-    "stamp": "2027 rules · checked Dec 8, 2026 · v2027.0.8",
+    "checked": "2026-12-11",
+    "stamp": "2027 rules · checked Dec 11, 2026 · v2027.0.8",
     "began": "2026-12-08",
     "previous": "v2027.0.7",
     "changes": "https://leadchangegroup.com/api/hiring-cost-atlas/v1/changes/"
@@ -16,15 +16,15 @@
       "id": "minimum-wage",
       "rows": 197,
       "checked": {
-        "newest": "2026-12-08",
+        "newest": "2026-12-12",
         "oldest": "2026-10-08"
       }
     },
     {
       "id": "payroll-taxes",
-      "rows": 390,
+      "rows": 397,
       "checked": {
-        "newest": "2026-12-08",
+        "newest": "2026-12-14",
         "oldest": "2026-10-23"
       }
     },
@@ -32,7 +32,7 @@
       "id": "paid-leave",
       "rows": 72,
       "checked": {
-        "newest": "2026-11-30",
+        "newest": "2026-12-12",
         "oldest": "2026-10-23"
       }
     },
@@ -40,7 +40,7 @@
       "id": "local-employer-costs",
       "rows": 8,
       "checked": {
-        "newest": "2026-11-30",
+        "newest": "2026-12-12",
         "oldest": "2026-10-23"
       }
     },
@@ -56,41 +56,41 @@
       "id": "rule-changes",
       "rows": 47,
       "checked": {
-        "newest": "2026-12-08",
+        "newest": "2026-12-11",
         "oldest": "2026-11-28"
       }
     }
   ],
-  "downloaded": "2026-12-09",
+  "downloaded": "2026-12-15",
   "files": {
     "atlas/data.csv": {
       "source": "https://leadchangegroup.com/research/hiring-cost-atlas/data.csv",
-      "sha256": "c686fb4331e7ab07b7e12124b9f714820888ba808b92b416c52151ba5213ad48",
-      "bytes": 190276,
-      "rows": 831
+      "sha256": "d990c31b278b3504067587dfb93b9bf2901bb9f2da369a8131dd33c24b321ece",
+      "bytes": 191638,
+      "rows": 838
     },
     "atlas/data.json": {
       "source": "https://leadchangegroup.com/research/hiring-cost-atlas/data.json",
-      "sha256": "360320a1e4b973cdc9cb4d36099a832542be3ed88fdd0f143944357fbd3643d4",
-      "bytes": 391368,
-      "rows": 831
+      "sha256": "fcf0ce4fec8817fcd380a1a83a6b9b15f952ab1159872bc3f7c75e0f532be9d7",
+      "bytes": 394485,
+      "rows": 838
     },
     "atlas/data-2027-announced.csv": {
       "source": "https://leadchangegroup.com/research/hiring-cost-atlas/data-2027-announced.csv",
-      "sha256": "b1e3734be1262528be64cfef626509adbfbfc9ea2c5c8d7b0930e797152776f9",
-      "bytes": 22614,
-      "rows": 111
+      "sha256": "92ae8681a04f413b54e579519b9018aa454cbec04c750abfba9fc36b0884c855",
+      "bytes": 22811,
+      "rows": 112
     },
     "atlas/changes.json": {
       "source": "https://leadchangegroup.com/research/hiring-cost-atlas/changes.json",
-      "sha256": "02dab31e408fd1122463dc6024ec5446916f0412c3cc0a54f68b0f7e4ad60776",
-      "bytes": 42556,
+      "sha256": "e55486be23ef2304a7796acbf54b1b81584e4b8d9980c7a181995bb59b6d2ec5",
+      "bytes": 42605,
       "rows": 47
     },
     "atlas/employee-cost-map.csv": {
       "source": "https://leadchangegroup.com/research/hiring-cost-atlas/images/employee-cost-map.csv",
-      "sha256": "f1a2f86e035860c735383ab9f0be7a365fffa7e9b8da42b0c07d8519e71448b8",
-      "bytes": 7356,
+      "sha256": "06aa3d045f5c8b405f9f647cd95ea9c8c02acd723712a55794c53c78659d9f70",
+      "bytes": 7361,
       "rows": 51
     },
     "payroll-calendar/data.csv": {
@@ -113,32 +113,32 @@
     },
     "api-snapshots/states.json": {
       "source": "https://leadchangegroup.com/api/hiring-cost-atlas/v1/states/",
-      "sha256": "08590c09fe568301d5b59dfa1cd1e12d956577311a4e78d4f45c660ec3b19901",
-      "bytes": 17042,
+      "sha256": "9e9f9933a6ed1e468edbcee38f34ccaa108e9ec1ae5c893f17cfa90a09cc9b0e",
+      "bytes": 17045,
       "rows": 51
     },
     "api-snapshots/payroll-tax-2027.json": {
       "source": "https://leadchangegroup.com/api/hiring-cost-atlas/v1/payroll-tax-2027/",
-      "sha256": "0c8d8ba3ebefef31284c8271243b68bb9a80ec48f1ee391867b39d616d8f5c7f",
-      "bytes": 67891,
-      "rows": 125
+      "sha256": "14006a44c951b3629cedac48e395b75b22acee7ea0200f3c30d3cad70cd3311d",
+      "bytes": 69331,
+      "rows": 128
     },
     "api-snapshots/payroll-calendar-2027.json": {
       "source": "https://leadchangegroup.com/api/hiring-cost-atlas/v1/payroll-calendar-2027/",
-      "sha256": "b805b0e5644f01714310b745ef2b58bcf2c3a2dd12c4c6863538b0e46c07f6e9",
-      "bytes": 94493,
+      "sha256": "c8654a201c7417e6039f63ed9925656a4da6d6a8a62cf62c7099182fad71d5b7",
+      "bytes": 94494,
       "rows": 254
     },
     "api-snapshots/changes.json": {
       "source": "https://leadchangegroup.com/api/hiring-cost-atlas/v1/changes/",
-      "sha256": "8d8fadf3106f037b7d9bd2ca4a04153a9c2a1b09524f06d3e635f6fe22487ce5",
-      "bytes": 35981,
+      "sha256": "8abd76cd9d3c7818a7892ac8706fcc4644557865575526c5693c104aa7e2096f",
+      "bytes": 36030,
       "rows": 47
     },
     "api-snapshots/changes.csv": {
       "source": "https://leadchangegroup.com/api/hiring-cost-atlas/v1/changes/?format=csv",
-      "sha256": "a09e413879c76ccd2eec6dc93faaa85de21035f82710890138689c5ab2a20b51",
-      "bytes": 20229,
+      "sha256": "55260fd03ccd667f5b4cc04b153992d32c0e25cfe005dce0f0061e5482c23a1a",
+      "bytes": 20290,
       "rows": 47
     }
   }
