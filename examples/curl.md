@@ -28,7 +28,7 @@ curl -s https://leadchangegroup.com/api/compliance/v1/
 curl -s https://leadchangegroup.com/api/compliance/v1/status
 ```
 
-The datasets need a key (free sandbox key: federal + CA, FL, NY, TX, WA, from https://leadchangegroup.com/data/api/):
+The datasets need a key (free test key, 100 requests a day, from https://leadchangegroup.com/data/api/):
 
 ```bash
 export LCG_API_KEY="lcg_test_..."   # your key

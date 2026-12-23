@@ -24,22 +24,22 @@ APIs.
 
 | What | Coverage | Rows* |
 |---|---|---|
-| Minimum wage | Federal, 50 states + D.C. and 11 cities; 2026 rates and the 2027 rates announced or set by law | in `data/atlas/data.csv` |
+| Minimum wage | Federal, 50 states + D.C. and <!--n:wage_cities-->11<!--/n--> cities; 2026 rates and the 2027 rates announced or set by law | in `data/atlas/data.csv` |
 | SUTA / state unemployment insurance | Taxable wage base, new-employer rate, industry rates where a state sets them, surcharges; 2026-2027 | in `data/atlas/data.csv` |
 | Federal payroll taxes | Social Security rate and wage base, Medicare, FUTA rate, credit, wage base and credit reductions | in `data/atlas/data.csv` |
 | Paid leave | State PFML / FAMLI / TDI employer rates; paid sick leave accrual and yearly caps by employer size | in `data/atlas/data.csv` |
-| Every Atlas value | Federal, 50 states + D.C., 12 cities, 2024-2027, one row per jurisdiction, year and measure | 831 |
-| 2027 values published so far | Only rows an official source has announced or a statute sets | 111 |
-| Payroll calendar 2027 | Federal holidays (OPM), Federal Reserve closures, IRS employment tax deadlines, 17 states' official holiday lists | 254 |
-| Rule changes | Value before and after, effective date, the source's own words | 47 |
+| Every Atlas value | Federal, 50 states + D.C., <!--n:cities-->12<!--/n--> cities, 2024-2027, one row per jurisdiction, year and measure | <!--n:atlas_rows-->840<!--/n--> |
+| 2027 values published so far | Only rows an official source has announced or a statute sets | <!--n:announced-->128<!--/n--> |
+| Payroll calendar 2027 | Federal holidays (OPM), Federal Reserve closures, IRS employment tax deadlines, <!--n:holiday_states-->17<!--/n--> states' official holiday lists | <!--n:calendar-->254<!--/n--> |
+| Rule changes | Value before and after, effective date, the source's own words | <!--n:changes-->48<!--/n--> |
 
-\* Edition `v2027.0.8` (rules checked Dec. 8, 2026). Current counts and hashes: [`data/MANIFEST.json`](data/MANIFEST.json).
+\* Edition <!--n:edition-->v2027.0.9<!--/n--> (rules checked <!--n:checked-->Dec. 16, 2026<!--/n-->), updated with the data every Monday. Hashes and sources: [`data/MANIFEST.json`](data/MANIFEST.json).
 A 2027 value that no official source has published yet is left empty with `status_2027 = not_announced`, never
 estimated.
 
 ## Quick start
 
-No key, no sign-up (run on Dec. 9, 2026):
+No key, no sign-up (run on Dec. 23, 2026):
 
 ```bash
 curl -s https://leadchangegroup.com/api/hiring-cost-atlas/v1/payroll-tax-2027/ca/ \
@@ -103,6 +103,7 @@ More requests in [`examples/curl.md`](examples/curl.md).
 | [`openapi/compliance-data-api.openapi.json`](openapi/compliance-data-api.openapi.json) | OpenAPI 3.1 of the keyed Compliance Data API (10 paths) |
 | [`postman/`](postman/) | Postman collections for both APIs (also in the public [Postman workspace](https://www.postman.com/leadchangegroup/leadchange-group-us-payroll-compliance-data-apis/overview)) |
 | [`scripts/download.py`](scripts/download.py) | Refreshes every file from leadchangegroup.com (standard library only) |
+| [`scripts/update_readme.py`](scripts/update_readme.py) | Writes the current counts and edition into this page |
 
 ### Main columns
 
@@ -122,13 +123,13 @@ state_holiday), `jurisdiction`, `date`, `weekday`, `name`, `detail`, `source_url
 |---|---|---|
 | Base URL | `https://leadchangegroup.com/api/hiring-cost-atlas/v1` | `https://leadchangegroup.com/api/compliance/v1` |
 | Key | None (CORS open) | Bearer key; `/` and `/status` need none |
-| Data | Employer cost by state, 2027 payroll tax tracker, payroll calendar, changes | `minimum-wage` (incl. tipped cash wages, 11 cities), `payroll-taxes`, `paid-leave`, `local-employer-costs`, `payroll-calendar`, `changes` |
+| Data | Employer cost by state, 2027 payroll tax tracker, payroll calendar, changes | `minimum-wage` (incl. tipped cash wages, <!--n:wage_cities-->11<!--/n--> cities), `payroll-taxes`, `paid-leave`, `local-employer-costs`, `payroll-calendar`, `changes` |
 | Extras | JSON or CSV for changes | `as_of` (values in force on any date), filters, JSON or CSV, ETag/304, signed daily change webhook on Pro |
-| Price | Free, CC BY 4.0 | Free sandbox key (federal + CA, FL, NY, TX, WA); paid plans: [leadchangegroup.com/data/api](https://leadchangegroup.com/data/api/) |
+| Price | Free, CC BY 4.0 | Free test key, 100 requests a day (a sandbox with federal + CA, FL, NY, TX, WA, or every state live; your key email says which); paid plans: [leadchangegroup.com/data/api](https://leadchangegroup.com/data/api/) |
 
 ```bash
 curl -s https://leadchangegroup.com/api/compliance/v1/status | jq -r '.edition.stamp'
-# 2027 rules · checked Dec 8, 2026 · v2027.0.8
+# 2027 rules · checked Dec 16, 2026 · v2027.0.9
 
 export LCG_API_KEY="lcg_test_..."   # your key
 curl -s -H "Authorization: Bearer $LCG_API_KEY" \
@@ -150,14 +151,15 @@ Maryland FAMLI, New York DFS), OPM for federal holidays and the Federal Reserve 
 
 ## Updates
 
-A GitHub Action runs `scripts/download.py` every Monday and commits only when a file changed. Values change when an
+A GitHub Action runs `scripts/download.py` every Monday and commits only when a file changed, with the
+counts on this page. Values change when an
 agency publishes a new rate; the busiest weeks are around Jan. 1 and July 1.
 
 ## FAQ
 
 **Can I use it commercially?** Yes. The data is CC BY 4.0: use it in products and reports with the credit line below.
 
-**Does it include county minimum wages?** Not in these files (11 cities are). The free
+**Does it include county minimum wages?** Not in these files (<!--n:wage_cities-->11<!--/n--> cities are). The free
 [Jan. 1, 2027 increases list](https://leadchangegroup.com/2027-increases/) covers state, city and county increases.
 
 **How current is it?** The files here are refreshed weekly; the live files and APIs update when an agency changes a
@@ -181,7 +183,7 @@ sourced values inside your software or kept current for you, LeadChange Group se
   Pro $199/month (adds change webhooks).
 - **[2027 State & Local Payroll Tax Rates File](https://leadchangegroup.com/2027-payroll-rates-file/?utm_source=github&utm_medium=dataset&utm_campaign=open-data&utm_content=us-payroll-compliance-data)**: for accounting firms and employers, the state and
   local payroll values that change on Jan. 1, 2027, in Excel and CSV with the source and check date on every row.
-  $149 (employer) or $490 (accounting firm), one-time.
+  $149 (employer, or a firm with up to 10 clients) or $490 (accounting firm, up to 100), one-time.
 - **[Compliance Alerts](https://leadchangegroup.com/employer-law-alerts/?utm_source=github&utm_medium=dataset&utm_campaign=open-data&utm_content=us-payroll-compliance-data)**: an email when a minimum wage or payroll tax rule changes where you have
   staff, from $29/month.
 - **Commercial licensing**: [API license and terms](https://leadchangegroup.com/data/api/license/?utm_source=github&utm_medium=dataset&utm_campaign=open-data&utm_content=us-payroll-compliance-data); for production use or redistribution agreements,
