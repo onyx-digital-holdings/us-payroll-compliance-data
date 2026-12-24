@@ -39,7 +39,7 @@ estimated.
 
 ## Quick start
 
-No key, no sign-up (run on Dec. 23, 2026):
+No key, no sign-up (run on Dec. 24, 2026):
 
 ```bash
 curl -s https://leadchangegroup.com/api/hiring-cost-atlas/v1/payroll-tax-2027/ca/ \
