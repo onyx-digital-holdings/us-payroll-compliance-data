@@ -4,8 +4,8 @@
     "title": "LeadChange Compliance Data API",
     "version": "v1",
     "summary": "US minimum wages, payroll taxes, paid leave and payroll dates, each row with its official source.",
-    "description": "Read-only. Every row is a value an official source states, with that source’s page, its publisher and the day we last checked it. A sandbox key returns federal values and CA, FL, NY, TX, WA with their cities, and rule changes as of 30 days ago. Documentation: https://leadchangegroup.com/data/api/",
-    "termsOfService": "https://leadchangegroup.com/data/api/license/",
+    "description": "Read-only: every operation is a GET (HEAD works too), safe and idempotent, so any request can be repeated. Answers are never paged: each one holds every row that matches, and there is no cursor or limit to follow. Narrow an answer with its filters. Every row is a value an official source states, with that source’s page, its publisher and the day we last checked it.\n\nGet a key: a free test key (100 requests a day) by email at https://leadchangegroup.com/data/api/#key; plans and prices at https://leadchangegroup.com/data/api/#plans. A sandbox key returns federal values and CA, FL, NY, TX, WA with their cities, and rule changes as of 30 days ago.\n\nLimits: each key has requests a minute and requests a UTC day; every answer to a valid key carries `RateLimit-Policy` and `RateLimit` (and `X-RateLimit-*`), a 429 carries `Retry-After`.\n\nErrors: `error.code` is stable for the life of v1. Send `Accept: application/problem+json` to get the same fields as RFC 9457 problem details.\n\nVersion v1 changes only by addition; changelog: https://leadchangegroup.com/data/api/changelog/. Live status: https://leadchangegroup.com/data/api/status/. Data license: https://leadchangegroup.com/data/api/license/.",
+    "termsOfService": "https://leadchangegroup.com/legal/data-services-terms/",
     "contact": {
       "name": "LeadChange Group",
       "url": "https://leadchangegroup.com/data/api/",
@@ -58,12 +58,104 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "type": "object"
+                  "$ref": "#/components/schemas/Index"
+                },
+                "examples": {
+                  "recorded": {
+                    "summary": "Recorded Dec 23, 2026",
+                    "value": {
+                      "name": "LeadChange Compliance Data API",
+                      "api_version": "v1",
+                      "docs": "https://leadchangegroup.com/data/api/",
+                      "openapi": "https://leadchangegroup.com/api/compliance/v1/openapi.json",
+                      "authentication": "Authorization: Bearer <key> (keys are issued by LeadChange Group: hello@leadchangegroup.com)",
+                      "datasets": [
+                        {
+                          "id": "minimum-wage",
+                          "title": "Minimum wage",
+                          "about": "The federal, state (50 states and D.C.) and city minimum wages in force and the scheduled ones an official source has announced or set by law, a mid-year step where one is set, and each state’s tipped cash wage and maximum tip credit from the U.S. Department of Labor’s state table.",
+                          "url": "https://leadchangegroup.com/api/compliance/v1/minimum-wage",
+                          "formats": [
+                            "json",
+                            "csv"
+                          ]
+                        },
+                        {
+                          "id": "payroll-taxes",
+                          "title": "Payroll taxes",
+                          "about": "Social Security and Medicare rates and the Social Security wage base; the FUTA rate, credit, wage base and credit reductions; each state’s unemployment insurance taxable wage base, new-employer rate (with the industry rates a state sets) and the surcharges a state publishes.",
+                          "url": "https://leadchangegroup.com/api/compliance/v1/payroll-taxes",
+                          "formats": [
+                            "json",
+                            "csv"
+                          ]
+                        },
+                        {
+                          "id": "paid-leave",
+                          "title": "Paid leave contributions and accrual",
+                          "about": "The employer contribution rates of state paid family and medical leave and disability programs (PFML, FAMLI, TDI), and the paid sick leave accrual rate and yearly cap of the states that mandate it, by employer size.",
+                          "url": "https://leadchangegroup.com/api/compliance/v1/paid-leave",
+                          "formats": [
+                            "json",
+                            "csv"
+                          ]
+                        },
+                        {
+                          "id": "local-employer-costs",
+                          "title": "Local employer taxes and mandates",
+                          "about": "City and transit-district payroll taxes (Denver occupational privilege tax, Jersey City payroll tax, the New York MCTMT threshold, the TriMet transit tax) and the San Francisco Health Care Security Ordinance expenditure rates.",
+                          "url": "https://leadchangegroup.com/api/compliance/v1/local-employer-costs",
+                          "formats": [
+                            "json",
+                            "csv"
+                          ]
+                        },
+                        {
+                          "id": "payroll-calendar",
+                          "title": "Payroll calendar",
+                          "about": "Federal holidays, the days the Federal Reserve Banks close, IRS employment tax deadlines and the state holidays of the states whose official list is published, each with its official source.",
+                          "url": "https://leadchangegroup.com/api/compliance/v1/payroll-calendar",
+                          "formats": [
+                            "json",
+                            "csv"
+                          ]
+                        },
+                        {
+                          "id": "rule-changes",
+                          "title": "Official employer rule changes",
+                          "about": "Each official change to a state or federal employer payroll value or minimum wage on our record: the value before and after, the day it takes effect, the day of the notice (or the first day it was on our record), the source’s own words and whether a later check still found them.",
+                          "url": "https://leadchangegroup.com/api/compliance/v1/changes",
+                          "formats": [
+                            "json",
+                            "csv"
+                          ]
+                        }
+                      ],
+                      "status": "https://leadchangegroup.com/api/compliance/v1/status",
+                      "license": {
+                        "data": {
+                          "name": "CC BY 4.0",
+                          "url": "https://creativecommons.org/licenses/by/4.0/"
+                        },
+                        "terms": "https://leadchangegroup.com/data/api/license/",
+                        "attribution": "Data: LeadChange Group"
+                      }
+                    }
+                  }
                 }
               }
             }
           }
-        }
+        },
+        "x-safe": true,
+        "x-idempotent": true,
+        "x-codeSamples": [
+          {
+            "lang": "Shell",
+            "label": "curl",
+            "source": "curl \"https://leadchangegroup.com/api/compliance/v1/\""
+          }
+        ]
       }
     },
     "/status": {
@@ -82,21 +174,110 @@
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/Status"
+                },
+                "examples": {
+                  "recorded": {
+                    "summary": "Recorded Dec 23, 2026",
+                    "value": {
+                      "api_version": "v1",
+                      "state": "operational",
+                      "edition": {
+                        "id": "v2027.0.9",
+                        "rules_year": 2027,
+                        "checked": "2026-12-16",
+                        "stamp": "2027 rules · checked Dec 16, 2026 · v2027.0.9",
+                        "began": "2026-12-15",
+                        "previous": "v2027.0.8",
+                        "changes": "https://leadchangegroup.com/api/hiring-cost-atlas/v1/changes/"
+                      },
+                      "datasets": [
+                        {
+                          "id": "minimum-wage",
+                          "rows": 197,
+                          "checked": {
+                            "newest": "2026-12-15",
+                            "oldest": "2026-10-08"
+                          }
+                        },
+                        {
+                          "id": "payroll-taxes",
+                          "rows": 399,
+                          "checked": {
+                            "newest": "2026-12-15",
+                            "oldest": "2026-10-23"
+                          }
+                        },
+                        {
+                          "id": "paid-leave",
+                          "rows": 72,
+                          "checked": {
+                            "newest": "2026-12-12",
+                            "oldest": "2026-07-31"
+                          }
+                        },
+                        {
+                          "id": "local-employer-costs",
+                          "rows": 8,
+                          "checked": {
+                            "newest": "2026-12-12",
+                            "oldest": "2026-10-23"
+                          }
+                        },
+                        {
+                          "id": "payroll-calendar",
+                          "rows": 254,
+                          "checked": {
+                            "newest": "2026-12-01",
+                            "oldest": "2026-12-01"
+                          }
+                        },
+                        {
+                          "id": "rule-changes",
+                          "rows": 48,
+                          "checked": {
+                            "newest": "2026-12-16",
+                            "oldest": "2026-11-28"
+                          }
+                        }
+                      ]
+                    }
+                  }
                 }
               }
             }
           },
           "503": {
-            "description": "The data could not be read right now.",
+            "description": "`data_unavailable`: The datasets could not be read at that moment. Retry after a minute.",
             "content": {
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "error": {
+                    "status": 503,
+                    "code": "data_unavailable",
+                    "message": "The datasets could not be read right now. Try again in a minute."
+                  }
+                }
+              },
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
                 }
               }
             }
           }
-        }
+        },
+        "x-safe": true,
+        "x-idempotent": true,
+        "x-codeSamples": [
+          {
+            "lang": "Shell",
+            "label": "curl",
+            "source": "curl \"https://leadchangegroup.com/api/compliance/v1/status\""
+          }
+        ]
       }
     },
     "/minimum-wage": {
@@ -158,6 +339,20 @@
                   "type": "integer"
                 }
               },
+              "RateLimit-Policy": {
+                "description": "The key’s two limits (IETF draft): requests a minute and requests a UTC day.",
+                "schema": {
+                  "type": "string"
+                },
+                "example": "\"minute\";q=60;w=60, \"day\";q=1650;w=86400"
+              },
+              "RateLimit": {
+                "description": "What is left (IETF draft): `a` requests for the next `w` seconds. The `day` limit is listed once it is spent.",
+                "schema": {
+                  "type": "string"
+                },
+                "example": "\"minute\";a=59;w=42"
+              },
               "ETag": {
                 "description": "SHA-256 of the body: send it back in `If-None-Match`.",
                 "schema": {
@@ -185,7 +380,8 @@
                           "type": "array",
                           "items": {
                             "type": "string"
-                          }
+                          },
+                          "description": "The fields of a row, in the CSV’s order."
                         },
                         "rows": {
                           "type": "array",
@@ -202,6 +398,110 @@
                       ]
                     }
                   ]
+                },
+                "examples": {
+                  "recorded": {
+                    "summary": "Recorded Dec 23, 2026",
+                    "value": {
+                      "api_version": "v1",
+                      "dataset": "minimum-wage",
+                      "title": "Minimum wage",
+                      "about": "The federal, state (50 states and D.C.) and city minimum wages in force and the scheduled ones an official source has announced or set by law, a mid-year step where one is set, and each state’s tipped cash wage and maximum tip credit from the U.S. Department of Labor’s state table.",
+                      "query": {
+                        "jurisdiction": "CA",
+                        "measure": "minimum_wage"
+                      },
+                      "sandbox": false,
+                      "edition": {
+                        "id": "v2027.0.9",
+                        "rules_year": 2027,
+                        "checked": "2026-12-16",
+                        "stamp": "2027 rules · checked Dec 16, 2026 · v2027.0.9",
+                        "began": "2026-12-15",
+                        "previous": "v2027.0.8",
+                        "changes": "https://leadchangegroup.com/api/hiring-cost-atlas/v1/changes/"
+                      },
+                      "attribution": "Data: LeadChange Group",
+                      "license": {
+                        "data": {
+                          "name": "CC BY 4.0",
+                          "url": "https://creativecommons.org/licenses/by/4.0/"
+                        },
+                        "terms": "https://leadchangegroup.com/data/api/license/",
+                        "attribution": "Data: LeadChange Group"
+                      },
+                      "count": 2,
+                      "data_checked": {
+                        "newest": "2026-12-10",
+                        "oldest": "2026-11-03"
+                      },
+                      "columns": [
+                        "id",
+                        "dataset",
+                        "jurisdiction",
+                        "jurisdiction_type",
+                        "jurisdiction_name",
+                        "state",
+                        "state_fips",
+                        "measure",
+                        "year",
+                        "value",
+                        "unit",
+                        "effective",
+                        "status",
+                        "value_in_effect",
+                        "notes",
+                        "source_url",
+                        "publisher",
+                        "verified_at",
+                        "quote"
+                      ],
+                      "rows": [
+                        {
+                          "id": "CA:minimum_wage:2026",
+                          "dataset": "minimum-wage",
+                          "jurisdiction": "CA",
+                          "jurisdiction_type": "state",
+                          "jurisdiction_name": "California",
+                          "state": "CA",
+                          "state_fips": "06",
+                          "measure": "minimum_wage",
+                          "year": 2026,
+                          "value": 16.9,
+                          "unit": "usd_per_hour",
+                          "effective": "2026-01-01",
+                          "status": "current",
+                          "value_in_effect": null,
+                          "notes": "Higher rates apply to fast food and some health care workers, and in many cities.",
+                          "source_url": "https://www.dir.ca.gov/dlse/faq_minimumwage.htm",
+                          "publisher": "California Department of Industrial Relations",
+                          "verified_at": "2026-12-10",
+                          "quote": null
+                        },
+                        {
+                          "id": "CA:minimum_wage:2027",
+                          "dataset": "minimum-wage",
+                          "jurisdiction": "CA",
+                          "jurisdiction_type": "state",
+                          "jurisdiction_name": "California",
+                          "state": "CA",
+                          "state_fips": "06",
+                          "measure": "minimum_wage",
+                          "year": 2027,
+                          "value": 17.4,
+                          "unit": "usd_per_hour",
+                          "effective": "2027-01-01",
+                          "status": "announced",
+                          "value_in_effect": null,
+                          "notes": null,
+                          "source_url": "https://www.dir.ca.gov/DIRNews/2026/2026-66.html",
+                          "publisher": "California Department of Industrial Relations",
+                          "verified_at": "2026-11-03",
+                          "quote": null
+                        }
+                      ]
+                    }
+                  }
                 }
               },
               "text/csv": {
@@ -212,49 +512,262 @@
             }
           },
           "304": {
-            "description": "Not modified: the `If-None-Match` ETag still matches."
+            "description": "Not modified: the `If-None-Match` ETag still matches.",
+            "headers": {
+              "X-RateLimit-Limit": {
+                "description": "Requests a minute this key may make.",
+                "schema": {
+                  "type": "integer"
+                }
+              },
+              "X-RateLimit-Remaining": {
+                "description": "Requests left in this minute.",
+                "schema": {
+                  "type": "integer"
+                }
+              },
+              "X-RateLimit-Reset": {
+                "description": "Seconds until the minute’s count restarts.",
+                "schema": {
+                  "type": "integer"
+                }
+              },
+              "RateLimit-Policy": {
+                "description": "The key’s two limits (IETF draft): requests a minute and requests a UTC day.",
+                "schema": {
+                  "type": "string"
+                },
+                "example": "\"minute\";q=60;w=60, \"day\";q=1650;w=86400"
+              },
+              "RateLimit": {
+                "description": "What is left (IETF draft): `a` requests for the next `w` seconds. The `day` limit is listed once it is spent.",
+                "schema": {
+                  "type": "string"
+                },
+                "example": "\"minute\";a=59;w=42"
+              },
+              "ETag": {
+                "description": "SHA-256 of the body: send it back in `If-None-Match`.",
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
           },
           "400": {
-            "description": "A parameter the endpoint does not read, or a bad code or date (the reason is in the message).",
+            "description": "`bad_request`: An unknown parameter, a bad code or a bad date. The message says which; parameters are never ignored silently.",
+            "headers": {
+              "X-RateLimit-Limit": {
+                "description": "Requests a minute this key may make.",
+                "schema": {
+                  "type": "integer"
+                }
+              },
+              "X-RateLimit-Remaining": {
+                "description": "Requests left in this minute.",
+                "schema": {
+                  "type": "integer"
+                }
+              },
+              "X-RateLimit-Reset": {
+                "description": "Seconds until the minute’s count restarts.",
+                "schema": {
+                  "type": "integer"
+                }
+              },
+              "RateLimit-Policy": {
+                "description": "The key’s two limits (IETF draft): requests a minute and requests a UTC day.",
+                "schema": {
+                  "type": "string"
+                },
+                "example": "\"minute\";q=60;w=60, \"day\";q=1650;w=86400"
+              },
+              "RateLimit": {
+                "description": "What is left (IETF draft): `a` requests for the next `w` seconds. The `day` limit is listed once it is spent.",
+                "schema": {
+                  "type": "string"
+                },
+                "example": "\"minute\";a=59;w=42"
+              }
+            },
             "content": {
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "error": {
+                    "status": 400,
+                    "code": "bad_request",
+                    "message": "year: four digits (2027)."
+                  }
+                }
+              },
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
                 }
               }
             }
           },
           "401": {
-            "description": "No key, or a key that is not valid.",
+            "description": "`unauthorized`: No key, or a key that is not valid or was revoked.",
+            "headers": {
+              "WWW-Authenticate": {
+                "description": "Always the `Bearer` scheme.",
+                "schema": {
+                  "type": "string"
+                }
+              }
+            },
             "content": {
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "error": {
+                    "status": 401,
+                    "code": "unauthorized",
+                    "message": "This API key is not valid or has been revoked."
+                  }
+                }
+              },
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
                 }
               }
             }
           },
           "429": {
-            "description": "The key’s per-minute or daily limit is reached (`Retry-After` says when to try again).",
+            "description": "`rate_limited`: Over the key’s per-minute or daily limit; repeated invalid keys from one address can also be slowed.",
+            "headers": {
+              "Retry-After": {
+                "description": "Seconds to wait before the next request.",
+                "schema": {
+                  "type": "integer"
+                }
+              },
+              "X-RateLimit-Limit": {
+                "description": "Requests a minute this key may make.",
+                "schema": {
+                  "type": "integer"
+                }
+              },
+              "X-RateLimit-Remaining": {
+                "description": "Requests left in this minute.",
+                "schema": {
+                  "type": "integer"
+                }
+              },
+              "X-RateLimit-Reset": {
+                "description": "Seconds until the minute’s count restarts.",
+                "schema": {
+                  "type": "integer"
+                }
+              },
+              "RateLimit-Policy": {
+                "description": "The key’s two limits (IETF draft): requests a minute and requests a UTC day.",
+                "schema": {
+                  "type": "string"
+                },
+                "example": "\"minute\";q=60;w=60, \"day\";q=1650;w=86400"
+              },
+              "RateLimit": {
+                "description": "What is left (IETF draft): `a` requests for the next `w` seconds. The `day` limit is listed once it is spent.",
+                "schema": {
+                  "type": "string"
+                },
+                "example": "\"minute\";a=59;w=42"
+              }
+            },
             "content": {
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "error": {
+                    "status": 429,
+                    "code": "rate_limited",
+                    "message": "Over this key's limit of 60 requests a minute."
+                  }
+                }
+              },
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
                 }
               }
             }
           },
           "503": {
-            "description": "The data could not be read right now.",
+            "description": "`data_unavailable`: The datasets could not be read at that moment. Retry after a minute.",
+            "headers": {
+              "X-RateLimit-Limit": {
+                "description": "Requests a minute this key may make.",
+                "schema": {
+                  "type": "integer"
+                }
+              },
+              "X-RateLimit-Remaining": {
+                "description": "Requests left in this minute.",
+                "schema": {
+                  "type": "integer"
+                }
+              },
+              "X-RateLimit-Reset": {
+                "description": "Seconds until the minute’s count restarts.",
+                "schema": {
+                  "type": "integer"
+                }
+              },
+              "RateLimit-Policy": {
+                "description": "The key’s two limits (IETF draft): requests a minute and requests a UTC day.",
+                "schema": {
+                  "type": "string"
+                },
+                "example": "\"minute\";q=60;w=60, \"day\";q=1650;w=86400"
+              },
+              "RateLimit": {
+                "description": "What is left (IETF draft): `a` requests for the next `w` seconds. The `day` limit is listed once it is spent.",
+                "schema": {
+                  "type": "string"
+                },
+                "example": "\"minute\";a=59;w=42"
+              }
+            },
             "content": {
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "error": {
+                    "status": 503,
+                    "code": "data_unavailable",
+                    "message": "The datasets could not be read right now. Try again in a minute."
+                  }
+                }
+              },
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
                 }
               }
             }
           }
-        }
+        },
+        "x-safe": true,
+        "x-idempotent": true,
+        "x-codeSamples": [
+          {
+            "lang": "Shell",
+            "label": "curl",
+            "source": "curl -H \"Authorization: Bearer $LCG_API_KEY\" \"https://leadchangegroup.com/api/compliance/v1/minimum-wage?jurisdiction=CA&measure=minimum_wage\""
+          }
+        ]
       }
     },
     "/payroll-taxes": {
@@ -316,6 +829,20 @@
                   "type": "integer"
                 }
               },
+              "RateLimit-Policy": {
+                "description": "The key’s two limits (IETF draft): requests a minute and requests a UTC day.",
+                "schema": {
+                  "type": "string"
+                },
+                "example": "\"minute\";q=60;w=60, \"day\";q=1650;w=86400"
+              },
+              "RateLimit": {
+                "description": "What is left (IETF draft): `a` requests for the next `w` seconds. The `day` limit is listed once it is spent.",
+                "schema": {
+                  "type": "string"
+                },
+                "example": "\"minute\";a=59;w=42"
+              },
               "ETag": {
                 "description": "SHA-256 of the body: send it back in `If-None-Match`.",
                 "schema": {
@@ -343,7 +870,8 @@
                           "type": "array",
                           "items": {
                             "type": "string"
-                          }
+                          },
+                          "description": "The fields of a row, in the CSV’s order."
                         },
                         "rows": {
                           "type": "array",
@@ -360,6 +888,130 @@
                       ]
                     }
                   ]
+                },
+                "examples": {
+                  "recorded": {
+                    "summary": "Recorded Dec 23, 2026; the first 3 of 4 rows",
+                    "value": {
+                      "api_version": "v1",
+                      "dataset": "payroll-taxes",
+                      "title": "Payroll taxes",
+                      "about": "Social Security and Medicare rates and the Social Security wage base; the FUTA rate, credit, wage base and credit reductions; each state’s unemployment insurance taxable wage base, new-employer rate (with the industry rates a state sets) and the surcharges a state publishes.",
+                      "query": {
+                        "state": "TX"
+                      },
+                      "sandbox": false,
+                      "edition": {
+                        "id": "v2027.0.9",
+                        "rules_year": 2027,
+                        "checked": "2026-12-16",
+                        "stamp": "2027 rules · checked Dec 16, 2026 · v2027.0.9",
+                        "began": "2026-12-15",
+                        "previous": "v2027.0.8",
+                        "changes": "https://leadchangegroup.com/api/hiring-cost-atlas/v1/changes/"
+                      },
+                      "attribution": "Data: LeadChange Group",
+                      "license": {
+                        "data": {
+                          "name": "CC BY 4.0",
+                          "url": "https://creativecommons.org/licenses/by/4.0/"
+                        },
+                        "terms": "https://leadchangegroup.com/data/api/license/",
+                        "attribution": "Data: LeadChange Group"
+                      },
+                      "count": 4,
+                      "data_checked": {
+                        "newest": "2026-12-06",
+                        "oldest": "2026-11-28"
+                      },
+                      "columns": [
+                        "id",
+                        "dataset",
+                        "jurisdiction",
+                        "jurisdiction_type",
+                        "jurisdiction_name",
+                        "state",
+                        "state_fips",
+                        "measure",
+                        "year",
+                        "value",
+                        "unit",
+                        "effective",
+                        "status",
+                        "value_in_effect",
+                        "notes",
+                        "source_url",
+                        "publisher",
+                        "verified_at",
+                        "quote"
+                      ],
+                      "rows": [
+                        {
+                          "id": "TX:sui_new_employer_rate:2026",
+                          "dataset": "payroll-taxes",
+                          "jurisdiction": "TX",
+                          "jurisdiction_type": "state",
+                          "jurisdiction_name": "Texas",
+                          "state": "TX",
+                          "state_fips": "48",
+                          "measure": "sui_new_employer_rate",
+                          "year": 2026,
+                          "value": 2.7,
+                          "unit": "percent",
+                          "effective": "2026-01-01",
+                          "status": "current",
+                          "value_in_effect": null,
+                          "notes": null,
+                          "source_url": "https://www.twc.texas.gov/programs/unemployment-tax/tax-rates",
+                          "publisher": "Texas Workforce Commission",
+                          "verified_at": "2026-12-06",
+                          "quote": null
+                        },
+                        {
+                          "id": "TX:sui_new_employer_rate:2027",
+                          "dataset": "payroll-taxes",
+                          "jurisdiction": "TX",
+                          "jurisdiction_type": "state",
+                          "jurisdiction_name": "Texas",
+                          "state": "TX",
+                          "state_fips": "48",
+                          "measure": "sui_new_employer_rate",
+                          "year": 2027,
+                          "value": null,
+                          "unit": "percent",
+                          "effective": null,
+                          "status": "not_announced",
+                          "value_in_effect": 2.7,
+                          "notes": null,
+                          "source_url": "https://www.twc.texas.gov/programs/unemployment-tax/tax-rates",
+                          "publisher": "Texas Workforce Commission",
+                          "verified_at": "2026-12-06",
+                          "quote": null
+                        },
+                        {
+                          "id": "TX:sui_wage_base:2026",
+                          "dataset": "payroll-taxes",
+                          "jurisdiction": "TX",
+                          "jurisdiction_type": "state",
+                          "jurisdiction_name": "Texas",
+                          "state": "TX",
+                          "state_fips": "48",
+                          "measure": "sui_wage_base",
+                          "year": 2026,
+                          "value": 9000,
+                          "unit": "usd",
+                          "effective": "2026-01-01",
+                          "status": "current",
+                          "value_in_effect": null,
+                          "notes": null,
+                          "source_url": "https://www.twc.texas.gov/programs/unemployment-tax/tax-rates",
+                          "publisher": "Texas Workforce Commission",
+                          "verified_at": "2026-12-06",
+                          "quote": null
+                        }
+                      ]
+                    }
+                  }
                 }
               },
               "text/csv": {
@@ -370,49 +1022,262 @@
             }
           },
           "304": {
-            "description": "Not modified: the `If-None-Match` ETag still matches."
+            "description": "Not modified: the `If-None-Match` ETag still matches.",
+            "headers": {
+              "X-RateLimit-Limit": {
+                "description": "Requests a minute this key may make.",
+                "schema": {
+                  "type": "integer"
+                }
+              },
+              "X-RateLimit-Remaining": {
+                "description": "Requests left in this minute.",
+                "schema": {
+                  "type": "integer"
+                }
+              },
+              "X-RateLimit-Reset": {
+                "description": "Seconds until the minute’s count restarts.",
+                "schema": {
+                  "type": "integer"
+                }
+              },
+              "RateLimit-Policy": {
+                "description": "The key’s two limits (IETF draft): requests a minute and requests a UTC day.",
+                "schema": {
+                  "type": "string"
+                },
+                "example": "\"minute\";q=60;w=60, \"day\";q=1650;w=86400"
+              },
+              "RateLimit": {
+                "description": "What is left (IETF draft): `a` requests for the next `w` seconds. The `day` limit is listed once it is spent.",
+                "schema": {
+                  "type": "string"
+                },
+                "example": "\"minute\";a=59;w=42"
+              },
+              "ETag": {
+                "description": "SHA-256 of the body: send it back in `If-None-Match`.",
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
           },
           "400": {
-            "description": "A parameter the endpoint does not read, or a bad code or date (the reason is in the message).",
+            "description": "`bad_request`: An unknown parameter, a bad code or a bad date. The message says which; parameters are never ignored silently.",
+            "headers": {
+              "X-RateLimit-Limit": {
+                "description": "Requests a minute this key may make.",
+                "schema": {
+                  "type": "integer"
+                }
+              },
+              "X-RateLimit-Remaining": {
+                "description": "Requests left in this minute.",
+                "schema": {
+                  "type": "integer"
+                }
+              },
+              "X-RateLimit-Reset": {
+                "description": "Seconds until the minute’s count restarts.",
+                "schema": {
+                  "type": "integer"
+                }
+              },
+              "RateLimit-Policy": {
+                "description": "The key’s two limits (IETF draft): requests a minute and requests a UTC day.",
+                "schema": {
+                  "type": "string"
+                },
+                "example": "\"minute\";q=60;w=60, \"day\";q=1650;w=86400"
+              },
+              "RateLimit": {
+                "description": "What is left (IETF draft): `a` requests for the next `w` seconds. The `day` limit is listed once it is spent.",
+                "schema": {
+                  "type": "string"
+                },
+                "example": "\"minute\";a=59;w=42"
+              }
+            },
             "content": {
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "error": {
+                    "status": 400,
+                    "code": "bad_request",
+                    "message": "year: four digits (2027)."
+                  }
+                }
+              },
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
                 }
               }
             }
           },
           "401": {
-            "description": "No key, or a key that is not valid.",
+            "description": "`unauthorized`: No key, or a key that is not valid or was revoked.",
+            "headers": {
+              "WWW-Authenticate": {
+                "description": "Always the `Bearer` scheme.",
+                "schema": {
+                  "type": "string"
+                }
+              }
+            },
             "content": {
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "error": {
+                    "status": 401,
+                    "code": "unauthorized",
+                    "message": "This API key is not valid or has been revoked."
+                  }
+                }
+              },
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
                 }
               }
             }
           },
           "429": {
-            "description": "The key’s per-minute or daily limit is reached (`Retry-After` says when to try again).",
+            "description": "`rate_limited`: Over the key’s per-minute or daily limit; repeated invalid keys from one address can also be slowed.",
+            "headers": {
+              "Retry-After": {
+                "description": "Seconds to wait before the next request.",
+                "schema": {
+                  "type": "integer"
+                }
+              },
+              "X-RateLimit-Limit": {
+                "description": "Requests a minute this key may make.",
+                "schema": {
+                  "type": "integer"
+                }
+              },
+              "X-RateLimit-Remaining": {
+                "description": "Requests left in this minute.",
+                "schema": {
+                  "type": "integer"
+                }
+              },
+              "X-RateLimit-Reset": {
+                "description": "Seconds until the minute’s count restarts.",
+                "schema": {
+                  "type": "integer"
+                }
+              },
+              "RateLimit-Policy": {
+                "description": "The key’s two limits (IETF draft): requests a minute and requests a UTC day.",
+                "schema": {
+                  "type": "string"
+                },
+                "example": "\"minute\";q=60;w=60, \"day\";q=1650;w=86400"
+              },
+              "RateLimit": {
+                "description": "What is left (IETF draft): `a` requests for the next `w` seconds. The `day` limit is listed once it is spent.",
+                "schema": {
+                  "type": "string"
+                },
+                "example": "\"minute\";a=59;w=42"
+              }
+            },
             "content": {
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "error": {
+                    "status": 429,
+                    "code": "rate_limited",
+                    "message": "Over this key's limit of 60 requests a minute."
+                  }
+                }
+              },
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
                 }
               }
             }
           },
           "503": {
-            "description": "The data could not be read right now.",
+            "description": "`data_unavailable`: The datasets could not be read at that moment. Retry after a minute.",
+            "headers": {
+              "X-RateLimit-Limit": {
+                "description": "Requests a minute this key may make.",
+                "schema": {
+                  "type": "integer"
+                }
+              },
+              "X-RateLimit-Remaining": {
+                "description": "Requests left in this minute.",
+                "schema": {
+                  "type": "integer"
+                }
+              },
+              "X-RateLimit-Reset": {
+                "description": "Seconds until the minute’s count restarts.",
+                "schema": {
+                  "type": "integer"
+                }
+              },
+              "RateLimit-Policy": {
+                "description": "The key’s two limits (IETF draft): requests a minute and requests a UTC day.",
+                "schema": {
+                  "type": "string"
+                },
+                "example": "\"minute\";q=60;w=60, \"day\";q=1650;w=86400"
+              },
+              "RateLimit": {
+                "description": "What is left (IETF draft): `a` requests for the next `w` seconds. The `day` limit is listed once it is spent.",
+                "schema": {
+                  "type": "string"
+                },
+                "example": "\"minute\";a=59;w=42"
+              }
+            },
             "content": {
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "error": {
+                    "status": 503,
+                    "code": "data_unavailable",
+                    "message": "The datasets could not be read right now. Try again in a minute."
+                  }
+                }
+              },
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
                 }
               }
             }
           }
-        }
+        },
+        "x-safe": true,
+        "x-idempotent": true,
+        "x-codeSamples": [
+          {
+            "lang": "Shell",
+            "label": "curl",
+            "source": "curl -H \"Authorization: Bearer $LCG_API_KEY\" \"https://leadchangegroup.com/api/compliance/v1/payroll-taxes?state=TX\""
+          }
+        ]
       }
     },
     "/paid-leave": {
@@ -474,6 +1339,20 @@
                   "type": "integer"
                 }
               },
+              "RateLimit-Policy": {
+                "description": "The key’s two limits (IETF draft): requests a minute and requests a UTC day.",
+                "schema": {
+                  "type": "string"
+                },
+                "example": "\"minute\";q=60;w=60, \"day\";q=1650;w=86400"
+              },
+              "RateLimit": {
+                "description": "What is left (IETF draft): `a` requests for the next `w` seconds. The `day` limit is listed once it is spent.",
+                "schema": {
+                  "type": "string"
+                },
+                "example": "\"minute\";a=59;w=42"
+              },
               "ETag": {
                 "description": "SHA-256 of the body: send it back in `If-None-Match`.",
                 "schema": {
@@ -501,7 +1380,8 @@
                           "type": "array",
                           "items": {
                             "type": "string"
-                          }
+                          },
+                          "description": "The fields of a row, in the CSV’s order."
                         },
                         "rows": {
                           "type": "array",
@@ -518,6 +1398,130 @@
                       ]
                     }
                   ]
+                },
+                "examples": {
+                  "recorded": {
+                    "summary": "Recorded Dec 23, 2026",
+                    "value": {
+                      "api_version": "v1",
+                      "dataset": "paid-leave",
+                      "title": "Paid leave contributions and accrual",
+                      "about": "The employer contribution rates of state paid family and medical leave and disability programs (PFML, FAMLI, TDI), and the paid sick leave accrual rate and yearly cap of the states that mandate it, by employer size.",
+                      "query": {
+                        "state": "WA"
+                      },
+                      "sandbox": false,
+                      "edition": {
+                        "id": "v2027.0.9",
+                        "rules_year": 2027,
+                        "checked": "2026-12-16",
+                        "stamp": "2027 rules · checked Dec 16, 2026 · v2027.0.9",
+                        "began": "2026-12-15",
+                        "previous": "v2027.0.8",
+                        "changes": "https://leadchangegroup.com/api/hiring-cost-atlas/v1/changes/"
+                      },
+                      "attribution": "Data: LeadChange Group",
+                      "license": {
+                        "data": {
+                          "name": "CC BY 4.0",
+                          "url": "https://creativecommons.org/licenses/by/4.0/"
+                        },
+                        "terms": "https://leadchangegroup.com/data/api/license/",
+                        "attribution": "Data: LeadChange Group"
+                      },
+                      "count": 3,
+                      "data_checked": {
+                        "newest": "2026-10-23",
+                        "oldest": "2026-10-23"
+                      },
+                      "columns": [
+                        "id",
+                        "dataset",
+                        "jurisdiction",
+                        "jurisdiction_type",
+                        "jurisdiction_name",
+                        "state",
+                        "state_fips",
+                        "measure",
+                        "year",
+                        "value",
+                        "unit",
+                        "effective",
+                        "status",
+                        "value_in_effect",
+                        "notes",
+                        "source_url",
+                        "publisher",
+                        "verified_at",
+                        "quote"
+                      ],
+                      "rows": [
+                        {
+                          "id": "WA:paid_sick_leave_hours_worked_per_hour_1_plus_employees:2026",
+                          "dataset": "paid-leave",
+                          "jurisdiction": "WA",
+                          "jurisdiction_type": "state",
+                          "jurisdiction_name": "Washington",
+                          "state": "WA",
+                          "state_fips": "53",
+                          "measure": "paid_sick_leave_hours_worked_per_hour_1_plus_employees",
+                          "year": 2026,
+                          "value": 40,
+                          "unit": "hours",
+                          "effective": "2026-01-01",
+                          "status": "current",
+                          "value_in_effect": null,
+                          "notes": null,
+                          "source_url": "https://lni.wa.gov/workers-rights/leave/paid-sick-leave/",
+                          "publisher": "Washington Department of Labor & Industries",
+                          "verified_at": "2026-10-23",
+                          "quote": null
+                        },
+                        {
+                          "id": "WA:wa_paid_leave_employer_rate_50_plus_employees:2026",
+                          "dataset": "paid-leave",
+                          "jurisdiction": "WA",
+                          "jurisdiction_type": "state",
+                          "jurisdiction_name": "Washington",
+                          "state": "WA",
+                          "state_fips": "53",
+                          "measure": "wa_paid_leave_employer_rate_50_plus_employees",
+                          "year": 2026,
+                          "value": 0.322841,
+                          "unit": "percent",
+                          "effective": "2026-01-01",
+                          "status": "current",
+                          "value_in_effect": null,
+                          "notes": null,
+                          "source_url": "https://esd.wa.gov/node/1109",
+                          "publisher": "Washington Employment Security Department",
+                          "verified_at": "2026-10-23",
+                          "quote": null
+                        },
+                        {
+                          "id": "WA:wa_paid_leave_employer_rate_50_plus_employees:2027",
+                          "dataset": "paid-leave",
+                          "jurisdiction": "WA",
+                          "jurisdiction_type": "state",
+                          "jurisdiction_name": "Washington",
+                          "state": "WA",
+                          "state_fips": "53",
+                          "measure": "wa_paid_leave_employer_rate_50_plus_employees",
+                          "year": 2027,
+                          "value": 0.3516,
+                          "unit": "percent",
+                          "effective": "2027-01-01",
+                          "status": "announced",
+                          "value_in_effect": null,
+                          "notes": null,
+                          "source_url": "https://paidleave.wa.gov/updates",
+                          "publisher": "Washington Employment Security Department",
+                          "verified_at": "2026-10-23",
+                          "quote": null
+                        }
+                      ]
+                    }
+                  }
                 }
               },
               "text/csv": {
@@ -528,49 +1532,262 @@
             }
           },
           "304": {
-            "description": "Not modified: the `If-None-Match` ETag still matches."
+            "description": "Not modified: the `If-None-Match` ETag still matches.",
+            "headers": {
+              "X-RateLimit-Limit": {
+                "description": "Requests a minute this key may make.",
+                "schema": {
+                  "type": "integer"
+                }
+              },
+              "X-RateLimit-Remaining": {
+                "description": "Requests left in this minute.",
+                "schema": {
+                  "type": "integer"
+                }
+              },
+              "X-RateLimit-Reset": {
+                "description": "Seconds until the minute’s count restarts.",
+                "schema": {
+                  "type": "integer"
+                }
+              },
+              "RateLimit-Policy": {
+                "description": "The key’s two limits (IETF draft): requests a minute and requests a UTC day.",
+                "schema": {
+                  "type": "string"
+                },
+                "example": "\"minute\";q=60;w=60, \"day\";q=1650;w=86400"
+              },
+              "RateLimit": {
+                "description": "What is left (IETF draft): `a` requests for the next `w` seconds. The `day` limit is listed once it is spent.",
+                "schema": {
+                  "type": "string"
+                },
+                "example": "\"minute\";a=59;w=42"
+              },
+              "ETag": {
+                "description": "SHA-256 of the body: send it back in `If-None-Match`.",
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
           },
           "400": {
-            "description": "A parameter the endpoint does not read, or a bad code or date (the reason is in the message).",
+            "description": "`bad_request`: An unknown parameter, a bad code or a bad date. The message says which; parameters are never ignored silently.",
+            "headers": {
+              "X-RateLimit-Limit": {
+                "description": "Requests a minute this key may make.",
+                "schema": {
+                  "type": "integer"
+                }
+              },
+              "X-RateLimit-Remaining": {
+                "description": "Requests left in this minute.",
+                "schema": {
+                  "type": "integer"
+                }
+              },
+              "X-RateLimit-Reset": {
+                "description": "Seconds until the minute’s count restarts.",
+                "schema": {
+                  "type": "integer"
+                }
+              },
+              "RateLimit-Policy": {
+                "description": "The key’s two limits (IETF draft): requests a minute and requests a UTC day.",
+                "schema": {
+                  "type": "string"
+                },
+                "example": "\"minute\";q=60;w=60, \"day\";q=1650;w=86400"
+              },
+              "RateLimit": {
+                "description": "What is left (IETF draft): `a` requests for the next `w` seconds. The `day` limit is listed once it is spent.",
+                "schema": {
+                  "type": "string"
+                },
+                "example": "\"minute\";a=59;w=42"
+              }
+            },
             "content": {
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "error": {
+                    "status": 400,
+                    "code": "bad_request",
+                    "message": "year: four digits (2027)."
+                  }
+                }
+              },
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
                 }
               }
             }
           },
           "401": {
-            "description": "No key, or a key that is not valid.",
+            "description": "`unauthorized`: No key, or a key that is not valid or was revoked.",
+            "headers": {
+              "WWW-Authenticate": {
+                "description": "Always the `Bearer` scheme.",
+                "schema": {
+                  "type": "string"
+                }
+              }
+            },
             "content": {
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "error": {
+                    "status": 401,
+                    "code": "unauthorized",
+                    "message": "This API key is not valid or has been revoked."
+                  }
+                }
+              },
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
                 }
               }
             }
           },
           "429": {
-            "description": "The key’s per-minute or daily limit is reached (`Retry-After` says when to try again).",
+            "description": "`rate_limited`: Over the key’s per-minute or daily limit; repeated invalid keys from one address can also be slowed.",
+            "headers": {
+              "Retry-After": {
+                "description": "Seconds to wait before the next request.",
+                "schema": {
+                  "type": "integer"
+                }
+              },
+              "X-RateLimit-Limit": {
+                "description": "Requests a minute this key may make.",
+                "schema": {
+                  "type": "integer"
+                }
+              },
+              "X-RateLimit-Remaining": {
+                "description": "Requests left in this minute.",
+                "schema": {
+                  "type": "integer"
+                }
+              },
+              "X-RateLimit-Reset": {
+                "description": "Seconds until the minute’s count restarts.",
+                "schema": {
+                  "type": "integer"
+                }
+              },
+              "RateLimit-Policy": {
+                "description": "The key’s two limits (IETF draft): requests a minute and requests a UTC day.",
+                "schema": {
+                  "type": "string"
+                },
+                "example": "\"minute\";q=60;w=60, \"day\";q=1650;w=86400"
+              },
+              "RateLimit": {
+                "description": "What is left (IETF draft): `a` requests for the next `w` seconds. The `day` limit is listed once it is spent.",
+                "schema": {
+                  "type": "string"
+                },
+                "example": "\"minute\";a=59;w=42"
+              }
+            },
             "content": {
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "error": {
+                    "status": 429,
+                    "code": "rate_limited",
+                    "message": "Over this key's limit of 60 requests a minute."
+                  }
+                }
+              },
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
                 }
               }
             }
           },
           "503": {
-            "description": "The data could not be read right now.",
+            "description": "`data_unavailable`: The datasets could not be read at that moment. Retry after a minute.",
+            "headers": {
+              "X-RateLimit-Limit": {
+                "description": "Requests a minute this key may make.",
+                "schema": {
+                  "type": "integer"
+                }
+              },
+              "X-RateLimit-Remaining": {
+                "description": "Requests left in this minute.",
+                "schema": {
+                  "type": "integer"
+                }
+              },
+              "X-RateLimit-Reset": {
+                "description": "Seconds until the minute’s count restarts.",
+                "schema": {
+                  "type": "integer"
+                }
+              },
+              "RateLimit-Policy": {
+                "description": "The key’s two limits (IETF draft): requests a minute and requests a UTC day.",
+                "schema": {
+                  "type": "string"
+                },
+                "example": "\"minute\";q=60;w=60, \"day\";q=1650;w=86400"
+              },
+              "RateLimit": {
+                "description": "What is left (IETF draft): `a` requests for the next `w` seconds. The `day` limit is listed once it is spent.",
+                "schema": {
+                  "type": "string"
+                },
+                "example": "\"minute\";a=59;w=42"
+              }
+            },
             "content": {
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "error": {
+                    "status": 503,
+                    "code": "data_unavailable",
+                    "message": "The datasets could not be read right now. Try again in a minute."
+                  }
+                }
+              },
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
                 }
               }
             }
           }
-        }
+        },
+        "x-safe": true,
+        "x-idempotent": true,
+        "x-codeSamples": [
+          {
+            "lang": "Shell",
+            "label": "curl",
+            "source": "curl -H \"Authorization: Bearer $LCG_API_KEY\" \"https://leadchangegroup.com/api/compliance/v1/paid-leave?state=WA\""
+          }
+        ]
       }
     },
     "/local-employer-costs": {
@@ -632,6 +1849,20 @@
                   "type": "integer"
                 }
               },
+              "RateLimit-Policy": {
+                "description": "The key’s two limits (IETF draft): requests a minute and requests a UTC day.",
+                "schema": {
+                  "type": "string"
+                },
+                "example": "\"minute\";q=60;w=60, \"day\";q=1650;w=86400"
+              },
+              "RateLimit": {
+                "description": "What is left (IETF draft): `a` requests for the next `w` seconds. The `day` limit is listed once it is spent.",
+                "schema": {
+                  "type": "string"
+                },
+                "example": "\"minute\";a=59;w=42"
+              },
               "ETag": {
                 "description": "SHA-256 of the body: send it back in `If-None-Match`.",
                 "schema": {
@@ -659,7 +1890,8 @@
                           "type": "array",
                           "items": {
                             "type": "string"
-                          }
+                          },
+                          "description": "The fields of a row, in the CSV’s order."
                         },
                         "rows": {
                           "type": "array",
@@ -676,6 +1908,88 @@
                       ]
                     }
                   ]
+                },
+                "examples": {
+                  "recorded": {
+                    "summary": "Recorded Dec 23, 2026",
+                    "value": {
+                      "api_version": "v1",
+                      "dataset": "local-employer-costs",
+                      "title": "Local employer taxes and mandates",
+                      "about": "City and transit-district payroll taxes (Denver occupational privilege tax, Jersey City payroll tax, the New York MCTMT threshold, the TriMet transit tax) and the San Francisco Health Care Security Ordinance expenditure rates.",
+                      "query": {
+                        "jurisdiction": "CO-denver"
+                      },
+                      "sandbox": false,
+                      "edition": {
+                        "id": "v2027.0.9",
+                        "rules_year": 2027,
+                        "checked": "2026-12-16",
+                        "stamp": "2027 rules · checked Dec 16, 2026 · v2027.0.9",
+                        "began": "2026-12-15",
+                        "previous": "v2027.0.8",
+                        "changes": "https://leadchangegroup.com/api/hiring-cost-atlas/v1/changes/"
+                      },
+                      "attribution": "Data: LeadChange Group",
+                      "license": {
+                        "data": {
+                          "name": "CC BY 4.0",
+                          "url": "https://creativecommons.org/licenses/by/4.0/"
+                        },
+                        "terms": "https://leadchangegroup.com/data/api/license/",
+                        "attribution": "Data: LeadChange Group"
+                      },
+                      "count": 1,
+                      "data_checked": {
+                        "newest": "2026-10-23",
+                        "oldest": "2026-10-23"
+                      },
+                      "columns": [
+                        "id",
+                        "dataset",
+                        "jurisdiction",
+                        "jurisdiction_type",
+                        "jurisdiction_name",
+                        "state",
+                        "state_fips",
+                        "measure",
+                        "year",
+                        "value",
+                        "unit",
+                        "effective",
+                        "status",
+                        "value_in_effect",
+                        "notes",
+                        "source_url",
+                        "publisher",
+                        "verified_at",
+                        "quote"
+                      ],
+                      "rows": [
+                        {
+                          "id": "CO-denver:denver_opt_monthly:2026",
+                          "dataset": "local-employer-costs",
+                          "jurisdiction": "CO-denver",
+                          "jurisdiction_type": "city",
+                          "jurisdiction_name": "Denver",
+                          "state": "CO",
+                          "state_fips": "08",
+                          "measure": "denver_opt_monthly",
+                          "year": 2026,
+                          "value": 4,
+                          "unit": "usd_per_month",
+                          "effective": "2026-01-01",
+                          "status": "current",
+                          "value_in_effect": null,
+                          "notes": null,
+                          "source_url": "https://denvergov.org/files/assets/public/v/2/finance/documents/treasury/tax-guides/taxguidetopic61_occupationalprivilegetaxes_1.pdf",
+                          "publisher": "City and County of Denver, Department of Finance",
+                          "verified_at": "2026-10-23",
+                          "quote": null
+                        }
+                      ]
+                    }
+                  }
                 }
               },
               "text/csv": {
@@ -686,49 +2000,262 @@
             }
           },
           "304": {
-            "description": "Not modified: the `If-None-Match` ETag still matches."
+            "description": "Not modified: the `If-None-Match` ETag still matches.",
+            "headers": {
+              "X-RateLimit-Limit": {
+                "description": "Requests a minute this key may make.",
+                "schema": {
+                  "type": "integer"
+                }
+              },
+              "X-RateLimit-Remaining": {
+                "description": "Requests left in this minute.",
+                "schema": {
+                  "type": "integer"
+                }
+              },
+              "X-RateLimit-Reset": {
+                "description": "Seconds until the minute’s count restarts.",
+                "schema": {
+                  "type": "integer"
+                }
+              },
+              "RateLimit-Policy": {
+                "description": "The key’s two limits (IETF draft): requests a minute and requests a UTC day.",
+                "schema": {
+                  "type": "string"
+                },
+                "example": "\"minute\";q=60;w=60, \"day\";q=1650;w=86400"
+              },
+              "RateLimit": {
+                "description": "What is left (IETF draft): `a` requests for the next `w` seconds. The `day` limit is listed once it is spent.",
+                "schema": {
+                  "type": "string"
+                },
+                "example": "\"minute\";a=59;w=42"
+              },
+              "ETag": {
+                "description": "SHA-256 of the body: send it back in `If-None-Match`.",
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
           },
           "400": {
-            "description": "A parameter the endpoint does not read, or a bad code or date (the reason is in the message).",
+            "description": "`bad_request`: An unknown parameter, a bad code or a bad date. The message says which; parameters are never ignored silently.",
+            "headers": {
+              "X-RateLimit-Limit": {
+                "description": "Requests a minute this key may make.",
+                "schema": {
+                  "type": "integer"
+                }
+              },
+              "X-RateLimit-Remaining": {
+                "description": "Requests left in this minute.",
+                "schema": {
+                  "type": "integer"
+                }
+              },
+              "X-RateLimit-Reset": {
+                "description": "Seconds until the minute’s count restarts.",
+                "schema": {
+                  "type": "integer"
+                }
+              },
+              "RateLimit-Policy": {
+                "description": "The key’s two limits (IETF draft): requests a minute and requests a UTC day.",
+                "schema": {
+                  "type": "string"
+                },
+                "example": "\"minute\";q=60;w=60, \"day\";q=1650;w=86400"
+              },
+              "RateLimit": {
+                "description": "What is left (IETF draft): `a` requests for the next `w` seconds. The `day` limit is listed once it is spent.",
+                "schema": {
+                  "type": "string"
+                },
+                "example": "\"minute\";a=59;w=42"
+              }
+            },
             "content": {
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "error": {
+                    "status": 400,
+                    "code": "bad_request",
+                    "message": "year: four digits (2027)."
+                  }
+                }
+              },
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
                 }
               }
             }
           },
           "401": {
-            "description": "No key, or a key that is not valid.",
+            "description": "`unauthorized`: No key, or a key that is not valid or was revoked.",
+            "headers": {
+              "WWW-Authenticate": {
+                "description": "Always the `Bearer` scheme.",
+                "schema": {
+                  "type": "string"
+                }
+              }
+            },
             "content": {
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "error": {
+                    "status": 401,
+                    "code": "unauthorized",
+                    "message": "This API key is not valid or has been revoked."
+                  }
+                }
+              },
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
                 }
               }
             }
           },
           "429": {
-            "description": "The key’s per-minute or daily limit is reached (`Retry-After` says when to try again).",
+            "description": "`rate_limited`: Over the key’s per-minute or daily limit; repeated invalid keys from one address can also be slowed.",
+            "headers": {
+              "Retry-After": {
+                "description": "Seconds to wait before the next request.",
+                "schema": {
+                  "type": "integer"
+                }
+              },
+              "X-RateLimit-Limit": {
+                "description": "Requests a minute this key may make.",
+                "schema": {
+                  "type": "integer"
+                }
+              },
+              "X-RateLimit-Remaining": {
+                "description": "Requests left in this minute.",
+                "schema": {
+                  "type": "integer"
+                }
+              },
+              "X-RateLimit-Reset": {
+                "description": "Seconds until the minute’s count restarts.",
+                "schema": {
+                  "type": "integer"
+                }
+              },
+              "RateLimit-Policy": {
+                "description": "The key’s two limits (IETF draft): requests a minute and requests a UTC day.",
+                "schema": {
+                  "type": "string"
+                },
+                "example": "\"minute\";q=60;w=60, \"day\";q=1650;w=86400"
+              },
+              "RateLimit": {
+                "description": "What is left (IETF draft): `a` requests for the next `w` seconds. The `day` limit is listed once it is spent.",
+                "schema": {
+                  "type": "string"
+                },
+                "example": "\"minute\";a=59;w=42"
+              }
+            },
             "content": {
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "error": {
+                    "status": 429,
+                    "code": "rate_limited",
+                    "message": "Over this key's limit of 60 requests a minute."
+                  }
+                }
+              },
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
                 }
               }
             }
           },
           "503": {
-            "description": "The data could not be read right now.",
+            "description": "`data_unavailable`: The datasets could not be read at that moment. Retry after a minute.",
+            "headers": {
+              "X-RateLimit-Limit": {
+                "description": "Requests a minute this key may make.",
+                "schema": {
+                  "type": "integer"
+                }
+              },
+              "X-RateLimit-Remaining": {
+                "description": "Requests left in this minute.",
+                "schema": {
+                  "type": "integer"
+                }
+              },
+              "X-RateLimit-Reset": {
+                "description": "Seconds until the minute’s count restarts.",
+                "schema": {
+                  "type": "integer"
+                }
+              },
+              "RateLimit-Policy": {
+                "description": "The key’s two limits (IETF draft): requests a minute and requests a UTC day.",
+                "schema": {
+                  "type": "string"
+                },
+                "example": "\"minute\";q=60;w=60, \"day\";q=1650;w=86400"
+              },
+              "RateLimit": {
+                "description": "What is left (IETF draft): `a` requests for the next `w` seconds. The `day` limit is listed once it is spent.",
+                "schema": {
+                  "type": "string"
+                },
+                "example": "\"minute\";a=59;w=42"
+              }
+            },
             "content": {
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "error": {
+                    "status": 503,
+                    "code": "data_unavailable",
+                    "message": "The datasets could not be read right now. Try again in a minute."
+                  }
+                }
+              },
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
                 }
               }
             }
           }
-        }
+        },
+        "x-safe": true,
+        "x-idempotent": true,
+        "x-codeSamples": [
+          {
+            "lang": "Shell",
+            "label": "curl",
+            "source": "curl -H \"Authorization: Bearer $LCG_API_KEY\" \"https://leadchangegroup.com/api/compliance/v1/local-employer-costs?jurisdiction=CO-denver\""
+          }
+        ]
       }
     },
     "/payroll-calendar": {
@@ -781,6 +2308,20 @@
                   "type": "integer"
                 }
               },
+              "RateLimit-Policy": {
+                "description": "The key’s two limits (IETF draft): requests a minute and requests a UTC day.",
+                "schema": {
+                  "type": "string"
+                },
+                "example": "\"minute\";q=60;w=60, \"day\";q=1650;w=86400"
+              },
+              "RateLimit": {
+                "description": "What is left (IETF draft): `a` requests for the next `w` seconds. The `day` limit is listed once it is spent.",
+                "schema": {
+                  "type": "string"
+                },
+                "example": "\"minute\";a=59;w=42"
+              },
               "ETag": {
                 "description": "SHA-256 of the body: send it back in `If-None-Match`.",
                 "schema": {
@@ -808,7 +2349,8 @@
                           "type": "array",
                           "items": {
                             "type": "string"
-                          }
+                          },
+                          "description": "The fields of a row, in the CSV’s order."
                         },
                         "rows": {
                           "type": "array",
@@ -829,6 +2371,103 @@
                       ]
                     }
                   ]
+                },
+                "examples": {
+                  "recorded": {
+                    "summary": "Recorded Dec 23, 2026; the first 3 of 12 rows",
+                    "value": {
+                      "api_version": "v1",
+                      "dataset": "payroll-calendar",
+                      "title": "Payroll calendar",
+                      "about": "Federal holidays, the days the Federal Reserve Banks close, IRS employment tax deadlines and the state holidays of the states whose official list is published, each with its official source.",
+                      "query": {
+                        "list": "federal_reserve"
+                      },
+                      "sandbox": false,
+                      "edition": {
+                        "id": "v2027.0.9",
+                        "rules_year": 2027,
+                        "checked": "2026-12-16",
+                        "stamp": "2027 rules · checked Dec 16, 2026 · v2027.0.9",
+                        "began": "2026-12-15",
+                        "previous": "v2027.0.8",
+                        "changes": "https://leadchangegroup.com/api/hiring-cost-atlas/v1/changes/"
+                      },
+                      "attribution": "Data: LeadChange Group",
+                      "license": {
+                        "data": {
+                          "name": "CC BY 4.0",
+                          "url": "https://creativecommons.org/licenses/by/4.0/"
+                        },
+                        "terms": "https://leadchangegroup.com/data/api/license/",
+                        "attribution": "Data: LeadChange Group"
+                      },
+                      "year": 2027,
+                      "count": 12,
+                      "data_checked": {
+                        "newest": "2026-12-01",
+                        "oldest": "2026-12-01"
+                      },
+                      "columns": [
+                        "id",
+                        "dataset",
+                        "jurisdiction",
+                        "list",
+                        "date",
+                        "weekday",
+                        "name",
+                        "detail",
+                        "source_url",
+                        "publisher",
+                        "verified_at",
+                        "quote"
+                      ],
+                      "rows": [
+                        {
+                          "id": "US:federal_reserve:2027-01-01:new-year-s-day",
+                          "dataset": "payroll-calendar",
+                          "jurisdiction": "US",
+                          "list": "federal_reserve",
+                          "date": "2027-01-01",
+                          "weekday": "Friday",
+                          "name": "New Year’s Day",
+                          "detail": "Closed",
+                          "source_url": "https://www.frbservices.org/about/holiday-schedules",
+                          "publisher": "Federal Reserve Financial Services",
+                          "verified_at": "2026-12-01",
+                          "quote": "New Year’s Day January 1 January 1"
+                        },
+                        {
+                          "id": "US:federal_reserve:2027-01-18:birthday-of-martin-luther-king-jr",
+                          "dataset": "payroll-calendar",
+                          "jurisdiction": "US",
+                          "list": "federal_reserve",
+                          "date": "2027-01-18",
+                          "weekday": "Monday",
+                          "name": "Birthday of Martin Luther King, Jr.",
+                          "detail": "Closed",
+                          "source_url": "https://www.frbservices.org/about/holiday-schedules",
+                          "publisher": "Federal Reserve Financial Services",
+                          "verified_at": "2026-12-01",
+                          "quote": "Martin Luther King Jr. Day January 19 January 18"
+                        },
+                        {
+                          "id": "US:federal_reserve:2027-02-15:washington-s-birthday",
+                          "dataset": "payroll-calendar",
+                          "jurisdiction": "US",
+                          "list": "federal_reserve",
+                          "date": "2027-02-15",
+                          "weekday": "Monday",
+                          "name": "Washington’s Birthday",
+                          "detail": "Closed",
+                          "source_url": "https://www.frbservices.org/about/holiday-schedules",
+                          "publisher": "Federal Reserve Financial Services",
+                          "verified_at": "2026-12-01",
+                          "quote": "Washington’s Birthday (Presidents Day) February 16 February 15"
+                        }
+                      ]
+                    }
+                  }
                 }
               },
               "text/csv": {
@@ -839,49 +2478,262 @@
             }
           },
           "304": {
-            "description": "Not modified: the `If-None-Match` ETag still matches."
+            "description": "Not modified: the `If-None-Match` ETag still matches.",
+            "headers": {
+              "X-RateLimit-Limit": {
+                "description": "Requests a minute this key may make.",
+                "schema": {
+                  "type": "integer"
+                }
+              },
+              "X-RateLimit-Remaining": {
+                "description": "Requests left in this minute.",
+                "schema": {
+                  "type": "integer"
+                }
+              },
+              "X-RateLimit-Reset": {
+                "description": "Seconds until the minute’s count restarts.",
+                "schema": {
+                  "type": "integer"
+                }
+              },
+              "RateLimit-Policy": {
+                "description": "The key’s two limits (IETF draft): requests a minute and requests a UTC day.",
+                "schema": {
+                  "type": "string"
+                },
+                "example": "\"minute\";q=60;w=60, \"day\";q=1650;w=86400"
+              },
+              "RateLimit": {
+                "description": "What is left (IETF draft): `a` requests for the next `w` seconds. The `day` limit is listed once it is spent.",
+                "schema": {
+                  "type": "string"
+                },
+                "example": "\"minute\";a=59;w=42"
+              },
+              "ETag": {
+                "description": "SHA-256 of the body: send it back in `If-None-Match`.",
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
           },
           "400": {
-            "description": "A parameter the endpoint does not read, or a bad code or date (the reason is in the message).",
+            "description": "`bad_request`: An unknown parameter, a bad code or a bad date. The message says which; parameters are never ignored silently.",
+            "headers": {
+              "X-RateLimit-Limit": {
+                "description": "Requests a minute this key may make.",
+                "schema": {
+                  "type": "integer"
+                }
+              },
+              "X-RateLimit-Remaining": {
+                "description": "Requests left in this minute.",
+                "schema": {
+                  "type": "integer"
+                }
+              },
+              "X-RateLimit-Reset": {
+                "description": "Seconds until the minute’s count restarts.",
+                "schema": {
+                  "type": "integer"
+                }
+              },
+              "RateLimit-Policy": {
+                "description": "The key’s two limits (IETF draft): requests a minute and requests a UTC day.",
+                "schema": {
+                  "type": "string"
+                },
+                "example": "\"minute\";q=60;w=60, \"day\";q=1650;w=86400"
+              },
+              "RateLimit": {
+                "description": "What is left (IETF draft): `a` requests for the next `w` seconds. The `day` limit is listed once it is spent.",
+                "schema": {
+                  "type": "string"
+                },
+                "example": "\"minute\";a=59;w=42"
+              }
+            },
             "content": {
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "error": {
+                    "status": 400,
+                    "code": "bad_request",
+                    "message": "Unknown parameter \"year\" for payroll-calendar. Allowed: jurisdiction, state, list, effective_from, effective_to, format."
+                  }
+                }
+              },
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
                 }
               }
             }
           },
           "401": {
-            "description": "No key, or a key that is not valid.",
+            "description": "`unauthorized`: No key, or a key that is not valid or was revoked.",
+            "headers": {
+              "WWW-Authenticate": {
+                "description": "Always the `Bearer` scheme.",
+                "schema": {
+                  "type": "string"
+                }
+              }
+            },
             "content": {
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "error": {
+                    "status": 401,
+                    "code": "unauthorized",
+                    "message": "This API key is not valid or has been revoked."
+                  }
+                }
+              },
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
                 }
               }
             }
           },
           "429": {
-            "description": "The key’s per-minute or daily limit is reached (`Retry-After` says when to try again).",
+            "description": "`rate_limited`: Over the key’s per-minute or daily limit; repeated invalid keys from one address can also be slowed.",
+            "headers": {
+              "Retry-After": {
+                "description": "Seconds to wait before the next request.",
+                "schema": {
+                  "type": "integer"
+                }
+              },
+              "X-RateLimit-Limit": {
+                "description": "Requests a minute this key may make.",
+                "schema": {
+                  "type": "integer"
+                }
+              },
+              "X-RateLimit-Remaining": {
+                "description": "Requests left in this minute.",
+                "schema": {
+                  "type": "integer"
+                }
+              },
+              "X-RateLimit-Reset": {
+                "description": "Seconds until the minute’s count restarts.",
+                "schema": {
+                  "type": "integer"
+                }
+              },
+              "RateLimit-Policy": {
+                "description": "The key’s two limits (IETF draft): requests a minute and requests a UTC day.",
+                "schema": {
+                  "type": "string"
+                },
+                "example": "\"minute\";q=60;w=60, \"day\";q=1650;w=86400"
+              },
+              "RateLimit": {
+                "description": "What is left (IETF draft): `a` requests for the next `w` seconds. The `day` limit is listed once it is spent.",
+                "schema": {
+                  "type": "string"
+                },
+                "example": "\"minute\";a=59;w=42"
+              }
+            },
             "content": {
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "error": {
+                    "status": 429,
+                    "code": "rate_limited",
+                    "message": "Over this key's limit of 60 requests a minute."
+                  }
+                }
+              },
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
                 }
               }
             }
           },
           "503": {
-            "description": "The data could not be read right now.",
+            "description": "`data_unavailable`: The datasets could not be read at that moment. Retry after a minute.",
+            "headers": {
+              "X-RateLimit-Limit": {
+                "description": "Requests a minute this key may make.",
+                "schema": {
+                  "type": "integer"
+                }
+              },
+              "X-RateLimit-Remaining": {
+                "description": "Requests left in this minute.",
+                "schema": {
+                  "type": "integer"
+                }
+              },
+              "X-RateLimit-Reset": {
+                "description": "Seconds until the minute’s count restarts.",
+                "schema": {
+                  "type": "integer"
+                }
+              },
+              "RateLimit-Policy": {
+                "description": "The key’s two limits (IETF draft): requests a minute and requests a UTC day.",
+                "schema": {
+                  "type": "string"
+                },
+                "example": "\"minute\";q=60;w=60, \"day\";q=1650;w=86400"
+              },
+              "RateLimit": {
+                "description": "What is left (IETF draft): `a` requests for the next `w` seconds. The `day` limit is listed once it is spent.",
+                "schema": {
+                  "type": "string"
+                },
+                "example": "\"minute\";a=59;w=42"
+              }
+            },
             "content": {
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "error": {
+                    "status": 503,
+                    "code": "data_unavailable",
+                    "message": "The datasets could not be read right now. Try again in a minute."
+                  }
+                }
+              },
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
                 }
               }
             }
           }
-        }
+        },
+        "x-safe": true,
+        "x-idempotent": true,
+        "x-codeSamples": [
+          {
+            "lang": "Shell",
+            "label": "curl",
+            "source": "curl -H \"Authorization: Bearer $LCG_API_KEY\" \"https://leadchangegroup.com/api/compliance/v1/payroll-calendar?list=federal_reserve\""
+          }
+        ]
       }
     },
     "/changes": {
@@ -937,6 +2789,20 @@
                   "type": "integer"
                 }
               },
+              "RateLimit-Policy": {
+                "description": "The key’s two limits (IETF draft): requests a minute and requests a UTC day.",
+                "schema": {
+                  "type": "string"
+                },
+                "example": "\"minute\";q=60;w=60, \"day\";q=1650;w=86400"
+              },
+              "RateLimit": {
+                "description": "What is left (IETF draft): `a` requests for the next `w` seconds. The `day` limit is listed once it is spent.",
+                "schema": {
+                  "type": "string"
+                },
+                "example": "\"minute\";a=59;w=42"
+              },
               "ETag": {
                 "description": "SHA-256 of the body: send it back in `If-None-Match`.",
                 "schema": {
@@ -964,7 +2830,8 @@
                           "type": "array",
                           "items": {
                             "type": "string"
-                          }
+                          },
+                          "description": "The fields of a row, in the CSV’s order."
                         },
                         "rows": {
                           "type": "array",
@@ -981,6 +2848,124 @@
                       ]
                     }
                   ]
+                },
+                "examples": {
+                  "recorded": {
+                    "summary": "Recorded Dec 23, 2026",
+                    "value": {
+                      "api_version": "v1",
+                      "dataset": "rule-changes",
+                      "title": "Official employer rule changes",
+                      "about": "Each official change to a state or federal employer payroll value or minimum wage on our record: the value before and after, the day it takes effect, the day of the notice (or the first day it was on our record), the source’s own words and whether a later check still found them.",
+                      "query": {
+                        "state": "CA"
+                      },
+                      "sandbox": false,
+                      "edition": {
+                        "id": "v2027.0.9",
+                        "rules_year": 2027,
+                        "checked": "2026-12-16",
+                        "stamp": "2027 rules · checked Dec 16, 2026 · v2027.0.9",
+                        "began": "2026-12-15",
+                        "previous": "v2027.0.8",
+                        "changes": "https://leadchangegroup.com/api/hiring-cost-atlas/v1/changes/"
+                      },
+                      "attribution": "Data: LeadChange Group",
+                      "license": {
+                        "data": {
+                          "name": "CC BY 4.0",
+                          "url": "https://creativecommons.org/licenses/by/4.0/"
+                        },
+                        "terms": "https://leadchangegroup.com/data/api/license/",
+                        "attribution": "Data: LeadChange Group"
+                      },
+                      "count": 2,
+                      "data_checked": {
+                        "newest": "2026-11-28",
+                        "oldest": "2026-11-28"
+                      },
+                      "columns": [
+                        "id",
+                        "dataset",
+                        "state",
+                        "parameter",
+                        "label",
+                        "unit",
+                        "old_value",
+                        "new_value",
+                        "old_derivation",
+                        "new_derivation",
+                        "effective",
+                        "date",
+                        "date_basis",
+                        "announced",
+                        "first_seen",
+                        "detected",
+                        "source_read_since",
+                        "quote",
+                        "source_url",
+                        "publisher",
+                        "verified",
+                        "verified_by",
+                        "verified_on",
+                        "evidence_hash"
+                      ],
+                      "rows": [
+                        {
+                          "id": "CA:ca-sdi:2027-01-01",
+                          "dataset": "rule-changes",
+                          "state": "CA",
+                          "parameter": "ca-sdi",
+                          "label": "State Disability Insurance (paid by the employee)",
+                          "unit": "pct",
+                          "old_value": 1.3,
+                          "new_value": 1.4,
+                          "old_derivation": null,
+                          "new_derivation": null,
+                          "effective": "2027-01-01",
+                          "date": "2026-11-11",
+                          "date_basis": "first_seen",
+                          "announced": null,
+                          "first_seen": "2026-11-11",
+                          "detected": "recorded",
+                          "source_read_since": "2026-11-20",
+                          "quote": "The SDI withholding rate for 2027 is 1.4 percent. Effective January 1, 2024, all wages are subject to SDI contributions.",
+                          "source_url": "https://edd.ca.gov/en/payroll_taxes/rates_and_withholding/",
+                          "publisher": "California Employment Development Department",
+                          "verified": true,
+                          "verified_by": "quote_check",
+                          "verified_on": "2026-11-28",
+                          "evidence_hash": "567b35ec84d8a3640e599abcfe443e4b6cfb23c00c3719ef860e6792b0bb8b90"
+                        },
+                        {
+                          "id": "CA:min-wage:2027-01-01",
+                          "dataset": "rule-changes",
+                          "state": "CA",
+                          "parameter": "min-wage",
+                          "label": "State minimum wage",
+                          "unit": "usd_hour",
+                          "old_value": 16.9,
+                          "new_value": 17.4,
+                          "old_derivation": null,
+                          "new_derivation": null,
+                          "effective": "2027-01-01",
+                          "date": "2026-10-23",
+                          "date_basis": "first_seen",
+                          "announced": null,
+                          "first_seen": "2026-10-23",
+                          "detected": "recorded",
+                          "source_read_since": "2026-11-25",
+                          "quote": "Beginning January 1, 2027, California’s statewide minimum wage will increase to $17.40 per hour",
+                          "source_url": "https://www.dir.ca.gov/DIRNews/2026/2026-66.html",
+                          "publisher": "California Department of Industrial Relations",
+                          "verified": true,
+                          "verified_by": "quote_check",
+                          "verified_on": "2026-11-28",
+                          "evidence_hash": null
+                        }
+                      ]
+                    }
+                  }
                 }
               },
               "text/csv": {
@@ -991,49 +2976,262 @@
             }
           },
           "304": {
-            "description": "Not modified: the `If-None-Match` ETag still matches."
+            "description": "Not modified: the `If-None-Match` ETag still matches.",
+            "headers": {
+              "X-RateLimit-Limit": {
+                "description": "Requests a minute this key may make.",
+                "schema": {
+                  "type": "integer"
+                }
+              },
+              "X-RateLimit-Remaining": {
+                "description": "Requests left in this minute.",
+                "schema": {
+                  "type": "integer"
+                }
+              },
+              "X-RateLimit-Reset": {
+                "description": "Seconds until the minute’s count restarts.",
+                "schema": {
+                  "type": "integer"
+                }
+              },
+              "RateLimit-Policy": {
+                "description": "The key’s two limits (IETF draft): requests a minute and requests a UTC day.",
+                "schema": {
+                  "type": "string"
+                },
+                "example": "\"minute\";q=60;w=60, \"day\";q=1650;w=86400"
+              },
+              "RateLimit": {
+                "description": "What is left (IETF draft): `a` requests for the next `w` seconds. The `day` limit is listed once it is spent.",
+                "schema": {
+                  "type": "string"
+                },
+                "example": "\"minute\";a=59;w=42"
+              },
+              "ETag": {
+                "description": "SHA-256 of the body: send it back in `If-None-Match`.",
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
           },
           "400": {
-            "description": "A parameter the endpoint does not read, or a bad code or date (the reason is in the message).",
+            "description": "`bad_request`: An unknown parameter, a bad code or a bad date. The message says which; parameters are never ignored silently.",
+            "headers": {
+              "X-RateLimit-Limit": {
+                "description": "Requests a minute this key may make.",
+                "schema": {
+                  "type": "integer"
+                }
+              },
+              "X-RateLimit-Remaining": {
+                "description": "Requests left in this minute.",
+                "schema": {
+                  "type": "integer"
+                }
+              },
+              "X-RateLimit-Reset": {
+                "description": "Seconds until the minute’s count restarts.",
+                "schema": {
+                  "type": "integer"
+                }
+              },
+              "RateLimit-Policy": {
+                "description": "The key’s two limits (IETF draft): requests a minute and requests a UTC day.",
+                "schema": {
+                  "type": "string"
+                },
+                "example": "\"minute\";q=60;w=60, \"day\";q=1650;w=86400"
+              },
+              "RateLimit": {
+                "description": "What is left (IETF draft): `a` requests for the next `w` seconds. The `day` limit is listed once it is spent.",
+                "schema": {
+                  "type": "string"
+                },
+                "example": "\"minute\";a=59;w=42"
+              }
+            },
             "content": {
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "error": {
+                    "status": 400,
+                    "code": "bad_request",
+                    "message": "Unknown parameter \"year\" for rule-changes. Allowed: jurisdiction, state, measure, since, effective_from, effective_to, format."
+                  }
+                }
+              },
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
                 }
               }
             }
           },
           "401": {
-            "description": "No key, or a key that is not valid.",
+            "description": "`unauthorized`: No key, or a key that is not valid or was revoked.",
+            "headers": {
+              "WWW-Authenticate": {
+                "description": "Always the `Bearer` scheme.",
+                "schema": {
+                  "type": "string"
+                }
+              }
+            },
             "content": {
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "error": {
+                    "status": 401,
+                    "code": "unauthorized",
+                    "message": "This API key is not valid or has been revoked."
+                  }
+                }
+              },
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
                 }
               }
             }
           },
           "429": {
-            "description": "The key’s per-minute or daily limit is reached (`Retry-After` says when to try again).",
+            "description": "`rate_limited`: Over the key’s per-minute or daily limit; repeated invalid keys from one address can also be slowed.",
+            "headers": {
+              "Retry-After": {
+                "description": "Seconds to wait before the next request.",
+                "schema": {
+                  "type": "integer"
+                }
+              },
+              "X-RateLimit-Limit": {
+                "description": "Requests a minute this key may make.",
+                "schema": {
+                  "type": "integer"
+                }
+              },
+              "X-RateLimit-Remaining": {
+                "description": "Requests left in this minute.",
+                "schema": {
+                  "type": "integer"
+                }
+              },
+              "X-RateLimit-Reset": {
+                "description": "Seconds until the minute’s count restarts.",
+                "schema": {
+                  "type": "integer"
+                }
+              },
+              "RateLimit-Policy": {
+                "description": "The key’s two limits (IETF draft): requests a minute and requests a UTC day.",
+                "schema": {
+                  "type": "string"
+                },
+                "example": "\"minute\";q=60;w=60, \"day\";q=1650;w=86400"
+              },
+              "RateLimit": {
+                "description": "What is left (IETF draft): `a` requests for the next `w` seconds. The `day` limit is listed once it is spent.",
+                "schema": {
+                  "type": "string"
+                },
+                "example": "\"minute\";a=59;w=42"
+              }
+            },
             "content": {
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "error": {
+                    "status": 429,
+                    "code": "rate_limited",
+                    "message": "Over this key's limit of 60 requests a minute."
+                  }
+                }
+              },
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
                 }
               }
             }
           },
           "503": {
-            "description": "The data could not be read right now.",
+            "description": "`data_unavailable`: The datasets could not be read at that moment. Retry after a minute.",
+            "headers": {
+              "X-RateLimit-Limit": {
+                "description": "Requests a minute this key may make.",
+                "schema": {
+                  "type": "integer"
+                }
+              },
+              "X-RateLimit-Remaining": {
+                "description": "Requests left in this minute.",
+                "schema": {
+                  "type": "integer"
+                }
+              },
+              "X-RateLimit-Reset": {
+                "description": "Seconds until the minute’s count restarts.",
+                "schema": {
+                  "type": "integer"
+                }
+              },
+              "RateLimit-Policy": {
+                "description": "The key’s two limits (IETF draft): requests a minute and requests a UTC day.",
+                "schema": {
+                  "type": "string"
+                },
+                "example": "\"minute\";q=60;w=60, \"day\";q=1650;w=86400"
+              },
+              "RateLimit": {
+                "description": "What is left (IETF draft): `a` requests for the next `w` seconds. The `day` limit is listed once it is spent.",
+                "schema": {
+                  "type": "string"
+                },
+                "example": "\"minute\";a=59;w=42"
+              }
+            },
             "content": {
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "error": {
+                    "status": 503,
+                    "code": "data_unavailable",
+                    "message": "The datasets could not be read right now. Try again in a minute."
+                  }
+                }
+              },
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
                 }
               }
             }
           }
-        }
+        },
+        "x-safe": true,
+        "x-idempotent": true,
+        "x-codeSamples": [
+          {
+            "lang": "Shell",
+            "label": "curl",
+            "source": "curl -H \"Authorization: Bearer $LCG_API_KEY\" \"https://leadchangegroup.com/api/compliance/v1/changes?state=CA\""
+          }
+        ]
       }
     },
     "/jurisdictions": {
@@ -1066,6 +3264,20 @@
                   "type": "integer"
                 }
               },
+              "RateLimit-Policy": {
+                "description": "The key’s two limits (IETF draft): requests a minute and requests a UTC day.",
+                "schema": {
+                  "type": "string"
+                },
+                "example": "\"minute\";q=60;w=60, \"day\";q=1650;w=86400"
+              },
+              "RateLimit": {
+                "description": "What is left (IETF draft): `a` requests for the next `w` seconds. The `day` limit is listed once it is spent.",
+                "schema": {
+                  "type": "string"
+                },
+                "example": "\"minute\";a=59;w=42"
+              },
               "ETag": {
                 "description": "SHA-256 of the body: send it back in `If-None-Match`.",
                 "schema": {
@@ -1076,55 +3288,311 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "type": "object"
+                  "$ref": "#/components/schemas/Jurisdictions"
+                },
+                "examples": {
+                  "recorded": {
+                    "summary": "Recorded Dec 23, 2026; the first 3 of 64 jurisdictions",
+                    "value": {
+                      "api_version": "v1",
+                      "sandbox": false,
+                      "count": 64,
+                      "jurisdictions": [
+                        {
+                          "code": "AK",
+                          "type": "state",
+                          "name": "Alaska",
+                          "state": "AK",
+                          "datasets": [
+                            "minimum-wage",
+                            "payroll-taxes",
+                            "paid-leave"
+                          ]
+                        },
+                        {
+                          "code": "AL",
+                          "type": "state",
+                          "name": "Alabama",
+                          "state": "AL",
+                          "datasets": [
+                            "minimum-wage",
+                            "payroll-taxes"
+                          ]
+                        },
+                        {
+                          "code": "AR",
+                          "type": "state",
+                          "name": "Arkansas",
+                          "state": "AR",
+                          "datasets": [
+                            "minimum-wage",
+                            "payroll-taxes"
+                          ]
+                        }
+                      ]
+                    }
+                  }
                 }
               }
             }
           },
           "304": {
-            "description": "Not modified: the `If-None-Match` ETag still matches."
+            "description": "Not modified: the `If-None-Match` ETag still matches.",
+            "headers": {
+              "X-RateLimit-Limit": {
+                "description": "Requests a minute this key may make.",
+                "schema": {
+                  "type": "integer"
+                }
+              },
+              "X-RateLimit-Remaining": {
+                "description": "Requests left in this minute.",
+                "schema": {
+                  "type": "integer"
+                }
+              },
+              "X-RateLimit-Reset": {
+                "description": "Seconds until the minute’s count restarts.",
+                "schema": {
+                  "type": "integer"
+                }
+              },
+              "RateLimit-Policy": {
+                "description": "The key’s two limits (IETF draft): requests a minute and requests a UTC day.",
+                "schema": {
+                  "type": "string"
+                },
+                "example": "\"minute\";q=60;w=60, \"day\";q=1650;w=86400"
+              },
+              "RateLimit": {
+                "description": "What is left (IETF draft): `a` requests for the next `w` seconds. The `day` limit is listed once it is spent.",
+                "schema": {
+                  "type": "string"
+                },
+                "example": "\"minute\";a=59;w=42"
+              },
+              "ETag": {
+                "description": "SHA-256 of the body: send it back in `If-None-Match`.",
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
           },
           "400": {
-            "description": "A parameter the endpoint does not read, or a bad code or date (the reason is in the message).",
+            "description": "`bad_request`: An unknown parameter, a bad code or a bad date. The message says which; parameters are never ignored silently.",
+            "headers": {
+              "X-RateLimit-Limit": {
+                "description": "Requests a minute this key may make.",
+                "schema": {
+                  "type": "integer"
+                }
+              },
+              "X-RateLimit-Remaining": {
+                "description": "Requests left in this minute.",
+                "schema": {
+                  "type": "integer"
+                }
+              },
+              "X-RateLimit-Reset": {
+                "description": "Seconds until the minute’s count restarts.",
+                "schema": {
+                  "type": "integer"
+                }
+              },
+              "RateLimit-Policy": {
+                "description": "The key’s two limits (IETF draft): requests a minute and requests a UTC day.",
+                "schema": {
+                  "type": "string"
+                },
+                "example": "\"minute\";q=60;w=60, \"day\";q=1650;w=86400"
+              },
+              "RateLimit": {
+                "description": "What is left (IETF draft): `a` requests for the next `w` seconds. The `day` limit is listed once it is spent.",
+                "schema": {
+                  "type": "string"
+                },
+                "example": "\"minute\";a=59;w=42"
+              }
+            },
             "content": {
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "error": {
+                    "status": 400,
+                    "code": "bad_request",
+                    "message": "jurisdictions takes no parameters."
+                  }
+                }
+              },
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
                 }
               }
             }
           },
           "401": {
-            "description": "No key, or a key that is not valid.",
+            "description": "`unauthorized`: No key, or a key that is not valid or was revoked.",
+            "headers": {
+              "WWW-Authenticate": {
+                "description": "Always the `Bearer` scheme.",
+                "schema": {
+                  "type": "string"
+                }
+              }
+            },
             "content": {
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "error": {
+                    "status": 401,
+                    "code": "unauthorized",
+                    "message": "This API key is not valid or has been revoked."
+                  }
+                }
+              },
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
                 }
               }
             }
           },
           "429": {
-            "description": "The key’s per-minute or daily limit is reached (`Retry-After` says when to try again).",
+            "description": "`rate_limited`: Over the key’s per-minute or daily limit; repeated invalid keys from one address can also be slowed.",
+            "headers": {
+              "Retry-After": {
+                "description": "Seconds to wait before the next request.",
+                "schema": {
+                  "type": "integer"
+                }
+              },
+              "X-RateLimit-Limit": {
+                "description": "Requests a minute this key may make.",
+                "schema": {
+                  "type": "integer"
+                }
+              },
+              "X-RateLimit-Remaining": {
+                "description": "Requests left in this minute.",
+                "schema": {
+                  "type": "integer"
+                }
+              },
+              "X-RateLimit-Reset": {
+                "description": "Seconds until the minute’s count restarts.",
+                "schema": {
+                  "type": "integer"
+                }
+              },
+              "RateLimit-Policy": {
+                "description": "The key’s two limits (IETF draft): requests a minute and requests a UTC day.",
+                "schema": {
+                  "type": "string"
+                },
+                "example": "\"minute\";q=60;w=60, \"day\";q=1650;w=86400"
+              },
+              "RateLimit": {
+                "description": "What is left (IETF draft): `a` requests for the next `w` seconds. The `day` limit is listed once it is spent.",
+                "schema": {
+                  "type": "string"
+                },
+                "example": "\"minute\";a=59;w=42"
+              }
+            },
             "content": {
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "error": {
+                    "status": 429,
+                    "code": "rate_limited",
+                    "message": "Over this key's limit of 60 requests a minute."
+                  }
+                }
+              },
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
                 }
               }
             }
           },
           "503": {
-            "description": "The data could not be read right now.",
+            "description": "`data_unavailable`: The datasets could not be read at that moment. Retry after a minute.",
+            "headers": {
+              "X-RateLimit-Limit": {
+                "description": "Requests a minute this key may make.",
+                "schema": {
+                  "type": "integer"
+                }
+              },
+              "X-RateLimit-Remaining": {
+                "description": "Requests left in this minute.",
+                "schema": {
+                  "type": "integer"
+                }
+              },
+              "X-RateLimit-Reset": {
+                "description": "Seconds until the minute’s count restarts.",
+                "schema": {
+                  "type": "integer"
+                }
+              },
+              "RateLimit-Policy": {
+                "description": "The key’s two limits (IETF draft): requests a minute and requests a UTC day.",
+                "schema": {
+                  "type": "string"
+                },
+                "example": "\"minute\";q=60;w=60, \"day\";q=1650;w=86400"
+              },
+              "RateLimit": {
+                "description": "What is left (IETF draft): `a` requests for the next `w` seconds. The `day` limit is listed once it is spent.",
+                "schema": {
+                  "type": "string"
+                },
+                "example": "\"minute\";a=59;w=42"
+              }
+            },
             "content": {
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "error": {
+                    "status": 503,
+                    "code": "data_unavailable",
+                    "message": "The datasets could not be read right now. Try again in a minute."
+                  }
+                }
+              },
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
                 }
               }
             }
           }
-        }
+        },
+        "x-safe": true,
+        "x-idempotent": true,
+        "x-codeSamples": [
+          {
+            "lang": "Shell",
+            "label": "curl",
+            "source": "curl -H \"Authorization: Bearer $LCG_API_KEY\" \"https://leadchangegroup.com/api/compliance/v1/jurisdictions\""
+          }
+        ]
       }
     },
     "/usage": {
@@ -1157,6 +3625,20 @@
                   "type": "integer"
                 }
               },
+              "RateLimit-Policy": {
+                "description": "The key’s two limits (IETF draft): requests a minute and requests a UTC day.",
+                "schema": {
+                  "type": "string"
+                },
+                "example": "\"minute\";q=60;w=60, \"day\";q=1650;w=86400"
+              },
+              "RateLimit": {
+                "description": "What is left (IETF draft): `a` requests for the next `w` seconds. The `day` limit is listed once it is spent.",
+                "schema": {
+                  "type": "string"
+                },
+                "example": "\"minute\";a=59;w=42"
+              },
               "ETag": {
                 "description": "SHA-256 of the body: send it back in `If-None-Match`.",
                 "schema": {
@@ -1167,55 +3649,296 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "type": "object"
+                  "$ref": "#/components/schemas/Usage"
+                },
+                "examples": {
+                  "recorded": {
+                    "summary": "Recorded Dec 23, 2026; illustrative counts",
+                    "value": {
+                      "api_version": "v1",
+                      "sandbox": false,
+                      "limits": {
+                        "requests_per_minute": 60,
+                        "requests_per_day": 1650
+                      },
+                      "today": {
+                        "day": "2026-12-23",
+                        "requests": 6,
+                        "remaining": 1644
+                      },
+                      "note": "Counted in batches of a few seconds: the last requests can take up to a minute to appear.",
+                      "days": [
+                        {
+                          "day": "2026-12-23",
+                          "endpoint": "minimum-wage",
+                          "status_class": "2xx",
+                          "requests": 6,
+                          "rows": 12
+                        }
+                      ]
+                    }
+                  }
                 }
               }
             }
           },
           "304": {
-            "description": "Not modified: the `If-None-Match` ETag still matches."
+            "description": "Not modified: the `If-None-Match` ETag still matches.",
+            "headers": {
+              "X-RateLimit-Limit": {
+                "description": "Requests a minute this key may make.",
+                "schema": {
+                  "type": "integer"
+                }
+              },
+              "X-RateLimit-Remaining": {
+                "description": "Requests left in this minute.",
+                "schema": {
+                  "type": "integer"
+                }
+              },
+              "X-RateLimit-Reset": {
+                "description": "Seconds until the minute’s count restarts.",
+                "schema": {
+                  "type": "integer"
+                }
+              },
+              "RateLimit-Policy": {
+                "description": "The key’s two limits (IETF draft): requests a minute and requests a UTC day.",
+                "schema": {
+                  "type": "string"
+                },
+                "example": "\"minute\";q=60;w=60, \"day\";q=1650;w=86400"
+              },
+              "RateLimit": {
+                "description": "What is left (IETF draft): `a` requests for the next `w` seconds. The `day` limit is listed once it is spent.",
+                "schema": {
+                  "type": "string"
+                },
+                "example": "\"minute\";a=59;w=42"
+              },
+              "ETag": {
+                "description": "SHA-256 of the body: send it back in `If-None-Match`.",
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
           },
           "400": {
-            "description": "A parameter the endpoint does not read, or a bad code or date (the reason is in the message).",
+            "description": "`bad_request`: An unknown parameter, a bad code or a bad date. The message says which; parameters are never ignored silently.",
+            "headers": {
+              "X-RateLimit-Limit": {
+                "description": "Requests a minute this key may make.",
+                "schema": {
+                  "type": "integer"
+                }
+              },
+              "X-RateLimit-Remaining": {
+                "description": "Requests left in this minute.",
+                "schema": {
+                  "type": "integer"
+                }
+              },
+              "X-RateLimit-Reset": {
+                "description": "Seconds until the minute’s count restarts.",
+                "schema": {
+                  "type": "integer"
+                }
+              },
+              "RateLimit-Policy": {
+                "description": "The key’s two limits (IETF draft): requests a minute and requests a UTC day.",
+                "schema": {
+                  "type": "string"
+                },
+                "example": "\"minute\";q=60;w=60, \"day\";q=1650;w=86400"
+              },
+              "RateLimit": {
+                "description": "What is left (IETF draft): `a` requests for the next `w` seconds. The `day` limit is listed once it is spent.",
+                "schema": {
+                  "type": "string"
+                },
+                "example": "\"minute\";a=59;w=42"
+              }
+            },
             "content": {
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "error": {
+                    "status": 400,
+                    "code": "bad_request",
+                    "message": "usage takes no parameters."
+                  }
+                }
+              },
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
                 }
               }
             }
           },
           "401": {
-            "description": "No key, or a key that is not valid.",
+            "description": "`unauthorized`: No key, or a key that is not valid or was revoked.",
+            "headers": {
+              "WWW-Authenticate": {
+                "description": "Always the `Bearer` scheme.",
+                "schema": {
+                  "type": "string"
+                }
+              }
+            },
             "content": {
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "error": {
+                    "status": 401,
+                    "code": "unauthorized",
+                    "message": "This API key is not valid or has been revoked."
+                  }
+                }
+              },
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
                 }
               }
             }
           },
           "429": {
-            "description": "The key’s per-minute or daily limit is reached (`Retry-After` says when to try again).",
+            "description": "`rate_limited`: Over the key’s per-minute or daily limit; repeated invalid keys from one address can also be slowed.",
+            "headers": {
+              "Retry-After": {
+                "description": "Seconds to wait before the next request.",
+                "schema": {
+                  "type": "integer"
+                }
+              },
+              "X-RateLimit-Limit": {
+                "description": "Requests a minute this key may make.",
+                "schema": {
+                  "type": "integer"
+                }
+              },
+              "X-RateLimit-Remaining": {
+                "description": "Requests left in this minute.",
+                "schema": {
+                  "type": "integer"
+                }
+              },
+              "X-RateLimit-Reset": {
+                "description": "Seconds until the minute’s count restarts.",
+                "schema": {
+                  "type": "integer"
+                }
+              },
+              "RateLimit-Policy": {
+                "description": "The key’s two limits (IETF draft): requests a minute and requests a UTC day.",
+                "schema": {
+                  "type": "string"
+                },
+                "example": "\"minute\";q=60;w=60, \"day\";q=1650;w=86400"
+              },
+              "RateLimit": {
+                "description": "What is left (IETF draft): `a` requests for the next `w` seconds. The `day` limit is listed once it is spent.",
+                "schema": {
+                  "type": "string"
+                },
+                "example": "\"minute\";a=59;w=42"
+              }
+            },
             "content": {
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "error": {
+                    "status": 429,
+                    "code": "rate_limited",
+                    "message": "Over this key's limit of 60 requests a minute."
+                  }
+                }
+              },
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
                 }
               }
             }
           },
           "503": {
-            "description": "The data could not be read right now.",
+            "description": "`usage_unavailable`: The usage log could not be read at that moment. Retry after a minute.",
+            "headers": {
+              "X-RateLimit-Limit": {
+                "description": "Requests a minute this key may make.",
+                "schema": {
+                  "type": "integer"
+                }
+              },
+              "X-RateLimit-Remaining": {
+                "description": "Requests left in this minute.",
+                "schema": {
+                  "type": "integer"
+                }
+              },
+              "X-RateLimit-Reset": {
+                "description": "Seconds until the minute’s count restarts.",
+                "schema": {
+                  "type": "integer"
+                }
+              },
+              "RateLimit-Policy": {
+                "description": "The key’s two limits (IETF draft): requests a minute and requests a UTC day.",
+                "schema": {
+                  "type": "string"
+                },
+                "example": "\"minute\";q=60;w=60, \"day\";q=1650;w=86400"
+              },
+              "RateLimit": {
+                "description": "What is left (IETF draft): `a` requests for the next `w` seconds. The `day` limit is listed once it is spent.",
+                "schema": {
+                  "type": "string"
+                },
+                "example": "\"minute\";a=59;w=42"
+              }
+            },
             "content": {
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "error": {
+                    "status": 503,
+                    "code": "usage_unavailable",
+                    "message": "The usage log cannot be read right now."
+                  }
+                }
+              },
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
                 }
               }
             }
           }
-        }
+        },
+        "x-safe": true,
+        "x-idempotent": true,
+        "x-codeSamples": [
+          {
+            "lang": "Shell",
+            "label": "curl",
+            "source": "curl -H \"Authorization: Bearer $LCG_API_KEY\" \"https://leadchangegroup.com/api/compliance/v1/usage\""
+          }
+        ]
       }
     }
   },
@@ -1291,6 +4014,7 @@
         "name": "jurisdiction",
         "in": "query",
         "required": false,
+        "example": "CA",
         "description": "Up to 60 codes, comma-separated: `US`, a postal code (`CA`) or a city code (`IL-chicago`).",
         "schema": {
           "type": "string",
@@ -1301,6 +4025,7 @@
         "name": "state",
         "in": "query",
         "required": false,
+        "example": "CA",
         "description": "One two-letter postal code: the state and its cities (`US` for federal rows on rule-changes).",
         "schema": {
           "type": "string",
@@ -1311,6 +4036,7 @@
         "name": "measure",
         "in": "query",
         "required": false,
+        "example": "minimum_wage",
         "description": "Up to 60 measure names, comma-separated.",
         "schema": {
           "type": "string",
@@ -1795,27 +4521,405 @@
         "type": "object",
         "properties": {
           "error": {
-            "type": "object",
-            "properties": {
-              "status": {
-                "type": "integer"
-              },
-              "code": {
-                "type": "string"
-              },
-              "message": {
-                "type": "string"
-              }
-            },
-            "required": [
-              "status",
-              "code",
-              "message"
-            ]
+            "$ref": "#/components/schemas/ErrorDetail"
           }
         },
         "required": [
           "error"
+        ]
+      },
+      "ErrorDetail": {
+        "type": "object",
+        "properties": {
+          "status": {
+            "type": "integer"
+          },
+          "code": {
+            "type": "string",
+            "enum": [
+              "bad_request",
+              "unauthorized",
+              "not_found",
+              "method_not_allowed",
+              "rate_limited",
+              "data_unavailable",
+              "usage_unavailable"
+            ]
+          },
+          "message": {
+            "type": "string",
+            "description": "What to correct, in words."
+          }
+        },
+        "required": [
+          "status",
+          "code",
+          "message"
+        ]
+      },
+      "Problem": {
+        "type": "object",
+        "properties": {
+          "type": {
+            "type": "string",
+            "format": "uri",
+            "description": "The code’s documentation."
+          },
+          "title": {
+            "type": "string"
+          },
+          "status": {
+            "type": "integer"
+          },
+          "detail": {
+            "type": "string"
+          },
+          "error": {
+            "$ref": "#/components/schemas/ErrorDetail"
+          }
+        },
+        "required": [
+          "type",
+          "title",
+          "status",
+          "detail",
+          "error"
+        ],
+        "description": "RFC 9457 problem details, sent when `Accept` names `application/problem+json`.",
+        "examples": [
+          {
+            "type": "https://leadchangegroup.com/data/api/reference/#error-bad-request",
+            "title": "Bad Request",
+            "status": 400,
+            "detail": "year: four digits (2027).",
+            "error": {
+              "status": 400,
+              "code": "bad_request",
+              "message": "year: four digits (2027)."
+            }
+          }
+        ]
+      },
+      "Edition": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "rules_year": {
+            "type": "integer"
+          },
+          "checked": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "date"
+          },
+          "stamp": {
+            "type": "string"
+          },
+          "began": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "date"
+          },
+          "previous": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "changes": {
+            "type": "string",
+            "format": "uri"
+          }
+        },
+        "required": [
+          "id",
+          "rules_year",
+          "checked",
+          "stamp",
+          "began",
+          "previous",
+          "changes"
+        ],
+        "description": "The edition of the data the answer was built from."
+      },
+      "License": {
+        "type": "object",
+        "properties": {
+          "data": {
+            "type": "object",
+            "properties": {
+              "name": {
+                "type": "string"
+              },
+              "url": {
+                "type": "string",
+                "format": "uri"
+              }
+            },
+            "required": [
+              "name",
+              "url"
+            ]
+          },
+          "terms": {
+            "type": "string",
+            "format": "uri"
+          },
+          "attribution": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "data",
+          "terms",
+          "attribution"
+        ]
+      },
+      "Index": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string"
+          },
+          "api_version": {
+            "type": "string"
+          },
+          "docs": {
+            "type": "string",
+            "format": "uri"
+          },
+          "openapi": {
+            "type": "string",
+            "format": "uri"
+          },
+          "authentication": {
+            "type": "string"
+          },
+          "datasets": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string",
+                  "enum": [
+                    "minimum-wage",
+                    "payroll-taxes",
+                    "paid-leave",
+                    "local-employer-costs",
+                    "payroll-calendar",
+                    "rule-changes"
+                  ]
+                },
+                "title": {
+                  "type": "string"
+                },
+                "about": {
+                  "type": "string"
+                },
+                "url": {
+                  "type": "string",
+                  "format": "uri"
+                },
+                "formats": {
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "enum": [
+                      "json",
+                      "csv"
+                    ]
+                  }
+                }
+              },
+              "required": [
+                "id",
+                "title",
+                "about",
+                "url",
+                "formats"
+              ]
+            }
+          },
+          "status": {
+            "type": "string",
+            "format": "uri"
+          },
+          "license": {
+            "$ref": "#/components/schemas/License"
+          }
+        },
+        "required": [
+          "name",
+          "api_version",
+          "docs",
+          "openapi",
+          "authentication",
+          "datasets",
+          "status",
+          "license"
+        ]
+      },
+      "Jurisdictions": {
+        "type": "object",
+        "properties": {
+          "api_version": {
+            "type": "string"
+          },
+          "sandbox": {
+            "type": "boolean"
+          },
+          "count": {
+            "type": "integer"
+          },
+          "jurisdictions": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "code": {
+                  "type": "string"
+                },
+                "type": {
+                  "type": "string",
+                  "enum": [
+                    "federal",
+                    "state",
+                    "city"
+                  ]
+                },
+                "name": {
+                  "type": "string"
+                },
+                "state": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "datasets": {
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "enum": [
+                      "minimum-wage",
+                      "payroll-taxes",
+                      "paid-leave",
+                      "local-employer-costs"
+                    ]
+                  }
+                }
+              },
+              "required": [
+                "code",
+                "type",
+                "name",
+                "state",
+                "datasets"
+              ]
+            }
+          }
+        },
+        "required": [
+          "api_version",
+          "sandbox",
+          "count",
+          "jurisdictions"
+        ]
+      },
+      "Usage": {
+        "type": "object",
+        "properties": {
+          "api_version": {
+            "type": "string"
+          },
+          "sandbox": {
+            "type": "boolean"
+          },
+          "limits": {
+            "type": "object",
+            "properties": {
+              "requests_per_minute": {
+                "type": "integer"
+              },
+              "requests_per_day": {
+                "type": "integer"
+              }
+            },
+            "required": [
+              "requests_per_minute",
+              "requests_per_day"
+            ]
+          },
+          "today": {
+            "type": "object",
+            "properties": {
+              "day": {
+                "type": "string",
+                "format": "date"
+              },
+              "requests": {
+                "type": "integer"
+              },
+              "remaining": {
+                "type": "integer"
+              }
+            },
+            "required": [
+              "day",
+              "requests",
+              "remaining"
+            ]
+          },
+          "note": {
+            "type": "string"
+          },
+          "days": {
+            "type": "array",
+            "description": "The last 31 UTC days, by endpoint and status class.",
+            "items": {
+              "type": "object",
+              "properties": {
+                "day": {
+                  "type": "string",
+                  "format": "date"
+                },
+                "endpoint": {
+                  "type": "string"
+                },
+                "status_class": {
+                  "type": "string"
+                },
+                "requests": {
+                  "type": "integer"
+                },
+                "rows": {
+                  "type": "integer"
+                }
+              },
+              "required": [
+                "day",
+                "endpoint",
+                "status_class",
+                "requests",
+                "rows"
+              ]
+            }
+          }
+        },
+        "required": [
+          "api_version",
+          "sandbox",
+          "limits",
+          "today",
+          "note",
+          "days"
         ]
       },
       "Answer": {
@@ -1851,13 +4955,17 @@
             "type": "boolean"
           },
           "edition": {
-            "type": "object"
+            "$ref": "#/components/schemas/Edition"
           },
           "attribution": {
             "type": "string"
           },
           "license": {
-            "type": "object"
+            "$ref": "#/components/schemas/License"
+          },
+          "sandbox_scope": {
+            "type": "string",
+            "description": "What a sandbox key sees; absent on a live key."
           }
         },
         "required": [
@@ -1886,7 +4994,7 @@
             ]
           },
           "edition": {
-            "type": "object"
+            "$ref": "#/components/schemas/Edition"
           },
           "datasets": {
             "type": "array",

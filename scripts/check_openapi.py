@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
-"""Check both OpenAPI files against the live API: every path, its status code and (where open) its JSON shape.
+"""Check both OpenAPI files against the live API: the copy is the one the API publishes, every path answers with its
+status code and (where open) its JSON shape.
 
     pip install openapi-spec-validator jsonschema   # optional: also validates the specs and the bodies
     python3 scripts/check_openapi.py
@@ -48,6 +49,12 @@ def check(label, ok):
     failures += 0 if ok else 1
 
 
+# 0. The files here are the documents the APIs publish today.
+for name, api in (("hiring-cost-atlas-api", "hiring-cost-atlas"), ("compliance-data-api", "compliance")):
+    status, _, body = get(f"https://leadchangegroup.com/api/{api}/v1/openapi.json")
+    check(f"openapi/{name}.openapi.json is the published document",
+          status == 200 and body == (ROOT / f"openapi/{name}.openapi.json").read_bytes())
+
 # 1. The keyless Atlas API: every path answers 200 JSON matching its schema; unknown codes answer 404.
 atlas = json.loads((ROOT / "openapi/hiring-cost-atlas-api.openapi.json").read_text())
 base = atlas["servers"][0]["url"]
@@ -66,7 +73,7 @@ for path, item in atlas["paths"].items():
         schema = resolve(atlas, op["responses"]["200"]["content"]["application/json"]["schema"])
         jsonschema.validate(json.loads(body), schema)
     check(f"GET {url} -> {status}", good)
-    if "404" in op["responses"]:
+    if "404" in op["responses"] and "{" in path:
         bad = base + path.replace("{slug}", "narnia").replace("{code}", "zz")
         check(f"GET {bad} -> 404", get(bad)[0] == 404)
 for q, want in (("?state=CO&since=2026-10-01", 200), ("?format=csv", 200), ("?state=XX", 400), ("?since=yesterday", 400)):

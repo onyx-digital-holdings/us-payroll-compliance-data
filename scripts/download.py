@@ -3,7 +3,7 @@
 
 Standard library only. Usage:
 
-    python3 scripts/download.py            # refresh every file under data/
+    python3 scripts/download.py            # refresh every file under data/ and openapi/
     python3 scripts/download.py --check    # download to memory, report what changed, write nothing
 
 Every file comes from https://leadchangegroup.com (the open files and the keyless Hiring Cost Atlas API).
@@ -51,6 +51,12 @@ FILES: list[tuple[str, str, str]] = [
     ("api-snapshots/changes.csv", f"{ATLAS_API}/changes/?format=csv", "csv"),
 ]
 
+# The OpenAPI 3.1 documents each API publishes about itself (no key). openapi/ holds unedited copies.
+SPECS: list[tuple[str, str]] = [
+    ("hiring-cost-atlas-api.openapi.json", f"{ATLAS_API}/openapi.json"),
+    ("compliance-data-api.openapi.json", f"{SITE}/api/compliance/v1/openapi.json"),
+]
+
 
 def fetch(url: str, tries: int = 4) -> bytes:
     for attempt in range(1, tries + 1):
@@ -85,6 +91,22 @@ def rows(body: bytes, kind: str) -> int | None:
     return None
 
 
+def refresh_specs(write: bool) -> int:
+    changed = 0
+    for name, url in SPECS:
+        body = fetch(url)
+        doc = json.loads(body)
+        if not str(doc.get("openapi", "")).startswith("3.1") or not doc.get("paths"):
+            raise RuntimeError(f"{url}: not an OpenAPI 3.1 document")
+        dest = ROOT / "openapi" / name
+        differs = not dest.exists() or dest.read_bytes() != body
+        changed += differs
+        if differs and write:
+            dest.write_bytes(body)
+        print(f"{'changed ' if differs else 'same    '} openapi/{name:34} paths={len(doc['paths'])}")
+    return changed
+
+
 def main() -> int:
     ap = argparse.ArgumentParser(description=(__doc__ or "").splitlines()[0])
     ap.add_argument("--check", action="store_true", help="report changes, write nothing")
@@ -109,11 +131,12 @@ def main() -> int:
                 dest.write_bytes(body)
         print(f"{'changed ' if local in changed else 'same    '} {local:42} rows={files[local]['rows']}")
 
+    specs = refresh_specs(write=not args.check)
     if args.check:
-        print(f"\n{len(changed)} file(s) would change.")
+        print(f"\n{len(changed) + specs} file(s) would change.")
         return 0
     if not changed and manifest_path.exists():
-        print("\nNothing changed.")
+        print(f"\nNo data file changed; {specs} OpenAPI file(s) updated.")
         return 0
     manifest = {
         "publisher": "LeadChange Group",

@@ -99,8 +99,8 @@ More requests in [`examples/curl.md`](examples/curl.md).
 | [`data/atlas/employee-cost-map.csv`](data/atlas/employee-cost-map.csv) | Yearly cost of one employee for a new employer, by state |
 | [`data/payroll-calendar/data.csv`](data/payroll-calendar/data.csv) (+ `.json`, `.ics`) | 2027 federal holidays, Federal Reserve closures, IRS deadlines, published state holidays (DOI [10.5281/zenodo.25038736](https://doi.org/10.5281/zenodo.25038736)) |
 | [`data/api-snapshots/`](data/api-snapshots/) | The keyless Atlas API's answers (states, 2027 payroll tax tracker, payroll calendar, changes) |
-| [`openapi/hiring-cost-atlas-api.openapi.json`](openapi/hiring-cost-atlas-api.openapi.json) | OpenAPI 3.1 of the keyless Atlas API (7 paths) |
-| [`openapi/compliance-data-api.openapi.json`](openapi/compliance-data-api.openapi.json) | OpenAPI 3.1 of the keyed Compliance Data API (10 paths) |
+| [`openapi/hiring-cost-atlas-api.openapi.json`](openapi/hiring-cost-atlas-api.openapi.json) | OpenAPI 3.1 of the keyless Atlas API (7 paths). Weekly copy of the [published document](https://leadchangegroup.com/api/hiring-cost-atlas/v1/openapi.json) |
+| [`openapi/compliance-data-api.openapi.json`](openapi/compliance-data-api.openapi.json) | OpenAPI 3.1 of the keyed Compliance Data API (10 paths). Weekly copy of the [published document](https://leadchangegroup.com/api/compliance/v1/openapi.json) |
 | [`postman/`](postman/) | Postman collections for both APIs (also in the public [Postman workspace](https://www.postman.com/leadchangegroup/leadchange-group-us-payroll-compliance-data-apis/overview)) |
 | [`scripts/download.py`](scripts/download.py) | Refreshes every file from leadchangegroup.com (standard library only) |
 | [`scripts/update_readme.py`](scripts/update_readme.py) | Writes the current counts and edition into this page |
@@ -122,6 +122,7 @@ state_holiday), `jurisdiction`, `date`, `weekday`, `name`, `detail`, `source_url
 | | Hiring Cost Atlas API | Compliance Data API v1 |
 |---|---|---|
 | Base URL | `https://leadchangegroup.com/api/hiring-cost-atlas/v1` | `https://leadchangegroup.com/api/compliance/v1` |
+| OpenAPI 3.1 (no key) | [`openapi.json`](https://leadchangegroup.com/api/hiring-cost-atlas/v1/openapi.json) · [`.yaml`](https://leadchangegroup.com/api/hiring-cost-atlas/v1/openapi.yaml) | [`openapi.json`](https://leadchangegroup.com/api/compliance/v1/openapi.json) · [`.yaml`](https://leadchangegroup.com/api/compliance/v1/openapi.yaml) |
 | Key | None (CORS open) | Bearer key; `/` and `/status` need none |
 | Data | Employer cost by state, 2027 payroll tax tracker, payroll calendar, changes | `minimum-wage` (incl. tipped cash wages, <!--n:wage_cities-->11<!--/n--> cities), `payroll-taxes`, `paid-leave`, `local-employer-costs`, `payroll-calendar`, `changes` |
 | Extras | JSON or CSV for changes | `as_of` (values in force on any date), filters, JSON or CSV, ETag/304, signed daily change webhook on Pro |
@@ -136,7 +137,10 @@ curl -s -H "Authorization: Bearer $LCG_API_KEY" \
   "https://leadchangegroup.com/api/compliance/v1/minimum-wage?jurisdiction=CA,IL-chicago&as_of=2027-01-01"
 ```
 
-Both OpenAPI files are checked against the live API by [`scripts/check_openapi.py`](scripts/check_openapi.py)
+To generate a client or import either API into Postman or Insomnia, use the `openapi.json` URLs above: every operation
+has a recorded example answer and a curl sample.
+[`/.well-known/api-catalog`](https://leadchangegroup.com/.well-known/api-catalog) lists both APIs (RFC 9727).
+[`scripts/check_openapi.py`](scripts/check_openapi.py) checks the copies here against those documents and the live API
 (every path, its status code and, for the open paths, the body against the schema).
 
 ## Sources
@@ -152,7 +156,7 @@ Maryland FAMLI, New York DFS), OPM for federal holidays and the Federal Reserve 
 ## Updates
 
 A GitHub Action runs `scripts/download.py` every Monday and commits only when a file changed, with the
-counts on this page. Values change when an
+counts on this page and the OpenAPI copies. Values change when an
 agency publishes a new rate; the busiest weeks are around Jan. 1 and July 1.
 
 ## FAQ

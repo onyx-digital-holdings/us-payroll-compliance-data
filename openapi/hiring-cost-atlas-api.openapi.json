@@ -3,25 +3,22 @@
   "info": {
     "title": "LeadChange Hiring Cost Atlas API",
     "version": "v1",
-    "summary": "Keyless, read-only US employer cost data: 2027 payroll tax values, the payroll calendar, employer cost by state and official rule changes.",
-    "description": "Open data from the LeadChange Group Hiring Cost Atlas, CC BY 4.0. No key, no sign-up; answers are cached at the edge and allow any origin (CORS). Every value carries its official source URL, the publisher and the day it was last checked. Credit: \"Data: LeadChange Group\" with a link to https://leadchangegroup.com/research/hiring-cost-atlas/.\n\nFor filters by date (`as_of`), every dataset with ETags, tipped wages, city minimum wages and signed webhooks, see the keyed Compliance Data API: https://leadchangegroup.com/data/api/ (free sandbox key).",
-    "termsOfService": "https://leadchangegroup.com/research/hiring-cost-atlas/",
+    "summary": "US employer cost by state, 2027 payroll tax values, the payroll calendar and official rule changes.",
+    "description": "Read-only: every operation is a GET (HEAD works too), safe and idempotent, so any request can be repeated. Answers are never paged: each one holds every row that matches, and there is no cursor or limit to follow. No key and no sign-up; any origin may call it (CORS). Values carry their official source, its publisher and the day they were last checked.\n\nCredit the data as each answer’s `license.attribution` says (CC BY 4.0).\n\nLimits: 120 uncached requests per IP address every 10 minutes; a 429 carries `Retry-After` and `RateLimit`.\n\nErrors: `{\"ok\": false, \"error\": \"…\"}`. Send `Accept: application/problem+json` to get the same fields as RFC 9457 problem details.\n\nFor values on a given date, filters, city minimum wages, tipped wages and webhooks, see the keyed Compliance Data API: https://leadchangegroup.com/data/api/.",
+    "termsOfService": "https://leadchangegroup.com/terms/",
     "contact": {
       "name": "LeadChange Group",
-      "url": "https://leadchangegroup.com/research/hiring-cost-atlas/",
+      "url": "https://leadchangegroup.com/research/hiring-cost-atlas/#atlas-dataset",
       "email": "hello@leadchangegroup.com"
     },
     "license": {
       "name": "CC BY 4.0",
       "identifier": "CC-BY-4.0"
-    },
-    "x-logo": {
-      "url": "https://leadchangegroup.com/apple-touch-icon.png"
     }
   },
   "externalDocs": {
-    "description": "Hiring Cost Atlas: methodology, files and API",
-    "url": "https://leadchangegroup.com/research/hiring-cost-atlas/"
+    "description": "Hiring Cost Atlas: files, API and methodology",
+    "url": "https://leadchangegroup.com/research/hiring-cost-atlas/#atlas-dataset"
   },
   "servers": [
     {
@@ -32,7 +29,7 @@
   "tags": [
     {
       "name": "Atlas",
-      "description": "Keyless open data, CC BY 4.0."
+      "description": "Open data, CC BY 4.0, no key."
     }
   ],
   "paths": {
@@ -43,19 +40,163 @@
           "Atlas"
         ],
         "summary": "Employer cost by state",
-        "description": "The yearly cost of one employee for a new employer in each state and D.C. (a $50,000 salary and $18 an hour), with the overhead share and links to each state's parameters.",
+        "description": "The yearly cost of one employee for a new employer in each state and D.C. (a $50,000 salary, and $18 an hour), with links to each state’s parameters.",
         "responses": {
           "200": {
-            "description": "The 50 states and D.C., ranked.",
+            "description": "The 50 states and D.C.",
+            "headers": {
+              "RateLimit-Policy": {
+                "description": "The limit per IP address (IETF draft). Only answers the edge cache does not hold count against it.",
+                "schema": {
+                  "type": "string"
+                },
+                "example": "\"address\";q=120;w=600"
+              }
+            },
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/StatesIndex"
+                  "$ref": "#/components/schemas/States"
+                },
+                "examples": {
+                  "recorded": {
+                    "summary": "Recorded Dec 23, 2026; the first 2 of 51 states",
+                    "value": {
+                      "license": {
+                        "name": "CC BY 4.0",
+                        "url": "https://creativecommons.org/licenses/by/4.0/",
+                        "attribution": "LeadChange Group, Hiring Cost Atlas, https://leadchangegroup.com/research/hiring-cost-atlas/"
+                      },
+                      "as_of": "2026-12-15",
+                      "scenario": "A new employer with 10 employees in a general industry, a $50,000 salary or $18 an hour for 40 hours a week, single health coverage at the state average and required paid sick leave. The $18 column is below the minimum wage in a few places and is shown for comparison.",
+                      "states": [
+                        {
+                          "code": "NJ",
+                          "state_fips": "34",
+                          "name": "New Jersey",
+                          "rank": 2,
+                          "salary_50000": {
+                            "total": 63945,
+                            "overhead_pct": 27.9
+                          },
+                          "hourly_18": {
+                            "total": 49910,
+                            "overhead_pct": 33.3
+                          },
+                          "page": "https://leadchangegroup.com/tools/employee-cost-calculator/new-jersey/",
+                          "params": "https://leadchangegroup.com/api/hiring-cost-atlas/v1/states/new-jersey/"
+                        },
+                        {
+                          "code": "NV",
+                          "state_fips": "32",
+                          "name": "Nevada",
+                          "rank": 22,
+                          "salary_50000": {
+                            "total": 62173,
+                            "overhead_pct": 24.3
+                          },
+                          "hourly_18": {
+                            "total": 48376,
+                            "overhead_pct": 29.2
+                          },
+                          "page": "https://leadchangegroup.com/tools/employee-cost-calculator/nevada/",
+                          "params": "https://leadchangegroup.com/api/hiring-cost-atlas/v1/states/nevada/"
+                        }
+                      ],
+                      "edition": {
+                        "id": "v2027.0.9",
+                        "rules_year": 2027,
+                        "checked": "2026-12-16",
+                        "stamp": "2027 rules · checked Dec 16, 2026 · v2027.0.9",
+                        "began": "2026-12-15",
+                        "previous": "v2027.0.8",
+                        "changes": "https://leadchangegroup.com/api/hiring-cost-atlas/v1/changes/"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "The data is not published right now.",
+            "headers": {
+              "RateLimit-Policy": {
+                "description": "The limit per IP address (IETF draft). Only answers the edge cache does not hold count against it.",
+                "schema": {
+                  "type": "string"
+                },
+                "example": "\"address\";q=120;w=600"
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "ok": false,
+                  "error": "Not found."
+                }
+              },
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Too many uncached requests from one IP address.",
+            "headers": {
+              "RateLimit-Policy": {
+                "description": "The limit per IP address (IETF draft). Only answers the edge cache does not hold count against it.",
+                "schema": {
+                  "type": "string"
+                },
+                "example": "\"address\";q=120;w=600"
+              },
+              "Retry-After": {
+                "description": "Seconds to wait before the next request.",
+                "schema": {
+                  "type": "integer"
+                }
+              },
+              "RateLimit": {
+                "description": "What is left (IETF draft): `a` requests for the next `w` seconds.",
+                "schema": {
+                  "type": "string"
+                },
+                "example": "\"address\";a=0;w=5"
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "ok": false,
+                  "error": "Too many requests. Please try again in a few minutes."
+                }
+              },
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
                 }
               }
             }
           }
-        }
+        },
+        "x-safe": true,
+        "x-idempotent": true,
+        "x-codeSamples": [
+          {
+            "lang": "Shell",
+            "label": "curl",
+            "source": "curl \"https://leadchangegroup.com/api/hiring-cost-atlas/v1/states/\""
+          }
+        ]
       }
     },
     "/states/{slug}/": {
@@ -64,14 +205,14 @@
         "tags": [
           "Atlas"
         ],
-        "summary": "One state's cost parameters",
-        "description": "Every parameter the Atlas uses for one state (unemployment insurance, paid leave, workers' compensation, health premiums, overtime, cities), for the current and next year, with the federal values and their sources.",
+        "summary": "One state’s cost parameters",
+        "description": "The parameters the Atlas uses for one state (unemployment insurance, paid leave, workers’ compensation, health premiums, overtime, cities), with the federal values and every source.",
         "parameters": [
           {
             "name": "slug",
             "in": "path",
             "required": true,
-            "description": "Lowercase state name with hyphens: `california`, `new-york`, `district-of-columbia`.",
+            "description": "The state’s name in lowercase with hyphens: `california`, `new-york`, `district-of-columbia`.",
             "schema": {
               "type": "string",
               "pattern": "^[a-z]+(-[a-z]+)*$"
@@ -81,26 +222,249 @@
         ],
         "responses": {
           "200": {
-            "description": "The state's parameters.",
+            "description": "The state’s parameters.",
+            "headers": {
+              "RateLimit-Policy": {
+                "description": "The limit per IP address (IETF draft). Only answers the edge cache does not hold count against it.",
+                "schema": {
+                  "type": "string"
+                },
+                "example": "\"address\";q=120;w=600"
+              }
+            },
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/StateDetail"
+                  "$ref": "#/components/schemas/State"
+                },
+                "examples": {
+                  "recorded": {
+                    "summary": "Recorded Dec 23, 2026",
+                    "value": {
+                      "license": {
+                        "name": "CC BY 4.0",
+                        "url": "https://creativecommons.org/licenses/by/4.0/",
+                        "attribution": "LeadChange Group, Hiring Cost Atlas, https://leadchangegroup.com/research/hiring-cost-atlas/"
+                      },
+                      "params": {
+                        "federal": {
+                          "2026": {
+                            "ss_rate": 6.2,
+                            "ss_base": 184500,
+                            "medicare_rate": 1.45,
+                            "futa_rate": 6,
+                            "futa_credit": 5.4,
+                            "futa_base": 7000,
+                            "src": {
+                              "ss": "s1",
+                              "medicare": "s1",
+                              "futa": "s2"
+                            }
+                          },
+                          "2027": {
+                            "ss_rate": 6.2,
+                            "ss_base": 192300,
+                            "medicare_rate": 1.45,
+                            "futa_rate": 6,
+                            "futa_credit": 5.4,
+                            "futa_base": 7000,
+                            "src": {
+                              "ss": "s3",
+                              "medicare": "s1",
+                              "futa": "s2"
+                            }
+                          }
+                        },
+                        "federal_min_wage": {
+                          "rate": 7.25,
+                          "src": "s171"
+                        },
+                        "federal_overtime": {
+                          "weekly": 40,
+                          "src": "s172"
+                        },
+                        "states": [
+                          {
+                            "code": "TX",
+                            "slug": "texas",
+                            "name": "Texas",
+                            "years": {
+                              "2026": {
+                                "ui": {
+                                  "base": 9000,
+                                  "rate": 2.7,
+                                  "basis": "agency",
+                                  "src": "s153",
+                                  "surcharges": []
+                                },
+                                "programs": [],
+                                "local": [],
+                                "carried": []
+                              },
+                              "2027": {
+                                "ui": {
+                                  "base": 9000,
+                                  "rate": 2.7,
+                                  "basis": "agency",
+                                  "src": "s153",
+                                  "surcharges": []
+                                },
+                                "programs": [],
+                                "local": [],
+                                "carried": [
+                                  "state_ui"
+                                ]
+                              }
+                            },
+                            "wc": {
+                              "rate": 0.78,
+                              "src": "s18"
+                            },
+                            "health": {
+                              "single": 6905,
+                              "family": 17140,
+                              "src": "s6"
+                            },
+                            "cities": []
+                          }
+                        ],
+                        "sources": {
+                          "s1": {
+                            "agency": "Social Security Administration",
+                            "url": "https://www.ssa.gov/oact/cola/cbb.html",
+                            "as_of": "2026-01-01"
+                          },
+                          "s2": {
+                            "agency": "Internal Revenue Service",
+                            "url": "https://www.irs.gov/taxtopics/tc759",
+                            "as_of": "2026-01-01"
+                          },
+                          "s3": {
+                            "agency": "Social Security Administration",
+                            "url": "https://www.ssa.gov/oact/cola/cbb.html",
+                            "as_of": "2027-01-01"
+                          },
+                          "s6": {
+                            "agency": "Agency for Healthcare Research and Quality (MEPS-IC)",
+                            "url": "https://meps.ahrq.gov/mepsweb/data_stats/summ_tables/insr/state/series_2/2025/ic25_iia_f.pdf",
+                            "as_of": "2025-01-01"
+                          },
+                          "s18": {
+                            "agency": "Oregon Department of Consumer and Business Services",
+                            "url": "https://www.oregon.gov/DCBS/DCBSPubs/reports/general/prem-rpt/24-2083.pdf",
+                            "as_of": "2023-07-01"
+                          },
+                          "s153": {
+                            "agency": "Texas Workforce Commission",
+                            "url": "https://www.twc.texas.gov/programs/unemployment-tax/tax-rates",
+                            "as_of": "2026-01-01"
+                          },
+                          "s171": {
+                            "agency": "U.S. Department of Labor, Wage and Hour Division",
+                            "url": "https://www.dol.gov/agencies/whd/minimum-wage",
+                            "as_of": "2009-07-24"
+                          },
+                          "s172": {
+                            "agency": "U.S. Department of Labor, Wage and Hour Division",
+                            "url": "https://www.dol.gov/agencies/whd/overtime",
+                            "as_of": "2026-10-31"
+                          }
+                        }
+                      },
+                      "edition": {
+                        "id": "v2027.0.9",
+                        "rules_year": 2027,
+                        "checked": "2026-12-16",
+                        "stamp": "2027 rules · checked Dec 16, 2026 · v2027.0.9",
+                        "began": "2026-12-15",
+                        "previous": "v2027.0.8",
+                        "changes": "https://leadchangegroup.com/api/hiring-cost-atlas/v1/changes/"
+                      }
+                    }
+                  }
                 }
               }
             }
           },
           "404": {
             "description": "Unknown code or slug.",
+            "headers": {
+              "RateLimit-Policy": {
+                "description": "The limit per IP address (IETF draft). Only answers the edge cache does not hold count against it.",
+                "schema": {
+                  "type": "string"
+                },
+                "example": "\"address\";q=120;w=600"
+              }
+            },
             "content": {
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "ok": false,
+                  "error": "Not found."
+                }
+              },
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Too many uncached requests from one IP address.",
+            "headers": {
+              "RateLimit-Policy": {
+                "description": "The limit per IP address (IETF draft). Only answers the edge cache does not hold count against it.",
+                "schema": {
+                  "type": "string"
+                },
+                "example": "\"address\";q=120;w=600"
+              },
+              "Retry-After": {
+                "description": "Seconds to wait before the next request.",
+                "schema": {
+                  "type": "integer"
+                }
+              },
+              "RateLimit": {
+                "description": "What is left (IETF draft): `a` requests for the next `w` seconds.",
+                "schema": {
+                  "type": "string"
+                },
+                "example": "\"address\";a=0;w=5"
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "ok": false,
+                  "error": "Too many requests. Please try again in a few minutes."
+                }
+              },
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
                 }
               }
             }
           }
-        }
+        },
+        "x-safe": true,
+        "x-idempotent": true,
+        "x-codeSamples": [
+          {
+            "lang": "Shell",
+            "label": "curl",
+            "source": "curl \"https://leadchangegroup.com/api/hiring-cost-atlas/v1/states/texas/\""
+          }
+        ]
       }
     },
     "/payroll-tax-2027/": {
@@ -110,19 +474,241 @@
           "Atlas"
         ],
         "summary": "2027 payroll tax tracker",
-        "description": "Federal and state payroll values for 2026 and 2027 (Social Security wage base, unemployment insurance wage bases and new-employer rates, employer and employee paid-leave contributions), with each value's status: announced, set by law or pending.",
+        "description": "Federal and state payroll values of 2026 and 2027 (Social Security wage base, unemployment insurance wage bases and new-employer rates, employer and employee paid-leave contributions), each with its status.",
         "responses": {
           "200": {
-            "description": "Every tracked row.",
+            "description": "Every tracked value.",
+            "headers": {
+              "RateLimit-Policy": {
+                "description": "The limit per IP address (IETF draft). Only answers the edge cache does not hold count against it.",
+                "schema": {
+                  "type": "string"
+                },
+                "example": "\"address\";q=120;w=600"
+              }
+            },
             "content": {
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/Tracker"
+                },
+                "examples": {
+                  "recorded": {
+                    "summary": "Recorded Dec 23, 2026; the first 2 of 129 rows",
+                    "value": {
+                      "license": {
+                        "name": "CC BY 4.0",
+                        "url": "https://creativecommons.org/licenses/by/4.0/",
+                        "attribution": "LeadChange Group, Employer Payroll Tax Tracker (Hiring Cost Atlas), https://leadchangegroup.com/research/2027-payroll-tax-changes/"
+                      },
+                      "as_of": "2026-12-15",
+                      "years": {
+                        "now": 2026,
+                        "next": 2027
+                      },
+                      "counts": {
+                        "announced": 24,
+                        "law": 16,
+                        "pending": 11
+                      },
+                      "columns": [
+                        {
+                          "name": "jurisdiction",
+                          "description": "State, the District of Columbia, or United States for federal values."
+                        },
+                        {
+                          "name": "code",
+                          "description": "Two-letter postal code (US for federal values)."
+                        },
+                        {
+                          "name": "group",
+                          "description": "ui (unemployment insurance), leave (employer paid leave share), employee (employee-paid) or federal."
+                        },
+                        {
+                          "name": "item",
+                          "description": "What the value is, as the agency names it."
+                        },
+                        {
+                          "name": "unit",
+                          "description": "usd (dollars) or percent (of wages)."
+                        },
+                        {
+                          "name": "value_now",
+                          "description": "The 2026 value."
+                        },
+                        {
+                          "name": "value_next",
+                          "description": "The 2027 value; empty while not announced."
+                        },
+                        {
+                          "name": "status",
+                          "description": "announced, set in law, not announced yet, or potential (FUTA credit reduction)."
+                        },
+                        {
+                          "name": "announced_at",
+                          "description": "The day the agency published the value, where its notice is dated."
+                        },
+                        {
+                          "name": "effective",
+                          "description": "The day the value applies from."
+                        },
+                        {
+                          "name": "source_url",
+                          "description": "The official page of the value shown (the next year’s where announced)."
+                        },
+                        {
+                          "name": "publisher",
+                          "description": "The agency or official publisher of that page."
+                        },
+                        {
+                          "name": "verified_at",
+                          "description": "The day we checked the value against that page."
+                        },
+                        {
+                          "name": "source_url_now",
+                          "description": "The official page of the 2026 value."
+                        },
+                        {
+                          "name": "state_fips",
+                          "description": "Two-digit FIPS state code, as text (00 for federal values)."
+                        },
+                        {
+                          "name": "status_2027",
+                          "description": "announced, set_by_law or not_announced: the status in the open dataset's words; empty for a value of 2026 wages."
+                        }
+                      ],
+                      "rows": [
+                        {
+                          "jurisdiction": "United States",
+                          "code": "US",
+                          "group": "federal",
+                          "item": "Social Security wage base",
+                          "unit": "usd",
+                          "value_now": 184500,
+                          "value_next": 192300,
+                          "status": "announced",
+                          "announced_at": null,
+                          "effective": "2027-01-01",
+                          "source_url": "https://www.ssa.gov/oact/cola/cbb.html",
+                          "publisher": "Social Security Administration",
+                          "verified_at": "2026-10-23",
+                          "source_url_now": "https://www.ssa.gov/oact/cola/cbb.html",
+                          "state_fips": "00",
+                          "status_2027": "announced"
+                        },
+                        {
+                          "jurisdiction": "United States",
+                          "code": "US",
+                          "group": "federal",
+                          "item": "Social Security tax rate (employer)",
+                          "unit": "percent",
+                          "value_now": 6.2,
+                          "value_next": 6.2,
+                          "status": "set in law",
+                          "announced_at": null,
+                          "effective": "2027-01-01",
+                          "source_url": "https://www.govinfo.gov/content/pkg/USCODE-2024-title26/html/USCODE-2024-title26-subtitleC-chap21-subchapB-sec3111.htm",
+                          "publisher": "U.S. Government Publishing Office (U.S. Code)",
+                          "verified_at": "2026-11-25",
+                          "source_url_now": "https://www.irs.gov/publications/p15",
+                          "state_fips": "00",
+                          "status_2027": "set_by_law"
+                        }
+                      ],
+                      "edition": {
+                        "id": "v2027.0.9",
+                        "rules_year": 2027,
+                        "checked": "2026-12-16",
+                        "stamp": "2027 rules · checked Dec 16, 2026 · v2027.0.9",
+                        "began": "2026-12-15",
+                        "previous": "v2027.0.8",
+                        "changes": "https://leadchangegroup.com/api/hiring-cost-atlas/v1/changes/"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "The data is not published right now.",
+            "headers": {
+              "RateLimit-Policy": {
+                "description": "The limit per IP address (IETF draft). Only answers the edge cache does not hold count against it.",
+                "schema": {
+                  "type": "string"
+                },
+                "example": "\"address\";q=120;w=600"
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "ok": false,
+                  "error": "Not found."
+                }
+              },
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Too many uncached requests from one IP address.",
+            "headers": {
+              "RateLimit-Policy": {
+                "description": "The limit per IP address (IETF draft). Only answers the edge cache does not hold count against it.",
+                "schema": {
+                  "type": "string"
+                },
+                "example": "\"address\";q=120;w=600"
+              },
+              "Retry-After": {
+                "description": "Seconds to wait before the next request.",
+                "schema": {
+                  "type": "integer"
+                }
+              },
+              "RateLimit": {
+                "description": "What is left (IETF draft): `a` requests for the next `w` seconds.",
+                "schema": {
+                  "type": "string"
+                },
+                "example": "\"address\";a=0;w=5"
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "ok": false,
+                  "error": "Too many requests. Please try again in a few minutes."
+                }
+              },
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
                 }
               }
             }
           }
-        }
+        },
+        "x-safe": true,
+        "x-idempotent": true,
+        "x-codeSamples": [
+          {
+            "lang": "Shell",
+            "label": "curl",
+            "source": "curl \"https://leadchangegroup.com/api/hiring-cost-atlas/v1/payroll-tax-2027/\""
+          }
+        ]
       }
     },
     "/payroll-tax-2027/{code}/": {
@@ -131,13 +717,14 @@
         "tags": [
           "Atlas"
         ],
-        "summary": "2027 payroll tax values for one state",
+        "summary": "2027 payroll tax values of one state",
+        "description": "Federal and state payroll values of 2026 and 2027 (Social Security wage base, unemployment insurance wage bases and new-employer rates, employer and employee paid-leave contributions), each with its status. One state’s rows, or the federal ones.",
         "parameters": [
           {
             "name": "code",
             "in": "path",
             "required": true,
-            "description": "Two-letter postal code, case-insensitive (`ca`), or `us` for the federal values.",
+            "description": "A postal code in either case, or `us` for the federal values.",
             "schema": {
               "type": "string",
               "pattern": "^[A-Za-z]{2}$"
@@ -147,26 +734,238 @@
         ],
         "responses": {
           "200": {
-            "description": "The state's rows.",
+            "description": "The state’s rows.",
+            "headers": {
+              "RateLimit-Policy": {
+                "description": "The limit per IP address (IETF draft). Only answers the edge cache does not hold count against it.",
+                "schema": {
+                  "type": "string"
+                },
+                "example": "\"address\";q=120;w=600"
+              }
+            },
             "content": {
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/Tracker"
+                },
+                "examples": {
+                  "recorded": {
+                    "summary": "Recorded Dec 23, 2026; the first 2 of 5 rows",
+                    "value": {
+                      "license": {
+                        "name": "CC BY 4.0",
+                        "url": "https://creativecommons.org/licenses/by/4.0/",
+                        "attribution": "LeadChange Group, Employer Payroll Tax Tracker (Hiring Cost Atlas), https://leadchangegroup.com/research/2027-payroll-tax-changes/"
+                      },
+                      "as_of": "2026-12-15",
+                      "years": {
+                        "now": 2026,
+                        "next": 2027
+                      },
+                      "counts": {
+                        "announced": 24,
+                        "law": 16,
+                        "pending": 11
+                      },
+                      "columns": [
+                        {
+                          "name": "jurisdiction",
+                          "description": "State, the District of Columbia, or United States for federal values."
+                        },
+                        {
+                          "name": "code",
+                          "description": "Two-letter postal code (US for federal values)."
+                        },
+                        {
+                          "name": "group",
+                          "description": "ui (unemployment insurance), leave (employer paid leave share), employee (employee-paid) or federal."
+                        },
+                        {
+                          "name": "item",
+                          "description": "What the value is, as the agency names it."
+                        },
+                        {
+                          "name": "unit",
+                          "description": "usd (dollars) or percent (of wages)."
+                        },
+                        {
+                          "name": "value_now",
+                          "description": "The 2026 value."
+                        },
+                        {
+                          "name": "value_next",
+                          "description": "The 2027 value; empty while not announced."
+                        },
+                        {
+                          "name": "status",
+                          "description": "announced, set in law, not announced yet, or potential (FUTA credit reduction)."
+                        },
+                        {
+                          "name": "announced_at",
+                          "description": "The day the agency published the value, where its notice is dated."
+                        },
+                        {
+                          "name": "effective",
+                          "description": "The day the value applies from."
+                        },
+                        {
+                          "name": "source_url",
+                          "description": "The official page of the value shown (the next year’s where announced)."
+                        },
+                        {
+                          "name": "publisher",
+                          "description": "The agency or official publisher of that page."
+                        },
+                        {
+                          "name": "verified_at",
+                          "description": "The day we checked the value against that page."
+                        },
+                        {
+                          "name": "source_url_now",
+                          "description": "The official page of the 2026 value."
+                        },
+                        {
+                          "name": "state_fips",
+                          "description": "Two-digit FIPS state code, as text (00 for federal values)."
+                        },
+                        {
+                          "name": "status_2027",
+                          "description": "announced, set_by_law or not_announced: the status in the open dataset's words; empty for a value of 2026 wages."
+                        }
+                      ],
+                      "rows": [
+                        {
+                          "jurisdiction": "California",
+                          "code": "CA",
+                          "group": "federal",
+                          "item": "FUTA credit reduction on 2026 wages",
+                          "unit": "percent",
+                          "value_now": 1.5,
+                          "value_next": null,
+                          "status": "announced",
+                          "announced_at": null,
+                          "effective": "2026-11-10",
+                          "source_url": "https://oui.doleta.gov/unemploy/docs/final_credit_states_2026.xlsx",
+                          "publisher": "U.S. Department of Labor, Employment and Training Administration",
+                          "verified_at": "2026-11-21",
+                          "source_url_now": "https://oui.doleta.gov/unemploy/docs/final_credit_states_2026.xlsx",
+                          "state_fips": "06",
+                          "status_2027": null
+                        },
+                        {
+                          "jurisdiction": "California",
+                          "code": "CA",
+                          "group": "ui",
+                          "item": "Unemployment insurance wage base",
+                          "unit": "usd",
+                          "value_now": 7000,
+                          "value_next": 7000,
+                          "status": "announced",
+                          "announced_at": null,
+                          "effective": "2027-01-01",
+                          "source_url": "https://edd.ca.gov/en/payroll_taxes/rates_and_withholding/",
+                          "publisher": "California Employment Development Department",
+                          "verified_at": "2026-11-11",
+                          "source_url_now": "https://oui.doleta.gov/unemploy/content/sigpros/2020-2029/January2026.pdf",
+                          "state_fips": "06",
+                          "status_2027": "announced"
+                        }
+                      ],
+                      "edition": {
+                        "id": "v2027.0.9",
+                        "rules_year": 2027,
+                        "checked": "2026-12-16",
+                        "stamp": "2027 rules · checked Dec 16, 2026 · v2027.0.9",
+                        "began": "2026-12-15",
+                        "previous": "v2027.0.8",
+                        "changes": "https://leadchangegroup.com/api/hiring-cost-atlas/v1/changes/"
+                      }
+                    }
+                  }
                 }
               }
             }
           },
           "404": {
             "description": "Unknown code or slug.",
+            "headers": {
+              "RateLimit-Policy": {
+                "description": "The limit per IP address (IETF draft). Only answers the edge cache does not hold count against it.",
+                "schema": {
+                  "type": "string"
+                },
+                "example": "\"address\";q=120;w=600"
+              }
+            },
             "content": {
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "ok": false,
+                  "error": "Not found."
+                }
+              },
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Too many uncached requests from one IP address.",
+            "headers": {
+              "RateLimit-Policy": {
+                "description": "The limit per IP address (IETF draft). Only answers the edge cache does not hold count against it.",
+                "schema": {
+                  "type": "string"
+                },
+                "example": "\"address\";q=120;w=600"
+              },
+              "Retry-After": {
+                "description": "Seconds to wait before the next request.",
+                "schema": {
+                  "type": "integer"
+                }
+              },
+              "RateLimit": {
+                "description": "What is left (IETF draft): `a` requests for the next `w` seconds.",
+                "schema": {
+                  "type": "string"
+                },
+                "example": "\"address\";a=0;w=5"
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "ok": false,
+                  "error": "Too many requests. Please try again in a few minutes."
+                }
+              },
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
                 }
               }
             }
           }
-        }
+        },
+        "x-safe": true,
+        "x-idempotent": true,
+        "x-codeSamples": [
+          {
+            "lang": "Shell",
+            "label": "curl",
+            "source": "curl \"https://leadchangegroup.com/api/hiring-cost-atlas/v1/payroll-tax-2027/ca/\""
+          }
+        ]
       }
     },
     "/payroll-calendar-2027/": {
@@ -176,19 +975,252 @@
           "Atlas"
         ],
         "summary": "2027 payroll calendar",
-        "description": "Federal holidays (OPM), the days the Federal Reserve Banks close, IRS employment tax deadlines and the state holidays of the states whose official list is published, each with its official source.",
+        "description": "Federal holidays (OPM), the days the Federal Reserve Banks close, IRS employment tax deadlines and the holidays of the states whose official list is published.",
         "responses": {
           "200": {
-            "description": "Every calendar row.",
+            "description": "Every date.",
+            "headers": {
+              "RateLimit-Policy": {
+                "description": "The limit per IP address (IETF draft). Only answers the edge cache does not hold count against it.",
+                "schema": {
+                  "type": "string"
+                },
+                "example": "\"address\";q=120;w=600"
+              }
+            },
             "content": {
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/Calendar"
+                },
+                "examples": {
+                  "recorded": {
+                    "summary": "Recorded Dec 23, 2026; the first 2 of 254 rows",
+                    "value": {
+                      "license": {
+                        "name": "CC BY 4.0",
+                        "url": "https://creativecommons.org/licenses/by/4.0/",
+                        "attribution": "LeadChange Group, Payroll Calendar (Hiring Cost Atlas), https://leadchangegroup.com/research/2027-payroll-calendar/"
+                      },
+                      "year": 2027,
+                      "as_of": "2026-12-01",
+                      "states_with_list": [
+                        "AL",
+                        "CT",
+                        "DE",
+                        "GA",
+                        "HI",
+                        "IL",
+                        "IN",
+                        "KS",
+                        "KY",
+                        "ME",
+                        "MO",
+                        "NY",
+                        "NC",
+                        "OK",
+                        "PA",
+                        "RI",
+                        "VA"
+                      ],
+                      "states_pending": [
+                        "AK",
+                        "AZ",
+                        "AR",
+                        "CA",
+                        "CO",
+                        "DC",
+                        "FL",
+                        "ID",
+                        "IA",
+                        "LA",
+                        "MD",
+                        "MA",
+                        "MI",
+                        "MN",
+                        "MS",
+                        "MT",
+                        "NE",
+                        "NV",
+                        "NH",
+                        "NJ",
+                        "NM",
+                        "ND",
+                        "OH",
+                        "OR",
+                        "SC",
+                        "SD",
+                        "TN",
+                        "TX",
+                        "UT",
+                        "VT",
+                        "WA",
+                        "WV",
+                        "WI",
+                        "WY"
+                      ],
+                      "columns": [
+                        {
+                          "name": "list",
+                          "description": "federal_holiday (OPM), federal_reserve (days the Federal Reserve Banks close), irs_deadline or state_holiday"
+                        },
+                        {
+                          "name": "jurisdiction",
+                          "description": "US for the federal lists, the state’s postal code for a state list"
+                        },
+                        {
+                          "name": "date",
+                          "description": "The day (ISO 8601): the observed day for a holiday, the due date for a deadline"
+                        },
+                        {
+                          "name": "weekday",
+                          "description": "The day of the week of date"
+                        },
+                        {
+                          "name": "name",
+                          "description": "The holiday or filing, as the source names it"
+                        },
+                        {
+                          "name": "detail",
+                          "description": "What the source adds: the holiday’s own date, the period a filing covers, a note"
+                        },
+                        {
+                          "name": "source_url",
+                          "description": "The official page the row comes from"
+                        },
+                        {
+                          "name": "publisher",
+                          "description": "The agency that publishes it"
+                        },
+                        {
+                          "name": "verified_at",
+                          "description": "The day we checked the row against the source (ISO 8601)"
+                        },
+                        {
+                          "name": "quote",
+                          "description": "The source’s own words for the row"
+                        }
+                      ],
+                      "rows": [
+                        {
+                          "list": "federal_holiday",
+                          "jurisdiction": "US",
+                          "date": "2027-01-01",
+                          "weekday": "Friday",
+                          "name": "New Year’s Day",
+                          "detail": "",
+                          "source_url": "https://www.opm.gov/policy-data-oversight/pay-leave/federal-holidays/",
+                          "publisher": "U.S. Office of Personnel Management",
+                          "verified_at": "2026-12-01",
+                          "quote": "Friday, January 01 New Year’s Day"
+                        },
+                        {
+                          "list": "federal_reserve",
+                          "jurisdiction": "US",
+                          "date": "2027-01-01",
+                          "weekday": "Friday",
+                          "name": "New Year’s Day",
+                          "detail": "Closed",
+                          "source_url": "https://www.frbservices.org/about/holiday-schedules",
+                          "publisher": "Federal Reserve Financial Services",
+                          "verified_at": "2026-12-01",
+                          "quote": "New Year’s Day January 1 January 1"
+                        }
+                      ],
+                      "edition": {
+                        "id": "v2027.0.9",
+                        "rules_year": 2027,
+                        "checked": "2026-12-16",
+                        "stamp": "2027 rules · checked Dec 16, 2026 · v2027.0.9",
+                        "began": "2026-12-15",
+                        "previous": "v2027.0.8",
+                        "changes": "https://leadchangegroup.com/api/hiring-cost-atlas/v1/changes/"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "The data is not published right now.",
+            "headers": {
+              "RateLimit-Policy": {
+                "description": "The limit per IP address (IETF draft). Only answers the edge cache does not hold count against it.",
+                "schema": {
+                  "type": "string"
+                },
+                "example": "\"address\";q=120;w=600"
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "ok": false,
+                  "error": "Not found."
+                }
+              },
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Too many uncached requests from one IP address.",
+            "headers": {
+              "RateLimit-Policy": {
+                "description": "The limit per IP address (IETF draft). Only answers the edge cache does not hold count against it.",
+                "schema": {
+                  "type": "string"
+                },
+                "example": "\"address\";q=120;w=600"
+              },
+              "Retry-After": {
+                "description": "Seconds to wait before the next request.",
+                "schema": {
+                  "type": "integer"
+                }
+              },
+              "RateLimit": {
+                "description": "What is left (IETF draft): `a` requests for the next `w` seconds.",
+                "schema": {
+                  "type": "string"
+                },
+                "example": "\"address\";a=0;w=5"
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "ok": false,
+                  "error": "Too many requests. Please try again in a few minutes."
+                }
+              },
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
                 }
               }
             }
           }
-        }
+        },
+        "x-safe": true,
+        "x-idempotent": true,
+        "x-codeSamples": [
+          {
+            "lang": "Shell",
+            "label": "curl",
+            "source": "curl \"https://leadchangegroup.com/api/hiring-cost-atlas/v1/payroll-calendar-2027/\""
+          }
+        ]
       }
     },
     "/payroll-calendar-2027/{code}/": {
@@ -197,13 +1229,14 @@
         "tags": [
           "Atlas"
         ],
-        "summary": "2027 payroll calendar for one list",
+        "summary": "2027 payroll calendar of one list",
+        "description": "The federal, Federal Reserve and IRS dates (`us`), or one state’s published holidays.",
         "parameters": [
           {
             "name": "code",
             "in": "path",
             "required": true,
-            "description": "`us` for the federal, Federal Reserve and IRS rows, or a state's postal code (`ny`) for its published holiday list (see `states_with_list`).",
+            "description": "`us`, or the postal code of a state in `states_with_list` (`ny`), in either case.",
             "schema": {
               "type": "string",
               "pattern": "^[A-Za-z]{2}$"
@@ -213,26 +1246,249 @@
         ],
         "responses": {
           "200": {
-            "description": "The list's rows.",
+            "description": "The list’s dates.",
+            "headers": {
+              "RateLimit-Policy": {
+                "description": "The limit per IP address (IETF draft). Only answers the edge cache does not hold count against it.",
+                "schema": {
+                  "type": "string"
+                },
+                "example": "\"address\";q=120;w=600"
+              }
+            },
             "content": {
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/Calendar"
+                },
+                "examples": {
+                  "recorded": {
+                    "summary": "Recorded Dec 23, 2026; the first 2 of 13 rows",
+                    "value": {
+                      "license": {
+                        "name": "CC BY 4.0",
+                        "url": "https://creativecommons.org/licenses/by/4.0/",
+                        "attribution": "LeadChange Group, Payroll Calendar (Hiring Cost Atlas), https://leadchangegroup.com/research/2027-payroll-calendar/"
+                      },
+                      "year": 2027,
+                      "as_of": "2026-12-01",
+                      "states_with_list": [
+                        "AL",
+                        "CT",
+                        "DE",
+                        "GA",
+                        "HI",
+                        "IL",
+                        "IN",
+                        "KS",
+                        "KY",
+                        "ME",
+                        "MO",
+                        "NY",
+                        "NC",
+                        "OK",
+                        "PA",
+                        "RI",
+                        "VA"
+                      ],
+                      "states_pending": [
+                        "AK",
+                        "AZ",
+                        "AR",
+                        "CA",
+                        "CO",
+                        "DC",
+                        "FL",
+                        "ID",
+                        "IA",
+                        "LA",
+                        "MD",
+                        "MA",
+                        "MI",
+                        "MN",
+                        "MS",
+                        "MT",
+                        "NE",
+                        "NV",
+                        "NH",
+                        "NJ",
+                        "NM",
+                        "ND",
+                        "OH",
+                        "OR",
+                        "SC",
+                        "SD",
+                        "TN",
+                        "TX",
+                        "UT",
+                        "VT",
+                        "WA",
+                        "WV",
+                        "WI",
+                        "WY"
+                      ],
+                      "columns": [
+                        {
+                          "name": "list",
+                          "description": "federal_holiday (OPM), federal_reserve (days the Federal Reserve Banks close), irs_deadline or state_holiday"
+                        },
+                        {
+                          "name": "jurisdiction",
+                          "description": "US for the federal lists, the state’s postal code for a state list"
+                        },
+                        {
+                          "name": "date",
+                          "description": "The day (ISO 8601): the observed day for a holiday, the due date for a deadline"
+                        },
+                        {
+                          "name": "weekday",
+                          "description": "The day of the week of date"
+                        },
+                        {
+                          "name": "name",
+                          "description": "The holiday or filing, as the source names it"
+                        },
+                        {
+                          "name": "detail",
+                          "description": "What the source adds: the holiday’s own date, the period a filing covers, a note"
+                        },
+                        {
+                          "name": "source_url",
+                          "description": "The official page the row comes from"
+                        },
+                        {
+                          "name": "publisher",
+                          "description": "The agency that publishes it"
+                        },
+                        {
+                          "name": "verified_at",
+                          "description": "The day we checked the row against the source (ISO 8601)"
+                        },
+                        {
+                          "name": "quote",
+                          "description": "The source’s own words for the row"
+                        }
+                      ],
+                      "rows": [
+                        {
+                          "list": "state_holiday",
+                          "jurisdiction": "NY",
+                          "date": "2027-01-01",
+                          "weekday": "Friday",
+                          "name": "New Year’s Day",
+                          "detail": "",
+                          "source_url": "https://www.cs.ny.gov/attendance_leave/2027_legal_holidays.cfm",
+                          "publisher": "New York State Department of Civil Service",
+                          "verified_at": "2026-12-01",
+                          "quote": "JANUARY 1 Friday New Year’s Day"
+                        },
+                        {
+                          "list": "state_holiday",
+                          "jurisdiction": "NY",
+                          "date": "2027-01-18",
+                          "weekday": "Monday",
+                          "name": "Dr. Martin Luther King, Jr. Day",
+                          "detail": "",
+                          "source_url": "https://www.cs.ny.gov/attendance_leave/2027_legal_holidays.cfm",
+                          "publisher": "New York State Department of Civil Service",
+                          "verified_at": "2026-12-01",
+                          "quote": "18 Monday Dr. Martin Luther King, Jr. Day"
+                        }
+                      ],
+                      "edition": {
+                        "id": "v2027.0.9",
+                        "rules_year": 2027,
+                        "checked": "2026-12-16",
+                        "stamp": "2027 rules · checked Dec 16, 2026 · v2027.0.9",
+                        "began": "2026-12-15",
+                        "previous": "v2027.0.8",
+                        "changes": "https://leadchangegroup.com/api/hiring-cost-atlas/v1/changes/"
+                      }
+                    }
+                  }
                 }
               }
             }
           },
           "404": {
             "description": "Unknown code or slug.",
+            "headers": {
+              "RateLimit-Policy": {
+                "description": "The limit per IP address (IETF draft). Only answers the edge cache does not hold count against it.",
+                "schema": {
+                  "type": "string"
+                },
+                "example": "\"address\";q=120;w=600"
+              }
+            },
             "content": {
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "ok": false,
+                  "error": "Not found."
+                }
+              },
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Too many uncached requests from one IP address.",
+            "headers": {
+              "RateLimit-Policy": {
+                "description": "The limit per IP address (IETF draft). Only answers the edge cache does not hold count against it.",
+                "schema": {
+                  "type": "string"
+                },
+                "example": "\"address\";q=120;w=600"
+              },
+              "Retry-After": {
+                "description": "Seconds to wait before the next request.",
+                "schema": {
+                  "type": "integer"
+                }
+              },
+              "RateLimit": {
+                "description": "What is left (IETF draft): `a` requests for the next `w` seconds.",
+                "schema": {
+                  "type": "string"
+                },
+                "example": "\"address\";a=0;w=5"
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "ok": false,
+                  "error": "Too many requests. Please try again in a few minutes."
+                }
+              },
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
                 }
               }
             }
           }
-        }
+        },
+        "x-safe": true,
+        "x-idempotent": true,
+        "x-codeSamples": [
+          {
+            "lang": "Shell",
+            "label": "curl",
+            "source": "curl \"https://leadchangegroup.com/api/hiring-cost-atlas/v1/payroll-calendar-2027/ny/\""
+          }
+        ]
       }
     },
     "/changes/": {
@@ -242,35 +1498,35 @@
           "Atlas"
         ],
         "summary": "Official employer rule changes",
-        "description": "Each official change to a state or federal employer payroll value or minimum wage on record: the value before and after, the day it takes effect, the day of the notice (or the first day it was on record), the source's own words and whether a later check still found them. Newest first.",
+        "description": "Each official change to a state or federal employer payroll value or minimum wage on record, newest first: the value before and after, the day it takes effect, the day of the notice and the source’s own words.",
         "parameters": [
           {
             "name": "state",
             "in": "query",
             "required": false,
-            "description": "One two-letter postal code; `US` for federal values.",
+            "description": "One postal code; `US` for federal values.",
             "schema": {
               "type": "string",
               "pattern": "^[A-Za-z]{2}$"
             },
-            "example": "CO"
+            "example": "CA"
           },
           {
             "name": "since",
             "in": "query",
             "required": false,
-            "description": "Only the changes dated on or after this day (YYYY-MM-DD).",
+            "description": "Only the changes dated on or after this day.",
             "schema": {
               "type": "string",
               "format": "date"
             },
-            "example": "2026-11-01"
+            "example": "2026-07-01"
           },
           {
             "name": "format",
             "in": "query",
             "required": false,
-            "description": "`json` (default) or `csv`.",
+            "description": "The answer’s format.",
             "schema": {
               "type": "string",
               "enum": [
@@ -283,32 +1539,188 @@
         ],
         "responses": {
           "200": {
-            "description": "The matching changes.",
+            "description": "The changes that match.",
+            "headers": {
+              "RateLimit-Policy": {
+                "description": "The limit per IP address (IETF draft). Only answers the edge cache does not hold count against it.",
+                "schema": {
+                  "type": "string"
+                },
+                "example": "\"address\";q=120;w=600"
+              }
+            },
             "content": {
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/Changes"
+                },
+                "examples": {
+                  "recorded": {
+                    "summary": "Recorded Dec 23, 2026",
+                    "value": {
+                      "title": "Official Employer Rule Changes, Logged",
+                      "about": "Each official change to a state or federal employer payroll value or minimum wage that the Hiring Cost Atlas has on record: the value before and after, the date it takes effect, the date of the notice (or, when the notice carries none, the first day the change was on our record), the source’s own words and whether a later check of the source still found them. A derivation is an Atlas calculation on the source’s figures. detected: recorded (the value was added from the notice), page_change or quote_check (our daily read of the official page flagged it first). Our daily record of a page starts on source_read_since: nothing before that day was detected by a daily read. since=YYYY-MM-DD lists the changes dated on or after that day; state= one postal code (US: federal).",
+                      "license": {
+                        "name": "CC BY 4.0",
+                        "url": "https://creativecommons.org/licenses/by/4.0/",
+                        "attribution": "LeadChange Group, Hiring Cost Atlas, https://leadchangegroup.com/research/hiring-cost-atlas/"
+                      },
+                      "credit": "Source: LeadChange Group, Hiring Cost Atlas, https://leadchangegroup.com/research/hiring-cost-atlas/",
+                      "query": {
+                        "state": "CA",
+                        "since": null
+                      },
+                      "count": 2,
+                      "changes": [
+                        {
+                          "state": "CA",
+                          "parameter": "ca-sdi",
+                          "label": "State Disability Insurance (paid by the employee)",
+                          "unit": "pct",
+                          "old_value": 1.3,
+                          "new_value": 1.4,
+                          "old_derivation": null,
+                          "new_derivation": null,
+                          "effective": "2027-01-01",
+                          "date": "2026-11-11",
+                          "date_basis": "first_seen",
+                          "announced": null,
+                          "first_seen": "2026-11-11",
+                          "detected": "recorded",
+                          "source_read_since": "2026-11-20",
+                          "quote": "The SDI withholding rate for 2027 is 1.4 percent. Effective January 1, 2024, all wages are subject to SDI contributions.",
+                          "source_url": "https://edd.ca.gov/en/payroll_taxes/rates_and_withholding/",
+                          "publisher": "California Employment Development Department",
+                          "verified": true,
+                          "verified_by": "quote_check",
+                          "verified_on": "2026-11-28",
+                          "evidence_hash": "567b35ec84d8a3640e599abcfe443e4b6cfb23c00c3719ef860e6792b0bb8b90"
+                        },
+                        {
+                          "state": "CA",
+                          "parameter": "min-wage",
+                          "label": "State minimum wage",
+                          "unit": "usd_hour",
+                          "old_value": 16.9,
+                          "new_value": 17.4,
+                          "old_derivation": null,
+                          "new_derivation": null,
+                          "effective": "2027-01-01",
+                          "date": "2026-10-23",
+                          "date_basis": "first_seen",
+                          "announced": null,
+                          "first_seen": "2026-10-23",
+                          "detected": "recorded",
+                          "source_read_since": "2026-11-25",
+                          "quote": "Beginning January 1, 2027, California’s statewide minimum wage will increase to $17.40 per hour",
+                          "source_url": "https://www.dir.ca.gov/DIRNews/2026/2026-66.html",
+                          "publisher": "California Department of Industrial Relations",
+                          "verified": true,
+                          "verified_by": "quote_check",
+                          "verified_on": "2026-11-28",
+                          "evidence_hash": null
+                        }
+                      ],
+                      "edition": {
+                        "id": "v2027.0.9",
+                        "rules_year": 2027,
+                        "checked": "2026-12-16",
+                        "stamp": "2027 rules · checked Dec 16, 2026 · v2027.0.9",
+                        "began": "2026-12-15",
+                        "previous": "v2027.0.8",
+                        "changes": "https://leadchangegroup.com/api/hiring-cost-atlas/v1/changes/"
+                      }
+                    }
+                  }
                 }
               },
               "text/csv": {
                 "schema": {
                   "type": "string",
-                  "description": "CSV; the last row is the credit line."
+                  "description": "The last row is the credit."
                 }
               }
             }
           },
           "400": {
             "description": "A malformed parameter (the reason is in `error`).",
+            "headers": {
+              "RateLimit-Policy": {
+                "description": "The limit per IP address (IETF draft). Only answers the edge cache does not hold count against it.",
+                "schema": {
+                  "type": "string"
+                },
+                "example": "\"address\";q=120;w=600"
+              }
+            },
             "content": {
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "ok": false,
+                  "error": "Unknown state: use a two-letter postal code (US for federal values)."
+                }
+              },
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Too many uncached requests from one IP address.",
+            "headers": {
+              "RateLimit-Policy": {
+                "description": "The limit per IP address (IETF draft). Only answers the edge cache does not hold count against it.",
+                "schema": {
+                  "type": "string"
+                },
+                "example": "\"address\";q=120;w=600"
+              },
+              "Retry-After": {
+                "description": "Seconds to wait before the next request.",
+                "schema": {
+                  "type": "integer"
+                }
+              },
+              "RateLimit": {
+                "description": "What is left (IETF draft): `a` requests for the next `w` seconds.",
+                "schema": {
+                  "type": "string"
+                },
+                "example": "\"address\";a=0;w=5"
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "ok": false,
+                  "error": "Too many requests. Please try again in a few minutes."
+                }
+              },
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
                 }
               }
             }
           }
-        }
+        },
+        "x-safe": true,
+        "x-idempotent": true,
+        "x-codeSamples": [
+          {
+            "lang": "Shell",
+            "label": "curl",
+            "source": "curl \"https://leadchangegroup.com/api/hiring-cost-atlas/v1/changes/?state=CA\""
+          }
+        ]
       }
     }
   },
@@ -336,36 +1748,51 @@
       },
       "Edition": {
         "type": "object",
-        "description": "The Atlas edition this answer comes from.",
         "properties": {
           "id": {
-            "type": "string",
-            "examples": [
-              "v2027.0.8"
-            ]
+            "type": "string"
           },
           "rules_year": {
             "type": "integer"
           },
           "checked": {
-            "type": "string",
+            "type": [
+              "string",
+              "null"
+            ],
             "format": "date"
           },
           "stamp": {
             "type": "string"
           },
           "began": {
-            "type": "string",
+            "type": [
+              "string",
+              "null"
+            ],
             "format": "date"
           },
           "previous": {
-            "type": "string"
+            "type": [
+              "string",
+              "null"
+            ]
           },
           "changes": {
             "type": "string",
             "format": "uri"
           }
-        }
+        },
+        "required": [
+          "id",
+          "rules_year",
+          "checked",
+          "stamp",
+          "began",
+          "previous",
+          "changes"
+        ],
+        "description": "The edition of the data the answer was built from."
       },
       "Error": {
         "type": "object",
@@ -379,21 +1806,70 @@
           }
         },
         "required": [
+          "ok",
           "error"
         ]
       },
-      "StatesIndex": {
+      "Problem": {
+        "type": "object",
+        "properties": {
+          "type": {
+            "type": "string",
+            "const": "about:blank"
+          },
+          "title": {
+            "type": "string"
+          },
+          "status": {
+            "type": "integer"
+          },
+          "detail": {
+            "type": "string"
+          },
+          "ok": {
+            "type": "boolean",
+            "const": false
+          },
+          "error": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "type",
+          "title",
+          "status",
+          "detail",
+          "ok",
+          "error"
+        ],
+        "description": "RFC 9457 problem details, sent when `Accept` names `application/problem+json`.",
+        "examples": [
+          {
+            "type": "about:blank",
+            "title": "Not Found",
+            "status": 404,
+            "detail": "Not found.",
+            "ok": false,
+            "error": "Not found."
+          }
+        ]
+      },
+      "States": {
         "type": "object",
         "properties": {
           "license": {
             "$ref": "#/components/schemas/License"
+          },
+          "edition": {
+            "$ref": "#/components/schemas/Edition"
           },
           "as_of": {
             "type": "string",
             "format": "date"
           },
           "scenario": {
-            "type": "string"
+            "type": "string",
+            "description": "What the costs assume."
           },
           "states": {
             "type": "array",
@@ -416,23 +1892,33 @@
                   "type": "object",
                   "properties": {
                     "total": {
-                      "type": "number"
+                      "type": "number",
+                      "description": "U.S. dollars a year."
                     },
                     "overhead_pct": {
                       "type": "number"
                     }
-                  }
+                  },
+                  "required": [
+                    "total",
+                    "overhead_pct"
+                  ]
                 },
                 "hourly_18": {
                   "type": "object",
                   "properties": {
                     "total": {
-                      "type": "number"
+                      "type": "number",
+                      "description": "U.S. dollars a year."
                     },
                     "overhead_pct": {
                       "type": "number"
                     }
-                  }
+                  },
+                  "required": [
+                    "total",
+                    "overhead_pct"
+                  ]
                 },
                 "page": {
                   "type": "string",
@@ -440,31 +1926,76 @@
                 },
                 "params": {
                   "type": "string",
-                  "format": "uri"
+                  "format": "uri",
+                  "description": "This state’s parameters in this API."
                 }
-              }
+              },
+              "required": [
+                "code",
+                "state_fips",
+                "name",
+                "rank",
+                "salary_50000",
+                "hourly_18"
+              ]
             }
-          },
-          "edition": {
-            "$ref": "#/components/schemas/Edition"
           }
-        }
+        },
+        "required": [
+          "license",
+          "edition",
+          "as_of",
+          "scenario",
+          "states"
+        ]
       },
-      "StateDetail": {
+      "State": {
         "type": "object",
         "properties": {
           "license": {
             "$ref": "#/components/schemas/License"
           },
-          "params": {
-            "type": "object",
-            "description": "`states` (this state's parameters: wc, code, name, slug, years, cities, health, overtime), `federal` (by year), `sources`, `federal_min_wage`, `federal_overtime`.",
-            "additionalProperties": true
-          },
           "edition": {
             "$ref": "#/components/schemas/Edition"
+          },
+          "params": {
+            "type": "object",
+            "properties": {
+              "states": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "additionalProperties": true
+                }
+              },
+              "federal": {
+                "type": "object",
+                "additionalProperties": true,
+                "description": "The federal values, by year."
+              },
+              "sources": {
+                "type": "object",
+                "description": "Every source by the id the values cite (`src`).",
+                "additionalProperties": {
+                  "type": "object",
+                  "additionalProperties": true
+                }
+              }
+            },
+            "required": [
+              "states",
+              "federal",
+              "sources"
+            ],
+            "additionalProperties": true,
+            "description": "What the state’s calculator runs on; it grows with the calculator."
           }
-        }
+        },
+        "required": [
+          "license",
+          "edition",
+          "params"
+        ]
       },
       "TrackerRow": {
         "type": "object",
@@ -473,11 +2004,17 @@
             "type": "string"
           },
           "code": {
-            "type": "string"
+            "type": "string",
+            "description": "Postal code; `US` for federal values."
           },
           "group": {
             "type": "string",
-            "description": "ui, leave, employee or federal"
+            "enum": [
+              "federal",
+              "ui",
+              "leave",
+              "employee"
+            ]
           },
           "item": {
             "type": "string"
@@ -495,7 +2032,8 @@
             "type": [
               "number",
               "null"
-            ]
+            ],
+            "description": "Null while no official value is published."
           },
           "status": {
             "type": "string"
@@ -534,8 +2072,28 @@
           },
           "state_fips": {
             "type": "string"
-          },
-          "status_2027": {
+          }
+        },
+        "required": [
+          "jurisdiction",
+          "code",
+          "group",
+          "item",
+          "unit",
+          "value_now",
+          "value_next",
+          "status",
+          "announced_at",
+          "effective",
+          "source_url",
+          "publisher",
+          "verified_at",
+          "source_url_now",
+          "state_fips"
+        ],
+        "description": "A value now and next year. The answer’s `columns` describes every field.",
+        "patternProperties": {
+          "^status_[0-9]{4}$": {
             "type": [
               "string",
               "null"
@@ -548,6 +2106,9 @@
         "properties": {
           "license": {
             "$ref": "#/components/schemas/License"
+          },
+          "edition": {
+            "$ref": "#/components/schemas/Edition"
           },
           "as_of": {
             "type": "string",
@@ -562,7 +2123,11 @@
               "next": {
                 "type": "integer"
               }
-            }
+            },
+            "required": [
+              "now",
+              "next"
+            ]
           },
           "counts": {
             "type": "object",
@@ -576,7 +2141,12 @@
               "pending": {
                 "type": "integer"
               }
-            }
+            },
+            "required": [
+              "announced",
+              "law",
+              "pending"
+            ]
           },
           "columns": {
             "type": "array",
@@ -589,7 +2159,11 @@
                 "description": {
                   "type": "string"
                 }
-              }
+              },
+              "required": [
+                "name",
+                "description"
+              ]
             }
           },
           "rows": {
@@ -597,11 +2171,17 @@
             "items": {
               "$ref": "#/components/schemas/TrackerRow"
             }
-          },
-          "edition": {
-            "$ref": "#/components/schemas/Edition"
           }
-        }
+        },
+        "required": [
+          "license",
+          "edition",
+          "as_of",
+          "years",
+          "counts",
+          "columns",
+          "rows"
+        ]
       },
       "CalendarRow": {
         "type": "object",
@@ -645,13 +2225,28 @@
           "quote": {
             "type": "string"
           }
-        }
+        },
+        "required": [
+          "list",
+          "jurisdiction",
+          "date",
+          "weekday",
+          "name",
+          "detail",
+          "source_url",
+          "publisher",
+          "verified_at",
+          "quote"
+        ]
       },
       "Calendar": {
         "type": "object",
         "properties": {
           "license": {
             "$ref": "#/components/schemas/License"
+          },
+          "edition": {
+            "$ref": "#/components/schemas/Edition"
           },
           "year": {
             "type": "integer"
@@ -670,7 +2265,8 @@
             "type": "array",
             "items": {
               "type": "string"
-            }
+            },
+            "description": "States whose official list we have not found yet."
           },
           "columns": {
             "type": "array",
@@ -683,7 +2279,11 @@
                 "description": {
                   "type": "string"
                 }
-              }
+              },
+              "required": [
+                "name",
+                "description"
+              ]
             }
           },
           "rows": {
@@ -691,17 +2291,25 @@
             "items": {
               "$ref": "#/components/schemas/CalendarRow"
             }
-          },
-          "edition": {
-            "$ref": "#/components/schemas/Edition"
           }
-        }
+        },
+        "required": [
+          "license",
+          "edition",
+          "year",
+          "as_of",
+          "states_with_list",
+          "states_pending",
+          "columns",
+          "rows"
+        ]
       },
       "Change": {
         "type": "object",
         "properties": {
           "state": {
-            "type": "string"
+            "type": "string",
+            "description": "Postal code; `US` for a federal value."
           },
           "parameter": {
             "type": "string"
@@ -710,13 +2318,19 @@
             "type": "string"
           },
           "unit": {
-            "type": "string"
+            "type": "string",
+            "enum": [
+              "usd",
+              "pct",
+              "usd_hour"
+            ]
           },
           "old_value": {
             "type": [
               "number",
               "null"
-            ]
+            ],
+            "description": "The value in force before; null: the program did not exist."
           },
           "new_value": {
             "type": [
@@ -728,7 +2342,8 @@
             "type": [
               "string",
               "null"
-            ]
+            ],
+            "description": "An Atlas calculation on the source’s figures, not a quote."
           },
           "new_derivation": {
             "type": [
@@ -745,7 +2360,8 @@
           },
           "date": {
             "type": "string",
-            "format": "date"
+            "format": "date",
+            "description": "The day of the notice, or the first day the change was on our record."
           },
           "date_basis": {
             "type": "string",
@@ -784,7 +2400,8 @@
             "type": [
               "string",
               "null"
-            ]
+            ],
+            "description": "The source’s own words."
           },
           "source_url": {
             "type": [
@@ -826,19 +2443,46 @@
               "null"
             ]
           }
-        }
+        },
+        "required": [
+          "state",
+          "parameter",
+          "label",
+          "unit",
+          "old_value",
+          "new_value",
+          "old_derivation",
+          "new_derivation",
+          "effective",
+          "date",
+          "date_basis",
+          "announced",
+          "first_seen",
+          "detected",
+          "source_read_since",
+          "quote",
+          "source_url",
+          "publisher",
+          "verified",
+          "verified_by",
+          "verified_on",
+          "evidence_hash"
+        ]
       },
       "Changes": {
         "type": "object",
         "properties": {
+          "license": {
+            "$ref": "#/components/schemas/License"
+          },
+          "edition": {
+            "$ref": "#/components/schemas/Edition"
+          },
           "title": {
             "type": "string"
           },
           "about": {
             "type": "string"
-          },
-          "license": {
-            "$ref": "#/components/schemas/License"
           },
           "credit": {
             "type": "string"
@@ -859,7 +2503,11 @@
                 ],
                 "format": "date"
               }
-            }
+            },
+            "required": [
+              "state",
+              "since"
+            ]
           },
           "count": {
             "type": "integer"
@@ -869,11 +2517,18 @@
             "items": {
               "$ref": "#/components/schemas/Change"
             }
-          },
-          "edition": {
-            "$ref": "#/components/schemas/Edition"
           }
-        }
+        },
+        "required": [
+          "license",
+          "edition",
+          "title",
+          "about",
+          "credit",
+          "query",
+          "count",
+          "changes"
+        ]
       }
     }
   }

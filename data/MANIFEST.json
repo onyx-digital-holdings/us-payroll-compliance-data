@@ -33,7 +33,7 @@
       "rows": 72,
       "checked": {
         "newest": "2026-12-12",
-        "oldest": "2026-10-23"
+        "oldest": "2026-07-31"
       }
     },
     {
@@ -61,18 +61,18 @@
       }
     }
   ],
-  "downloaded": "2026-12-21",
+  "downloaded": "2026-12-24",
   "files": {
     "atlas/data.csv": {
       "source": "https://leadchangegroup.com/research/hiring-cost-atlas/data.csv",
-      "sha256": "083eb44c1f44f76afabfad2927a9b34f3aff0bde072f29701ec9bb072266e349",
-      "bytes": 191834,
+      "sha256": "5aa7e630098bcff2d22069b1e0c0a9e35904a747aec80e7a60a4542e1e9c3575",
+      "bytes": 191875,
       "rows": 840
     },
     "atlas/data.json": {
       "source": "https://leadchangegroup.com/research/hiring-cost-atlas/data.json",
-      "sha256": "5614a82b7a37af2809c019c642ab1baad165ec8bfc41bc8bdf375bfbab7441dc",
-      "bytes": 395161,
+      "sha256": "62fec568caf55cef2f3b5b5407011721c6ad3cb8ff6370f1ae123309a6661340",
+      "bytes": 395200,
       "rows": 840
     },
     "atlas/data-2027-announced.csv": {
