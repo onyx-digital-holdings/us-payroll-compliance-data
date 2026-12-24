@@ -189,7 +189,7 @@ sourced values inside your software or kept current for you, LeadChange Group se
   local payroll values that change on Jan. 1, 2027, in Excel and CSV with the source and check date on every row.
   $149 (employer, or a firm with up to 10 clients) or $490 (accounting firm, up to 100), one-time.
 - **[Compliance Alerts](https://leadchangegroup.com/employer-law-alerts/?utm_source=github&utm_medium=dataset&utm_campaign=open-data&utm_content=us-payroll-compliance-data)**: an email when a minimum wage or payroll tax rule changes where you have
-  staff, from $29/month.
+  staff. Free for one location; $29/month for 3 work locations.
 - **Commercial licensing**: [API license and terms](https://leadchangegroup.com/data/api/license/?utm_source=github&utm_medium=dataset&utm_campaign=open-data&utm_content=us-payroll-compliance-data); for production use or redistribution agreements,
   write to hello@leadchangegroup.com.
 
