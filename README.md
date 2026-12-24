@@ -224,6 +224,9 @@ ones that change what an employer owes, checked on December 24, 2026:
 - **Minnesota Paid Leave.** The 0.22% row (`mn_paid_leave_employer_rate_1_30_employees`) needs two things: 30 or fewer
   employees, and an average wage at or below 150% of the state average
   ([Minn. Stat. § 268B.14](https://www.revisor.mn.gov/statutes/cite/268B.14)). If either fails, the employer's minimum share is 0.44%.
+- **State unemployment rates.** A `sui_new_employer_rate` row whose source is the U.S. Department of Labor is the base rate, and
+  some states add an assessment on the same wages: [0.55% in South Dakota](https://dlr.sd.gov/ra/businesses/), 0.2% in the District of Columbia and
+  0.16% in Maine. Rows with a `sui_surcharge_` measure already list theirs apart.
 
 ## What this data is not
 
