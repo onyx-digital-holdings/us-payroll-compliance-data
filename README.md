@@ -29,11 +29,11 @@ APIs.
 | Federal payroll taxes | Social Security rate and wage base, Medicare, FUTA rate, credit, wage base and credit reductions | in `data/atlas/data.csv` |
 | Paid leave | State PFML / FAMLI / TDI employer rates; paid sick leave accrual and yearly caps by employer size | in `data/atlas/data.csv` |
 | Every Atlas value | Federal, 50 states + D.C., <!--n:cities-->12<!--/n--> cities, 2024-2027, one row per jurisdiction, year and measure | <!--n:atlas_rows-->840<!--/n--> |
-| 2027 values published so far | Only rows an official source has announced or a statute sets | <!--n:announced-->128<!--/n--> |
+| 2027 values published so far | Only rows an official source has announced or a statute sets | <!--n:announced-->192<!--/n--> |
 | Payroll calendar 2027 | Federal holidays (OPM), Federal Reserve closures, IRS employment tax deadlines, <!--n:holiday_states-->17<!--/n--> states' official holiday lists | <!--n:calendar-->254<!--/n--> |
-| Rule changes | Value before and after, effective date, the source's own words | <!--n:changes-->48<!--/n--> |
+| Rule changes | Value before and after, effective date, the source's own words | <!--n:changes-->53<!--/n--> |
 
-\* Edition <!--n:edition-->v2027.0.9<!--/n--> (rules checked <!--n:checked-->Dec. 16, 2026<!--/n-->), updated with the data every Monday. Hashes and sources: [`data/MANIFEST.json`](data/MANIFEST.json).
+\* Edition <!--n:edition-->v2027.0.10<!--/n--> (rules checked <!--n:checked-->Dec. 24, 2026<!--/n-->), updated with the data every Monday. Hashes and sources: [`data/MANIFEST.json`](data/MANIFEST.json).
 A 2027 value that no official source has published yet is left empty with `status_2027 = not_announced`, never
 estimated.
 
@@ -130,7 +130,7 @@ state_holiday), `jurisdiction`, `date`, `weekday`, `name`, `detail`, `source_url
 
 ```bash
 curl -s https://leadchangegroup.com/api/compliance/v1/status | jq -r '.edition.stamp'
-# 2027 rules · checked Dec 16, 2026 · v2027.0.9
+# 2027 rules · checked Dec 24, 2026 · v2027.0.10
 
 export LCG_API_KEY="lcg_test_..."   # your key
 curl -s -H "Authorization: Bearer $LCG_API_KEY" \
