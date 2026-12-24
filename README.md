@@ -150,7 +150,7 @@ the U.S. Department of Labor (FUTA credit reductions, tipped wages), each state'
 minimum wages and unemployment insurance, state paid-leave programs (e.g. Washington Paid Leave, Colorado FAMLI,
 Maryland FAMLI, New York DFS), OPM for federal holidays and the Federal Reserve for bank closures. The row's
 `source_url` is the page that states the value and `verified_at` is the day it was last read. Method:
-[methodology report](https://doi.org/10.5281/zenodo.23649195) and the
+[methodology report](https://doi.org/10.5281/zenodo.23649194) and the
 [Atlas page](https://leadchangegroup.com/research/hiring-cost-atlas/).
 
 ## Updates

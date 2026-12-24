@@ -21,8 +21,8 @@ identifiers:
     value: 10.5281/zenodo.23587547
     description: "Concept DOI (always resolves to the latest version)"
   - type: doi
-    value: 10.5281/zenodo.23649195
-    description: "Methodology report"
+    value: 10.5281/zenodo.23649194
+    description: "Methodology report (concept DOI)"
   - type: doi
     value: 10.5281/zenodo.25038736
     description: "US Payroll Calendar 2027 (concept DOI)"
