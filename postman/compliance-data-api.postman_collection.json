@@ -1,10 +1,10 @@
 {
   "info": {
     "name": "LeadChange Compliance Data API v1: US minimum wage and payroll tax rates by state and city",
-    "description": "# LeadChange Compliance Data API v1\n\nUS employer compliance data for payroll, HR and accounting software: **minimum wages** (federal, 50 states + D.C., 11\ncities, tipped cash wages and tip credits), **payroll tax parameters** (Social Security, Medicare, FUTA, each state's\nSUI/SUTA wage base, new-employer and industry rates, surcharges), **paid-leave** contribution rates and sick-leave\naccrual, **local employer taxes**, the **payroll calendar** and **every official rule change**, as JSON or CSV. Every\nrow has `source_url`, `publisher`, `verified_at` and `status` (current, announced, set_by_law, not_announced).\n\n## Get started\n\n1. `GET /` and `GET /status` need no key: send them now.\n2. Get a key at [leadchangegroup.com/data/api](https://leadchangegroup.com/data/api/): **free test key**, 100 requests a\n   day (a sandbox with federal + CA, FL, NY, TX, WA and changes as of 30 days ago, or every state live; your key\n   email says which), or a paid plan from $49 a month.\n3. Paste it in the collection variable `apiKey` (Authorization is set to Bearer `{{apiKey}}` for the whole\n   collection) and send any dataset request.\n\n## Parameters (datasets)\n\n| Parameter | Use |\n|---|---|\n| `jurisdiction` | Up to 60 codes: `US`, a postal code (`CA`) or a city code (`IL-chicago`) |\n| `state` | One postal code: the state and its cities |\n| `measure` | Up to 60 measure names |\n| `as_of` | The values in force on that day (e.g. `2027-01-01`) |\n| `status`, `year` | Filter by status or rules year (not with `as_of`) |\n| `effective_from`, `effective_to` | Rows that take effect in a date range |\n| `since` | Changes dated on or after a day (`/changes`) |\n| `list` | Payroll calendar list: federal_holiday, federal_reserve, irs_deadline, state_holiday |\n| `format` | `json` (default) or `csv` |\n\n## Sync without waste\n\nEvery dataset answer has an `ETag`: send it back in `If-None-Match` and an unchanged dataset answers `304` with no\nbody. Rate limit headers: `X-RateLimit-Limit`, `X-RateLimit-Remaining`, `X-RateLimit-Reset`. Errors are JSON\n(`error.status`, `error.code`, `error.message`): 400 bad parameter, 401 no or bad key, 429 limit reached\n(`Retry-After`).\n\nSaved examples are real responses recorded on Dec. 23, 2026 (the keyed requests show the real 401 answer you get\nwithout a key). OpenAPI 3.1: [GitHub](https://github.com/onyx-digital-holdings/us-payroll-compliance-data/blob/main/openapi/compliance-data-api.openapi.json).\nData license CC BY 4.0 (\"Data: LeadChange Group\"); terms: https://leadchangegroup.com/data/api/license/. Not tax or legal advice.\n\n## Related\n\n- Free keyless data: the **Hiring Cost Atlas API** collection in this workspace.\n- [2027 State & Local Payroll Tax Rates File](https://leadchangegroup.com/2027-payroll-rates-file/) (Excel + CSV) ·\n  [Compliance Alerts](https://leadchangegroup.com/employer-law-alerts/) (email when a rule changes where you have staff).\n",
+    "description": "# LeadChange Compliance Data API v1\n\nUS employer compliance data for payroll, HR and accounting software: **minimum wages** (federal, 50 states + D.C., 11\ncities, tipped cash wages and tip credits), **payroll tax parameters** (Social Security, Medicare, FUTA, each state's\nSUI/SUTA wage base, new-employer and industry rates, surcharges), **paid-leave** contribution rates and sick-leave\naccrual, **local employer taxes**, the **payroll calendar** and **every official rule change**, as JSON or CSV. Every\nrow has `source_url`, `publisher`, `verified_at` and `status` (current, announced, set_by_law, not_announced).\n\n## Get started\n\n1. `GET /` and `GET /status` need no key: send them now.\n2. Get a key at [leadchangegroup.com/data/api](https://leadchangegroup.com/data/api/): **free test key**, 100 requests a\n   day (a sandbox with federal + CA, FL, NY, TX, WA and changes as of 30 days ago, or every state live; your key\n   email says which), or a paid plan from $49 a month.\n3. Paste it in the collection variable `apiKey` (Authorization is set to Bearer `{{apiKey}}` for the whole\n   collection) and send any dataset request.\n\n## Parameters (datasets)\n\n| Parameter | Use |\n|---|---|\n| `jurisdiction` | Up to 60 codes: `US`, a postal code (`CA`) or a city code (`IL-chicago`) |\n| `state` | One postal code: the state and its cities |\n| `measure` | Up to 60 measure names |\n| `as_of` | The values in force on that day (e.g. `2027-01-01`) |\n| `status`, `year` | Filter by status or rules year (not with `as_of`) |\n| `effective_from`, `effective_to` | Rows that take effect in a date range |\n| `since` | Changes dated on or after a day (`/changes`) |\n| `list` | Payroll calendar list: federal_holiday, federal_reserve, irs_deadline, state_holiday |\n| `format` | `json` (default) or `csv` |\n\n## Sync without waste\n\nEvery dataset answer has an `ETag`: send it back in `If-None-Match` and an unchanged dataset answers `304` with no\nbody. Rate limit headers: `X-RateLimit-Limit`, `X-RateLimit-Remaining`, `X-RateLimit-Reset`. Errors are JSON\n(`error.status`, `error.code`, `error.message`): 400 bad parameter, 401 no or bad key, 429 limit reached\n(`Retry-After`).\n\nSaved examples are real responses recorded on Dec. 24, 2026 (the keyed requests show the real 401 answer you get\nwithout a key). OpenAPI 3.1, no key needed: [openapi.json](https://leadchangegroup.com/api/compliance/v1/openapi.json).\nData license CC BY 4.0 (\"Data: LeadChange Group\"); terms: https://leadchangegroup.com/data/api/license/. Not tax or legal advice.\n\n## Related\n\n- Free keyless data: the **Hiring Cost Atlas API** collection in this workspace.\n- [2027 State & Local Payroll Tax Rates File](https://leadchangegroup.com/2027-payroll-rates-file/) (Excel + CSV) ·\n  [Compliance Alerts](https://leadchangegroup.com/employer-law-alerts/) (email when a rule changes where you have staff).\n",
     "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
     "createdAt": "2026-12-09T18:41:20.000Z",
-    "updatedAt": "2026-12-09T19:57:56.000Z",
+    "updatedAt": "2026-12-23T07:22:39.000Z",
     "lastUpdatedBy": "60806488",
     "uid": "60806488-34853f8b-6cdf-4479-b126-612d51925d3d"
   },
@@ -36,7 +36,7 @@
       },
       "response": [
         {
-          "name": "200 OK (live, Dec. 23, 2026, no key needed)",
+          "name": "200 OK (live, Dec. 24, 2026, no key needed)",
           "originalRequest": {
             "auth": {
               "type": "noauth"
@@ -73,14 +73,14 @@
             },
             {
               "key": "ETag",
-              "value": "\"87639a83930b5953da500bead6958789\""
+              "value": "\"9fbd5eb16c03e08071dfa90d785ff2d1\""
             },
             {
               "key": "X-API-Version",
               "value": "v1"
             }
           ],
-          "body": "{\n  \"name\": \"LeadChange Compliance Data API\",\n  \"api_version\": \"v1\",\n  \"docs\": \"https://leadchangegroup.com/data/api/\",\n  \"authentication\": \"Authorization: Bearer <key> (keys are issued by LeadChange Group: hello@leadchangegroup.com)\",\n  \"datasets\": [\n    {\n      \"id\": \"minimum-wage\",\n      \"title\": \"Minimum wage\",\n      \"about\": \"The federal, state (50 states and D.C.) and city minimum wages in force and the scheduled ones an official source has announced or set by law, a mid-year step where one is set, and each state’s tipped cash wage and maximum tip credit from the U.S. Department of Labor’s state table.\",\n      \"url\": \"https://leadchangegroup.com/api/compliance/v1/minimum-wage\",\n      \"formats\": [\n        \"json\",\n        \"csv\"\n      ]\n    },\n    {\n      \"id\": \"payroll-taxes\",\n      \"title\": \"Payroll taxes\",\n      \"about\": \"Social Security and Medicare rates and the Social Security wage base; the FUTA rate, credit, wage base and credit reductions; each state’s unemployment insurance taxable wage base, new-employer rate (with the industry rates a state sets) and the surcharges a state publishes.\",\n      \"url\": \"https://leadchangegroup.com/api/compliance/v1/payroll-taxes\",\n      \"formats\": [\n        \"json\",\n        \"csv\"\n      ]\n    },\n    {\n      \"id\": \"paid-leave\",\n      \"title\": \"Paid leave contributions and accrual\",\n      \"about\": \"The employer contribution rates of state paid family and medical leave and disability programs (PFML, FAMLI, TDI), and the paid sick leave accrual rate and yearly cap of the states that mandate it, by employer size.\",\n      \"url\": \"https://leadchangegroup.com/api/compliance/v1/paid-leave\",\n      \"formats\": [\n        \"json\",\n        \"csv\"\n      ]\n    },\n    {\n      \"id\": \"local-employer-costs\",\n      \"title\": \"Local employer taxes and mandates\",\n      \"about\": \"City and transit-district payroll taxes (Denver occupational privilege tax, Jersey City payroll tax, the New York MCTMT threshold, the TriMet transit tax) and the San Francisco Health Care Security Ordinance expenditure rates.\",\n      \"url\": \"https://leadchangegroup.com/api/compliance/v1/local-employer-costs\",\n      \"formats\": [\n        \"json\",\n        \"csv\"\n      ]\n    },\n    {\n      \"id\": \"payroll-calendar\",\n      \"title\": \"Payroll calendar\",\n      \"about\": \"Federal holidays, the days the Federal Reserve Banks close, IRS employment tax deadlines and the state holidays of the states whose official list is published, each with its official source.\",\n      \"url\": \"https://leadchangegroup.com/api/compliance/v1/payroll-calendar\",\n      \"formats\": [\n        \"json\",\n        \"csv\"\n      ]\n    },\n    {\n      \"id\": \"rule-changes\",\n      \"title\": \"Official employer rule changes\",\n      \"about\": \"Each official change to a state or federal employer payroll value or minimum wage on our record: the value before and after, the day it takes effect, the day of the notice (or the first day it was on our record), the source’s own words and whether a later check still found them.\",\n      \"url\": \"https://leadchangegroup.com/api/compliance/v1/changes\",\n      \"formats\": [\n        \"json\",\n        \"csv\"\n      ]\n    }\n  ],\n  \"status\": \"https://leadchangegroup.com/api/compliance/v1/status\",\n  \"license\": {\n    \"data\": {\n      \"name\": \"CC BY 4.0\",\n      \"url\": \"https://creativecommons.org/licenses/by/4.0/\"\n    },\n    \"terms\": \"https://leadchangegroup.com/data/api/license/\",\n    \"attribution\": \"Data: LeadChange Group\"\n  }\n}"
+          "body": "{\n  \"name\": \"LeadChange Compliance Data API\",\n  \"api_version\": \"v1\",\n  \"docs\": \"https://leadchangegroup.com/data/api/\",\n  \"openapi\": \"https://leadchangegroup.com/api/compliance/v1/openapi.json\",\n  \"authentication\": \"Authorization: Bearer <key> (keys are issued by LeadChange Group: hello@leadchangegroup.com)\",\n  \"datasets\": [\n    {\n      \"id\": \"minimum-wage\",\n      \"title\": \"Minimum wage\",\n      \"about\": \"The federal, state (50 states and D.C.) and city minimum wages in force and the scheduled ones an official source has announced or set by law, a mid-year step where one is set, and each state’s tipped cash wage and maximum tip credit from the U.S. Department of Labor’s state table.\",\n      \"url\": \"https://leadchangegroup.com/api/compliance/v1/minimum-wage\",\n      \"formats\": [\n        \"json\",\n        \"csv\"\n      ]\n    },\n    {\n      \"id\": \"payroll-taxes\",\n      \"title\": \"Payroll taxes\",\n      \"about\": \"Social Security and Medicare rates and the Social Security wage base; the FUTA rate, credit, wage base and credit reductions; each state’s unemployment insurance taxable wage base, new-employer rate (with the industry rates a state sets) and the surcharges a state publishes.\",\n      \"url\": \"https://leadchangegroup.com/api/compliance/v1/payroll-taxes\",\n      \"formats\": [\n        \"json\",\n        \"csv\"\n      ]\n    },\n    {\n      \"id\": \"paid-leave\",\n      \"title\": \"Paid leave contributions and accrual\",\n      \"about\": \"The employer contribution rates of state paid family and medical leave and disability programs (PFML, FAMLI, TDI), and the paid sick leave accrual rate and yearly cap of the states that mandate it, by employer size.\",\n      \"url\": \"https://leadchangegroup.com/api/compliance/v1/paid-leave\",\n      \"formats\": [\n        \"json\",\n        \"csv\"\n      ]\n    },\n    {\n      \"id\": \"local-employer-costs\",\n      \"title\": \"Local employer taxes and mandates\",\n      \"about\": \"City and transit-district payroll taxes (Denver occupational privilege tax, Jersey City payroll tax, the New York MCTMT threshold, the TriMet transit tax) and the San Francisco Health Care Security Ordinance expenditure rates.\",\n      \"url\": \"https://leadchangegroup.com/api/compliance/v1/local-employer-costs\",\n      \"formats\": [\n        \"json\",\n        \"csv\"\n      ]\n    },\n    {\n      \"id\": \"payroll-calendar\",\n      \"title\": \"Payroll calendar\",\n      \"about\": \"Federal holidays, the days the Federal Reserve Banks close, IRS employment tax deadlines and the state holidays of the states whose official list is published, each with its official source.\",\n      \"url\": \"https://leadchangegroup.com/api/compliance/v1/payroll-calendar\",\n      \"formats\": [\n        \"json\",\n        \"csv\"\n      ]\n    },\n    {\n      \"id\": \"rule-changes\",\n      \"title\": \"Official employer rule changes\",\n      \"about\": \"Each official change to a state or federal employer payroll value or minimum wage on our record: the value before and after, the day it takes effect, the day of the notice (or the first day it was on our record), the source’s own words and whether a later check still found them.\",\n      \"url\": \"https://leadchangegroup.com/api/compliance/v1/changes\",\n      \"formats\": [\n        \"json\",\n        \"csv\"\n      ]\n    }\n  ],\n  \"status\": \"https://leadchangegroup.com/api/compliance/v1/status\",\n  \"license\": {\n    \"data\": {\n      \"name\": \"CC BY 4.0\",\n      \"url\": \"https://creativecommons.org/licenses/by/4.0/\"\n    },\n    \"terms\": \"https://leadchangegroup.com/data/api/license/\",\n    \"attribution\": \"Data: LeadChange Group\"\n  }\n}"
         }
       ],
       "createdAt": "2026-12-09T18:41:21.000Z",
@@ -114,7 +114,7 @@
       },
       "response": [
         {
-          "name": "200 OK (live, Dec. 23, 2026, no key needed)",
+          "name": "200 OK (live, Dec. 24, 2026, no key needed)",
           "originalRequest": {
             "auth": {
               "type": "noauth"
@@ -151,14 +151,14 @@
             },
             {
               "key": "ETag",
-              "value": "\"3ace3dc9eda732e2cc02e2b5804a2fbb\""
+              "value": "\"a38c481536d900a335e83c6b004d9bf0\""
             },
             {
               "key": "X-API-Version",
               "value": "v1"
             }
           ],
-          "body": "{\n  \"api_version\": \"v1\",\n  \"state\": \"operational\",\n  \"edition\": {\n    \"id\": \"v2027.0.9\",\n    \"rules_year\": 2027,\n    \"checked\": \"2026-12-16\",\n    \"stamp\": \"2027 rules · checked Dec 16, 2026 · v2027.0.9\",\n    \"began\": \"2026-12-15\",\n    \"previous\": \"v2027.0.8\",\n    \"changes\": \"https://leadchangegroup.com/api/hiring-cost-atlas/v1/changes/\"\n  },\n  \"datasets\": [\n    {\n      \"id\": \"minimum-wage\",\n      \"rows\": 197,\n      \"checked\": {\n        \"newest\": \"2026-12-15\",\n        \"oldest\": \"2026-10-08\"\n      }\n    },\n    {\n      \"id\": \"payroll-taxes\",\n      \"rows\": 399,\n      \"checked\": {\n        \"newest\": \"2026-12-15\",\n        \"oldest\": \"2026-10-23\"\n      }\n    },\n    {\n      \"id\": \"paid-leave\",\n      \"rows\": 72,\n      \"checked\": {\n        \"newest\": \"2026-12-12\",\n        \"oldest\": \"2026-10-23\"\n      }\n    },\n    {\n      \"id\": \"local-employer-costs\",\n      \"rows\": 8,\n      \"checked\": {\n        \"newest\": \"2026-12-12\",\n        \"oldest\": \"2026-10-23\"\n      }\n    },\n    {\n      \"id\": \"payroll-calendar\",\n      \"rows\": 254,\n      \"checked\": {\n        \"newest\": \"2026-12-01\",\n        \"oldest\": \"2026-12-01\"\n      }\n    },\n    {\n      \"id\": \"rule-changes\",\n      \"rows\": 48,\n      \"checked\": {\n        \"newest\": \"2026-12-16\",\n        \"oldest\": \"2026-11-28\"\n      }\n    }\n  ]\n}"
+          "body": "{\n  \"api_version\": \"v1\",\n  \"state\": \"operational\",\n  \"edition\": {\n    \"id\": \"v2027.0.9\",\n    \"rules_year\": 2027,\n    \"checked\": \"2026-12-16\",\n    \"stamp\": \"2027 rules · checked Dec 16, 2026 · v2027.0.9\",\n    \"began\": \"2026-12-15\",\n    \"previous\": \"v2027.0.8\",\n    \"changes\": \"https://leadchangegroup.com/api/hiring-cost-atlas/v1/changes/\"\n  },\n  \"datasets\": [\n    {\n      \"id\": \"minimum-wage\",\n      \"rows\": 197,\n      \"checked\": {\n        \"newest\": \"2026-12-15\",\n        \"oldest\": \"2026-10-08\"\n      }\n    },\n    {\n      \"id\": \"payroll-taxes\",\n      \"rows\": 399,\n      \"checked\": {\n        \"newest\": \"2026-12-15\",\n        \"oldest\": \"2026-10-23\"\n      }\n    },\n    {\n      \"id\": \"paid-leave\",\n      \"rows\": 72,\n      \"checked\": {\n        \"newest\": \"2026-12-12\",\n        \"oldest\": \"2026-07-31\"\n      }\n    },\n    {\n      \"id\": \"local-employer-costs\",\n      \"rows\": 8,\n      \"checked\": {\n        \"newest\": \"2026-12-12\",\n        \"oldest\": \"2026-10-23\"\n      }\n    },\n    {\n      \"id\": \"payroll-calendar\",\n      \"rows\": 254,\n      \"checked\": {\n        \"newest\": \"2026-12-01\",\n        \"oldest\": \"2026-12-01\"\n      }\n    },\n    {\n      \"id\": \"rule-changes\",\n      \"rows\": 48,\n      \"checked\": {\n        \"newest\": \"2026-12-16\",\n        \"oldest\": \"2026-11-28\"\n      }\n    }\n  ]\n}"
         }
       ],
       "createdAt": "2026-12-09T18:41:21.000Z",
@@ -245,7 +245,7 @@
       },
       "response": [
         {
-          "name": "401 without a key (live, Dec. 23, 2026)",
+          "name": "401 without a key (live, Dec. 24, 2026)",
           "originalRequest": {
             "method": "GET",
             "header": [
@@ -429,7 +429,7 @@
       },
       "response": [
         {
-          "name": "401 without a key (live, Dec. 23, 2026)",
+          "name": "401 without a key (live, Dec. 24, 2026)",
           "originalRequest": {
             "method": "GET",
             "header": [
@@ -613,7 +613,7 @@
       },
       "response": [
         {
-          "name": "401 without a key (live, Dec. 23, 2026)",
+          "name": "401 without a key (live, Dec. 24, 2026)",
           "originalRequest": {
             "method": "GET",
             "header": [
@@ -797,7 +797,7 @@
       },
       "response": [
         {
-          "name": "401 without a key (live, Dec. 23, 2026)",
+          "name": "401 without a key (live, Dec. 24, 2026)",
           "originalRequest": {
             "method": "GET",
             "header": [
@@ -963,7 +963,7 @@
       },
       "response": [
         {
-          "name": "401 without a key (live, Dec. 23, 2026)",
+          "name": "401 without a key (live, Dec. 24, 2026)",
           "originalRequest": {
             "method": "GET",
             "header": [
@@ -1117,7 +1117,7 @@
       },
       "response": [
         {
-          "name": "401 without a key (live, Dec. 23, 2026)",
+          "name": "401 without a key (live, Dec. 24, 2026)",
           "originalRequest": {
             "method": "GET",
             "header": [
@@ -1233,7 +1233,7 @@
       },
       "response": [
         {
-          "name": "401 without a key (live, Dec. 23, 2026)",
+          "name": "401 without a key (live, Dec. 24, 2026)",
           "originalRequest": {
             "method": "GET",
             "header": [
@@ -1305,7 +1305,7 @@
       },
       "response": [
         {
-          "name": "401 without a key (live, Dec. 23, 2026)",
+          "name": "401 without a key (live, Dec. 24, 2026)",
           "originalRequest": {
             "method": "GET",
             "header": [
